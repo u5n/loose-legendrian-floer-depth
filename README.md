@@ -1,19 +1,25 @@
 # Quantitative Maurer–Cartan obstructions at a loose Legendrian end
 
-[Read the manuscript](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Notation and proof dependencies in Chinese](BLUEPRINT.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25501134.svg)](https://doi.org/10.5281/zenodo.25501134)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(44%20pp.)-1d4457.svg)](paper/main.pdf)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-This is a research manuscript for mathematical review. Its main quantitative estimates are conditional on the finite geometric structures stated in the paper. The sharp local double-point count and the result about the free Chekanov–Eliashberg differential have a separate proof. The general all-scale problem remains open.
+**Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
+
+[Read the manuscript](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Notation and proof dependencies in Chinese](BLUEPRINT.md) · [Citation](CITATION.cff)
+
+This research preprint establishes quantitative Maurer–Cartan depth obstructions for closed immersed Lagrangians containing an exact filling of a loose Legendrian inside a Darboux ball, together with sharp fixed-source double-point counts and integral free-algebra unit differentials. Its main Floer-theoretic estimates are conditional on the explicit finite geometric structures stated in the paper (`(V)`, `(G)`, and `(M)` for preassigned models); the sharp local double-point count and the free Chekanov–Eliashberg differential result (`Theorem D`) have an independent proof, and the general all-scale problem remains open.
 
 ## Proof and verification guide
 
 | Manuscript | What to inspect | Related namespaces in `Immersed` |
 |---|---|---|
 | Sections 2–4 | Filtered comparison, the two copies and the reflected orientation | `Depth`, `Corners` |
-| Sections 5–6 | Horizontal linearization, relative graph hypothesis and parameter boundary | `Depth` |
-| Section 7 | Local transfer and the polynomial identity | `Switch` |
-| Section 8 | Flux, period and action bounds | `Actions` |
+| Sections 5–6 | Horizontal linearization, relative graph hypothesis `(G)` and parameter boundary | `Depth` |
+| Section 7 | Local transfer and the polynomial ideal certificate | `Switch` |
+| Section 8 | Flux, period and spectral-rounding action bounds | `Actions` |
 | Sections 9–10 | Trace indices, optimal counts, the chord differential and finite lattices | `Filling`, `Corners` |
-| Appendix A | Reversal at a node and the arity counterexample | `Corners` and Python function `residue_and_period` |
+| Appendix A | Reversal at a node (`AFOOO`) and the arity counterexample (`Fukaya`) | `Corners` and Python function `residue_and_period` |
 
 ## Reproduce the finite checks
 
@@ -35,9 +41,23 @@ The optional `--paper` check uses `PyMuPDF` to audit labels and citations, inter
 
 ```sh
 cd paper
-tectonic main.tex
+pdflatex main.tex
+pdflatex main.tex
+pdflatex main.tex
 ```
 
-The supplied PDF was built with Tectonic 0.17. A conventional LaTeX build should run `pdflatex main.tex` repeatedly until cross-references stabilize. The bibliography is in the source. No external figures, bibliography processor, shell escape or repository files are needed to compile the manuscript.
+Alternatively, `tectonic main.tex` builds the manuscript in one command. All bibliography entries and four TikZ figures are self-contained inside `paper/main.tex`; no external figure files, bibliography processor, shell escape or repository files are required to compile the manuscript.
 
-The intended venues are Hexagon and arXiv, with `math.SG` primary and `math.AG` proposed for cross-listing. No author identity or affiliation has been supplied. The manuscript has no author byline and includes an AI-use disclosure. Authorship, mathematical responsibility, licensing and final submission metadata require review by the submitting researchers. No submission or external publication has been made.
+## Citation
+
+```bibtex
+@misc{Huang2026LooseLegendrianDepth,
+  author       = {Haozun Huang},
+  title        = {Quantitative Maurer--Cartan obstructions at a loose Legendrian end},
+  year         = {2026},
+  month        = dec,
+  doi          = {10.5281/zenodo.25501134},
+  url          = {https://doi.org/10.5281/zenodo.25501134},
+  howpublished = {Zenodo preprint, accompanying code at \url{https://github.com/u5n/loose-legendrian-floer-depth}}
+}
+```
