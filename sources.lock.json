@@ -1,0 +1,755 @@
+{
+  "032": {
+    "url": "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf",
+    "sha256": "6e3e66a407773ad5091d4cb48d9b4dc55a69c58fb0948a88daf19f3bb21bf27b",
+    "pages": 53,
+    "anchors": {
+      "1": [
+        "CM abelian varieties"
+      ]
+    },
+    "scope": "background"
+  },
+  "2610.00259v2": {
+    "url": "https://hexagonmath.org/pdf/2610.00259v2",
+    "sha256": "9be30b902500875b75a47fc828e15f58291a1ea18b55fbeae8da9cc15a3005f9",
+    "pages": 25,
+    "anchors": {
+      "1": [
+        "2610.00259v2"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.00182v1": {
+    "url": "https://hexagonmath.org/pdf/2612.00182v1",
+    "sha256": "a43824abf61c68196e0a95cdae496f2ce07d6f3cfd696141c422583788324ee4",
+    "pages": 23,
+    "anchors": {
+      "1": [
+        "2612.00182v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.01726v1": {
+    "url": "https://hexagonmath.org/pdf/2612.01726v1",
+    "sha256": "c3a70b9717ee702eb9f4ec23e5639cbf925ea2a1a7849ea5d81bab1778709571",
+    "pages": 21,
+    "anchors": {
+      "1": [
+        "2612.01726v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.01812v2": {
+    "url": "https://hexagonmath.org/pdf/2612.01812v2",
+    "sha256": "e396249be62bbab123fec8b367adf947c478b670839a848851e9a7e70b7fb857",
+    "pages": 30,
+    "anchors": {
+      "1": [
+        "2612.01812v2"
+      ],
+      "18": [
+        "Open Question 6.1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.01938v1": {
+    "url": "https://hexagonmath.org/pdf/2612.01938v1",
+    "sha256": "64d0d55ea8bd39d624bd89834a647998ba000f1f6db6e8443a5dec70ac3ab86f",
+    "pages": 30,
+    "anchors": {
+      "1": [
+        "2612.01938v1"
+      ],
+      "18": [
+        "Proposition A.1."
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.02618v1": {
+    "url": "https://hexagonmath.org/pdf/2612.02618v1",
+    "sha256": "9bf1942b4ac3d75bf453847b90383dbf54ebac97098c4c0620ada635cfd63266",
+    "pages": 23,
+    "anchors": {
+      "1": [
+        "2612.02618v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.02647v1": {
+    "url": "https://hexagonmath.org/pdf/2612.02647v1",
+    "sha256": "ddc10d4ec4302e9afda80a2f310ff349f895c94f13a6f1f3d7ff492df9d9aad9",
+    "pages": 62,
+    "anchors": {
+      "1": [
+        "2612.02647v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.03732v1": {
+    "url": "https://hexagonmath.org/pdf/2612.03732v1",
+    "sha256": "2de6e8f8bf6a1f55a0185d0a74056a0e1b0e4c4641493e0d166237de2c35b753",
+    "pages": 38,
+    "anchors": {
+      "1": [
+        "2612.03732v1"
+      ],
+      "2": [
+        "Theorem A."
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.03733v1": {
+    "url": "https://hexagonmath.org/pdf/2612.03733v1",
+    "sha256": "a2a98d5edbe279be52ac47501e623f8666524e1b654976ccd8dc3a67e84ba33d",
+    "pages": 59,
+    "anchors": {
+      "1": [
+        "2612.03733v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.03735v1": {
+    "url": "https://hexagonmath.org/pdf/2612.03735v1",
+    "sha256": "13649c1748488da6e1e2dfe63d7d20f9f69339d902c4d8cb68a730e28a31c1a2",
+    "pages": 52,
+    "anchors": {
+      "1": [
+        "2612.03735v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.04019v1": {
+    "url": "https://hexagonmath.org/pdf/2612.04019v1",
+    "sha256": "5e7b2224ae30b5a6a0942f7d3f43eada1897f78fa9834d50bfe1f917a43daddf",
+    "pages": 64,
+    "anchors": {
+      "1": [
+        "2612.04019v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.04102v1": {
+    "url": "https://hexagonmath.org/pdf/2612.04102v1",
+    "sha256": "bbc0c15fe23dc5f046d438058f17b96d2f9ab2e7828500bd98d4f4846b9a94eb",
+    "pages": 27,
+    "anchors": {
+      "1": [
+        "2612.04102v1"
+      ],
+      "2": [
+        "Theorem B ("
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.04189v2": {
+    "url": "https://hexagonmath.org/pdf/2612.04189v2",
+    "sha256": "681273a82dbcfbdda1e726ed88a14c1a25d0b1376b80ebd2e8ff335bd8a2ce27",
+    "pages": 11,
+    "anchors": {
+      "1": [
+        "2612.04189v2"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.04513v1": {
+    "url": "https://hexagonmath.org/pdf/2612.04513v1",
+    "sha256": "52aaeaf01aa84c681d62fd71fc1c256c37a009b6a7ea2ed48fddddb0fceb01e0",
+    "pages": 12,
+    "anchors": {
+      "1": [
+        "2612.04513v1"
+      ],
+      "2": [
+        "Theorem C (Transport)"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.05194v1": {
+    "url": "https://hexagonmath.org/pdf/2612.05194v1",
+    "sha256": "f83bfcb11c9c59f3230265b9fbba9fd32379e5a991ec65f8c7dd1026e5984df7",
+    "pages": 14,
+    "anchors": {
+      "1": [
+        "2612.05194v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "2612.05380v1": {
+    "url": "https://hexagonmath.org/pdf/2612.05380v1",
+    "sha256": "6ad6649fd19af2ebac410f3d03f4d652cc8d389317e4078ae284d0ac9f9cc87c",
+    "pages": 15,
+    "anchors": {
+      "1": [
+        "2612.05380v1"
+      ]
+    },
+    "scope": "background"
+  },
+  "af": {
+    "url": "https://arxiv.org/pdf/2606.12257",
+    "pages": 333,
+    "sha256": "c040a81f2cc7ac546cc6aa19e0164479489ac62e6b5492b12cd661702d701b18",
+    "anchors": {
+      "48": [
+        "Proposition 6.11."
+      ],
+      "67": [
+        "Theorem 9.3."
+      ],
+      "69": [
+        "Definition 9.10."
+      ],
+      "70": [
+        "Definition 9.12."
+      ],
+      "72": [
+        "teardrops"
+      ],
+      "73": [
+        "(9.10)"
+      ],
+      "75": [
+        "Proposition 9.18."
+      ],
+      "76": [
+        "Proposition 9.20."
+      ],
+      "78": [
+        "Definition 9.25."
+      ],
+      "83": [
+        "(9.27)"
+      ],
+      "86": [
+        "(9.39)"
+      ],
+      "87": [
+        "double induction"
+      ],
+      "88": [
+        "Lemma 9.48."
+      ],
+      "90": [
+        "Proposition 9.55."
+      ],
+      "118": [
+        "Proposition 12.10."
+      ],
+      "119": [
+        "(12.27)"
+      ]
+    },
+    "scope": "paper"
+  },
+  "aj": {
+    "url": "https://arxiv.org/pdf/0803.0717",
+    "pages": 95,
+    "sha256": "f92264ce029563a6911acee6037620473bd7b852d018faae18cbfbbb2b38ad23",
+    "anchors": {
+      "24": [
+        "Theorem 3.17."
+      ],
+      "25": [
+        "Theorem 3.22."
+      ],
+      "27": [
+        "Definition 4.2."
+      ],
+      "28": [
+        "(25)"
+      ],
+      "30": [
+        "Proposition 4.6."
+      ],
+      "31": [
+        "(36)"
+      ],
+      "53": [
+        "Theorem 6.1."
+      ],
+      "58": [
+        "(115)"
+      ],
+      "73": [
+        "Definition 11.1."
+      ],
+      "74": [
+        "Theorem 11.2."
+      ],
+      "79": [
+        "Proposition 12.2."
+      ],
+      "80": [
+        "Theorem 12.3."
+      ]
+    },
+    "scope": "paper"
+  },
+  "ak": {
+    "url": "https://arxiv.org/pdf/1505.06560",
+    "pages": 20,
+    "sha256": "935072ad93092aa92bb08b3ed95bc82ad43c488bb645921aea60427d5a9c8d6c",
+    "anchors": {
+      "2": [
+        "Corollary 1.2."
+      ]
+    },
+    "scope": "paper"
+  },
+  "cel2": {
+    "url": "https://arxiv.org/pdf/0903.2200",
+    "version": "0903.2200v1",
+    "pages": 28,
+    "sha256": "2c539f4d1cd89fef6a8616c55a8b13aa9b68d4b7b07b3c14d902a157e28348dd",
+    "anchors": {
+      "6": [
+        "No closed Reeb orbit meets"
+      ],
+      "10": [
+        "Lemma 3.6"
+      ],
+      "12": [
+        "Lemma 3.9"
+      ],
+      "17": [
+        "Theorem 4.2"
+      ],
+      "18": [
+        "Step 3"
+      ],
+      "24": [
+        "Theorem A.1"
+      ]
+    },
+    "scope": "background"
+  },
+  "drc": {
+    "url": "https://arxiv.org/pdf/1305.1572",
+    "version": "1305.1572v3",
+    "pages": 61,
+    "sha256": "42a235efc4673e8c42cdd4334a2f692c4f2d303e46da4e5fddf75704a899a4e8",
+    "anchors": {
+      "5": [
+        "Theorem 2.1"
+      ],
+      "47": [
+        "Proof of Theorem 2.1"
+      ]
+    },
+    "scope": "background"
+  },
+  "drg": {
+    "url": "https://arxiv.org/pdf/1409.6278",
+    "sha256": "21e4d0b6ecd9ad9449a21b9a99524833bd5bb0b12e3fb41e3e547be0597d0b6f",
+    "pages": 28,
+    "anchors": {
+      "5": [
+        "Theorem 1.6."
+      ],
+      "6": [
+        "loose Legendrian"
+      ]
+    },
+    "scope": "paper"
+  },
+  "eek": {
+    "url": "https://arxiv.org/pdf/math/0210124",
+    "sha256": "c034a50766b7872840438d203038fabf2ee6c988f8165be512bba9a1de280e01",
+    "pages": 127,
+    "anchors": {
+      "6": [
+        "The Conley"
+      ],
+      "8": [
+        "Lemma 2.1."
+      ],
+      "27": [
+        "Proposition 4.8.",
+        "Example 4.7"
+      ],
+      "28": [
+        "arbitrarily small"
+      ]
+    },
+    "scope": "paper"
+  },
+  "eems": {
+    "url": "https://arxiv.org/pdf/1303.0588",
+    "sha256": "ad7e3feb726cda855dc2900ea0f29f026b3e4a44726d080c77754791efe706f5",
+    "pages": 32,
+    "anchors": {
+      "7": [
+        "Lemma 2.1"
+      ],
+      "8": [
+        "Corollary 2.5."
+      ],
+      "9": [
+        "Lemma 3.1."
+      ],
+      "13": [
+        "Lemma 3.4."
+      ]
+    },
+    "scope": "paper"
+  },
+  "ees": {
+    "url": "https://arxiv.org/pdf/0803.2455",
+    "sha256": "1c63b02a268b3a66674933ccd5ca5dac499256430055215fc34e04ac9d483190",
+    "pages": 58,
+    "anchors": {
+      "3": [
+        "Theorem 1.2."
+      ],
+      "5": [
+        "(2.1)"
+      ]
+    },
+    "scope": "background"
+  },
+  "eesp": {
+    "url": "https://arxiv.org/pdf/math/0505451",
+    "pages": 34,
+    "sha256": "3334a6e4df357a635371ce77430f952d6814eb027cb5049aac80e1f94ab3b9f4",
+    "anchors": {
+      "5": [
+        "adapted"
+      ],
+      "6": [
+        "Proposition 2.3."
+      ],
+      "8": [
+        "Proposition 2.6."
+      ],
+      "26": [
+        "Lemma 4.5."
+      ],
+      "27": [
+        "Proposition 4.6"
+      ]
+    },
+    "scope": "background"
+  },
+  "eight": {
+    "url": "https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Algebraicity-of-Weil-classes-on-split-abelian-eightfolds-September-18-2026/paper.pdf",
+    "sha256": "7318472a98297321fc61ab89aff328b72c9c8371ab90515e97bec2adb7223787",
+    "pages": 81,
+    "anchors": {
+      "10": [
+        "(3.4)"
+      ],
+      "13": [
+        "Lemma 3.6."
+      ],
+      "14": [
+        "(3.7)"
+      ]
+    },
+    "scope": "paper"
+  },
+  "em": {
+    "url": "https://arxiv.org/pdf/1303.0586",
+    "sha256": "aeee70c5ec8e93351e255d27c3aa810ae35ea78bf422ab9ad4df54bcbbb43a7f",
+    "pages": 38,
+    "anchors": {
+      "7": [
+        "Theorem 2.2."
+      ],
+      "8": [
+        "Theorem 2.3."
+      ]
+    },
+    "scope": "paper"
+  },
+  "eps": {
+    "url": "https://arxiv.org/pdf/1205.5544",
+    "version": "1205.5544v6",
+    "pages": 73,
+    "sha256": "b9a8b768b8b5f56476315f8526b708714ed44ac159009945f217e7359e7f13a3",
+    "anchors": {
+      "26": [
+        "3.3.3. Transversality"
+      ]
+    },
+    "scope": "background"
+  },
+  "f2": {
+    "url": "https://arxiv.org/pdf/1808.06106",
+    "pages": 51,
+    "sha256": "4b4ff7ec0b86cc84a26376489ca15d187a0e3daa88b672a3f62d9c34ad5e4068",
+    "anchors": {
+      "16": [
+        "Theorem 5.3."
+      ],
+      "49": [
+        "Proposition 9.25."
+      ]
+    },
+    "scope": "paper"
+  },
+  "fcf": {
+    "url": "https://arxiv.org/pdf/1704.01848",
+    "pages": 277,
+    "sha256": "735836bd520dcb7f104e8f52afd78050f4fdcbd3b0d84e2bbd0202dde0e55f57",
+    "anchors": {
+      "93": [
+        "Proposition 17.65."
+      ]
+    },
+    "scope": "paper"
+  },
+  "fuk": {
+    "url": "https://arxiv.org/pdf/1706.02131",
+    "pages": 284,
+    "sha256": "1c932777097625cd06f19e6e94ed98c94ec3a9b9f98bbc2fb04ed9e332860c47",
+    "anchors": {
+      "22": [
+        "(3.1)"
+      ],
+      "30": [
+        "Definition 3.17."
+      ],
+      "31": [
+        "(3.13)"
+      ],
+      "32": [
+        "Definition 3.20."
+      ],
+      "35": [
+        "Theorem 3.24."
+      ],
+      "41": [
+        "Lemma 3.31."
+      ],
+      "217": [
+        "Theorem 15.5."
+      ],
+      "237": [
+        "Lemma 15.31."
+      ]
+    },
+    "scope": "paper"
+  },
+  "gen": {
+    "url": "https://arxiv.org/pdf/2605.09082",
+    "pages": 18,
+    "sha256": "89a31db4701d5ba7dfa8acdbb693662e509c457ef65bc209e2bf2363a27ef65b",
+    "anchors": {
+      "10": [
+        "Proposition 4.2."
+      ],
+      "11": [
+        "Remark 4.3."
+      ]
+    },
+    "scope": "paper"
+  },
+  "hpax": {
+    "url": "https://arxiv.org/pdf/math/0609352",
+    "sha256": "c637a79acd2aa9017bcd785e8dc5285dbca2adcecdd0c9447b432a5ea1da1955",
+    "pages": 69,
+    "anchors": {
+      "37": [
+        "Theorem 4.6"
+      ]
+    },
+    "scope": "paper"
+  },
+  "k3a": {
+    "url": "https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-rational-Hodge-conjecture-for-products-of-K3-surfaces-October-4-2026/hodge-conjecture-products-k3.pdf",
+    "sha256": "29df1aaedad72d55501e39c512e4d9c3d3bc8ac38d2fc147657dc7402567f900",
+    "pages": 65,
+    "anchors": {
+      "33": [
+        "Proposition 7.1."
+      ],
+      "38": [
+        "(7.8)"
+      ],
+      "39": [
+        "Eliashberg"
+      ],
+      "40": [
+        "Lemma 8.1"
+      ],
+      "41": [
+        "Proposition 8.2."
+      ],
+      "45": [
+        "Lemma 8.4"
+      ],
+      "46": [
+        "(8.9)"
+      ],
+      "47": [
+        "branch generators"
+      ]
+    },
+    "scope": "paper"
+  },
+  "ksa": {
+    "url": "https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Algebraicity-of-Kuga-Satake-Correspondences-for-K3-Surfaces-October-3-2026/manuscript.pdf",
+    "sha256": "1027f1c3f95a755d3a0b6d8e3602b426a7b32cb8f07261d4cd993b8f963ad9da",
+    "pages": 69,
+    "anchors": {
+      "7": [
+        "514"
+      ],
+      "20": [
+        "Proposition 4.1."
+      ],
+      "23": [
+        "(4.4)"
+      ],
+      "27": [
+        "Lemma 4.8."
+      ],
+      "28": [
+        "(4.7)"
+      ],
+      "29": [
+        "holonomy"
+      ],
+      "30": [
+        "(5.1)"
+      ],
+      "31": [
+        "(5.3)"
+      ],
+      "32": [
+        "Proposition 5.2"
+      ],
+      "38": [
+        "Lemma 5.4"
+      ],
+      "39": [
+        "Lemma 5.5"
+      ],
+      "40": [
+        "ultrapower"
+      ],
+      "41": [
+        "(5.10)"
+      ],
+      "42": [
+        "curvature"
+      ]
+    },
+    "scope": "paper"
+  },
+  "ls": {
+    "url": "https://arxiv.org/pdf/2610.30976",
+    "sha256": "50fc82e565d23cfeca58ce5ac3bbee53c5fbb6fefe06d2baff627bfa03b8bd5a",
+    "pages": 9,
+    "anchors": {
+      "6": [
+        "Lemma 4.1."
+      ],
+      "7": [
+        "obstructed",
+        "increase",
+        "monotonicity"
+      ]
+    },
+    "scope": "paper"
+  },
+  "orient": {
+    "url": "https://arxiv.org/pdf/math/0408411",
+    "sha256": "a1ee66af9fc69b3bd9cd4db756615e6e6ff15b8acacc2aed646a219de894eacd",
+    "pages": 60,
+    "anchors": {
+      "24": [
+        "Theorem 4.1."
+      ],
+      "34": [
+        "Theorem 4.12."
+      ]
+    },
+    "scope": "paper"
+  },
+  "p20": {
+    "url": "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+    "sha256": "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9",
+    "pages": 218,
+    "anchors": {
+      "1": [
+        "Hodge filtrations"
+      ]
+    },
+    "scope": "background"
+  },
+  "p23": {
+    "url": "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+    "sha256": "24be87a6a5de81a63fafb20089330c01ff1f7961879c168e9fc1f858b6138f5c",
+    "pages": 21,
+    "anchors": {
+      "1": [
+        "abelian varieties"
+      ]
+    },
+    "scope": "background"
+  },
+  "subflex": {
+    "url": "https://arxiv.org/pdf/1510.01867",
+    "sha256": "3b9cd953d8d25a41d4626e6fa29e312b35a3e4c1a9576f253b59d44292bb1a27",
+    "pages": 28,
+    "anchors": {
+      "6": [
+        "loose chart"
+      ]
+    },
+    "scope": "paper"
+  },
+  "vc": {
+    "url": "https://arxiv.org/pdf/1503.07631",
+    "pages": 203,
+    "sha256": "e8736a00f4d1e9388361da05fdb30d5686b6ab097c03b0cc33592451a725f6a5",
+    "anchors": {
+      "107": [
+        "Proposition 9.26."
+      ],
+      "114": [
+        "Theorem 10.20."
+      ]
+    },
+    "scope": "paper"
+  },
+  "z25394384": {
+    "url": "https://zenodo.org/api/records/25432749/files/paper_197_v2.pdf/content",
+    "sha256": "8abc7e89d9f73605e1f7e048055c30425aeba8717ce8e11cd06b8dacc9a011c3",
+    "pages": 27,
+    "anchors": {
+      "2": [
+        "Theorem B"
+      ]
+    },
+    "scope": "background"
+  },
+  "z25458407": {
+    "url": "https://zenodo.org/api/records/25458407/files/integral_mumford_tate_arithmetic_brauer_groups_v1.pdf/content",
+    "sha256": "e4051de0b4a274f8935b199c9c0f998bfe302578ed2a7cc61acc2ea785ca0c2c",
+    "pages": 33,
+    "anchors": {
+      "1": [
+        "Mumford"
+      ]
+    },
+    "scope": "background"
+  }
+}

@@ -1,0 +1,2559 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools}
+\usepackage[letterpaper,textwidth=5.82in,textheight=8.46in,headheight=14pt,
+  headsep=17pt,footskip=28pt,centering]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{29,68,87}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={},pdftitle={Quantitative Maurer-Cartan obstructions at a loose Legendrian end},
+ pdfsubject={Symplectic topology and immersed Floer theory}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Quantitative Maurer--Cartan obstructions}}
+\fancyhead[R]{\small\textsc{Immersed Floer theory}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.6em}
+\setlist{itemsep=.25em,topsep=.45em,leftmargin=1.8em}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[lemma]{Hypothesis}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\A}{\mathcal A}
+\newcommand{\depth}{\mathfrak d}
+\newcommand{\capper}{\mathcal P}
+\newcommand{\test}{\mathcal U}
+\newcommand{\res}{\mathcal R}
+\newcommand{\incl}{\mathfrak I}
+\newcommand{\proj}{\mathfrak G}
+\newcommand{\vin}{V_{\mathrm{in}}}
+\newcommand{\evn}{N_{\mathrm{ev}}}
+\newcommand{\oddn}{N_{\mathrm{odd}}}
+\newcommand{\dbl}{d_{\mathrm{dbl}}}
+\newcommand{\esc}{\mathrm{esc}}
+\newcommand{\core}{\mathrm{core}}
+\newcommand{\dir}{\mathrm{Dir}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\ai}{A_\infty}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\bD}{\mathbb D}
+\newcommand{\Vh}{\textup{(V)}}
+\newcommand{\Gh}{\textup{(G)}}
+\newcommand{\Mh}{\textup{(M)}}
+\newcommand{\Hd}{\textup{(H)}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\paperurl}[2]{\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Quantitative Maurer--Cartan obstructions\\[3pt]
+at a loose Legendrian end\par}
+\end{center}
+\begin{abstract}
+A closed immersed Lagrangian may contain an exact filling of a loose
+Legendrian inside a Darboux ball while having arbitrary disk periods
+outside the ball. We give a conditional bound on the order to which its
+Maurer--Cartan equation can be solved. With a sufficiently long radial
+collar the bound is a constant of the link times the squared inner radius,
+uniform in the topology, self-intersections and deformation of the filling.
+The analytic hypotheses specify finite immersed disk data and a relative
+virtual-chain construction for a winding-one family of product disks.
+We build one cap for two copies of the filling and use a forced disk to
+obtain an ideal membership certificate for the local curvature equations.
+With one degree-two output this determines the local depth exactly.
+Signed actions also give all-scale criteria. Independently of the
+virtual-chain hypotheses we compute the sharp number of double points
+for a fixed fillable source and loose boundary germ.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+How accurately can an immersed Lagrangian solve its Maurer--Cartan
+equation if part of it is an exact filling of a loose Legendrian?
+The distinction between a solution and a sequence of increasingly
+accurate solutions matters here. In the latter problem the valuation of a
+deformation parameter may approach zero. A disk with many corners can
+then contribute at the order of a disk with just one corner. Even a
+nonzero count of one-corner disks does not settle the question.
+
+Let \(\iota:L^n\looparrowright X^{2n}\) be a compact, connected, oriented,
+spin, integrally graded Lagrangian immersion into a closed symplectic
+manifold with a fixed homotopy class of complex determinant trivializations.
+We take \(n=2m\ge6\), transverse double points and no triple points.
+For the geometric cochains \(\A_X\) put
+\[
+ \Delta(b)=\sum_{k\ge0}m_k(b^{\otimes k}),\qquad
+ \depth(\A_X)=\sup_{b\in\mm\A_X^1}v\bigl(\Delta(b)\bigr).
+\]
+Here \(\mm\) is the strictly positive ideal of the real-exponent
+Novikov ring over \(\C\), and \(v(0)=+\infty\). We allow \(b=0\).
+We use a trivial rank-one coefficient system, zero bulk and background,
+and the ordinary degree-one equation. In particular diagonal one-forms
+and both possible signs of the primitive difference at degree-one
+switches are allowed.
+
+\paragraph{The geometric input.}
+In a Darboux ball of radius \(R\), the full preimage of the closed ball
+of radius \(\rho<R\) is a compact connected exact filling \(F\).
+Its connected boundary parametrizes a loose embedded Legendrian
+\(\Lambda\) of the unit sphere. On both sides of radius \(\rho\) and
+throughout the open annulus up to \(R\), the entire immersion is the
+single radial cone on \(\Lambda\). Outside there is no exactness
+assumption. Write \(\alpha\) for the standard contact form of the unit
+sphere, normalized so the Reeb flow is multiplication by \(e^{2it}\).
+Let \(\tau\) be the least positive Reeb time for a chord of \(\Lambda\)
+or a closed orbit. We include returns to the starting point.
+
+\paragraph{Status of the Floer statements.}
+We work under the finite geometric hypotheses \Vh\ and \Gh\ in
+Sections~\ref{sec:data} and~\ref{sec:graph}. In particular, \Gh\
+requires extensions of prescribed ordinary disk data to a parameterized
+problem with clean intersection circles. We give the reduction to
+ordinary product disks, including the horizontal linear problem and
+its boundary factors. Existence of a coherent relative virtual
+construction with those properties is an explicit hypothesis.
+The symbol \(\A_X\) denotes a calculation model with fixed standard
+inner data. For the collar estimate we choose a sufficiently long
+finite cylindrical band in the annulus, as in
+Section~\ref{sec:escape}. To deduce an upper bound for a preassigned
+model we require the comparison \Mh\ in Section~\ref{sec:data}. The local topological and contact-homological
+results below have a separate proof.
+
+\begin{mainthm}[Uniform depth]\label{thm:depth}
+Under \Vh\ and \Gh\ there is a finite \(K_\Lambda>0\) depending only on
+the parametrized unit link. Put \(B=K_\Lambda\rho^2\). The local
+algebra \(\A_F\) of the filling with a short collar satisfies
+\[
+ 0<\depth(\A_F)\le B.
+\]
+If
+\begin{equation}\label{eq:threshold}
+ (R^2-\rho^2)\tau>\depth(\A_F),
+\end{equation}
+then a sufficiently long finite band gives
+\(\depth(\A_X)\le\depth(\A_F)\). In particular it suffices that
+\(\rho/R<\sqrt{\tau/(K_\Lambda+\tau)}\) to have
+\(\depth(\A_X)\le B\). Each upper bound holds also for models mapping
+to the corresponding geometric model by \Mh.
+\end{mainthm}
+
+The bound holds for every input separately with the same right side.
+There is no bound on the number of double points of \(F\), no lower
+bound on their actions and no common positive lower bound on \(v(b)\).
+The constant comes from the planar projection of an auxiliary cap.
+We do not identify it with an optimal capacity.
+
+\paragraph{Where the obstruction lives.}
+For an actual counterclockwise boundary jump \(x=(p,q)\) the input
+weight is \(w(x)=h(q)-h(p)\), where \(dh=\iota^*\lambda\) on \(F\).
+An output records the reversed jump. A switch means an ordered
+off-diagonal pair of preimages. On a source with
+\(H^1(F;\C)=H^2(F;\C)=0\), the transferred local model \(H_F\)
+has only switches in degrees one and two. Denote these by
+\(x_1,\ldots,x_{d_1}\) and \(y_1,\ldots,y_{d_2}\), respectively, in the following
+statement. Let \(f_i(Z)\) be the coefficient of \(y_i\) in its curvature
+on \(\sum_j Z_jx_j\), using commuting variables. Set
+\(\oo_B=\oo/\{a:v(a)>B\}\).
+
+\begin{mainthm}[Switch equations]\label{thm:switch}
+With the hypotheses of the local assertion of Theorem~\ref{thm:depth}
+and the displayed cohomology vanishing,
+\begin{equation}\label{eq:ideal}
+       T^B\in(f_1,\ldots,f_{d_2})\subset \oo_B[Z_1,\ldots,Z_{d_1}].
+\end{equation}
+If there is just one degree-two switch \(y\), then
+\(A=w(y)>0\), \(\depth(\A_F)=A\), and in the transferred model
+\begin{equation}\label{eq:single}
+ f_1(Z)=a_0T^A+
+  \sum_{\substack{\gamma\ne0\\ U(\gamma)<0}}
+     a_\gamma T^{A-U(\gamma)}Z^\gamma,\qquad
+ U(\gamma)=\sum_j\gamma_jw(x_j),\qquad a_0\in\C^\times .
+\end{equation}
+Thus the total coefficient of every nonconstant monomial of
+nonnegative net input weight vanishes.
+\end{mainthm}
+
+The ideal is in a polynomial ring, even though no bound on arity is
+built into its definition. The strict cut retains \(T^B\). In
+\eqref{eq:single} the summation is locally finite in energy. The
+vanishing is after summing ordered contributions with their signs.
+
+\paragraph{When a collar ratio is unnecessary.}
+One can instead work with an actual nonzero component
+\(a_yT^A y\) of the untransferred local \(m_0\). The local assertion
+of Theorem~\ref{thm:depth} supplies such a component. The following
+statement also applies if the component has been computed independently.
+Here the standard structure may be kept on the whole annulus.
+
+\begin{mainthm}[All-scale tests]\label{thm:all}
+Assume \Vh, the stated conical geometry and a nonzero local component
+as above. Then \(\depth(\A_X)\le A\) for any \(\rho<R\) if either
+of the following conditions holds.
+\begin{enumerate}
+\item Every inner degree-one weight is nonpositive, a condition
+denoted by \Hd.
+\item The exterior is embedded. All disks with continuously lifted
+boundary and all spheres have area in \(\delta\Z\). Every inner
+degree-one weight belongs to \(\delta\Z\), where \(\delta\ge A\).
+\end{enumerate}
+There is also a test in terms of the action spectrum and local
+tube costs, stated in Proposition~\ref{prop:grid}. These tests require
+no vanishing of the cohomology of \(F\).
+\end{mainthm}
+
+\paragraph{Proof strategy.}
+For a cap with one end, a boundary one-form can have nonzero period
+on a loop that bounds in the cap. Extending it as a closed form would
+then be impossible. We build an embedded two-ended cap and
+put the same filling at both ends. The cap maps back to a short collar.
+Pullback extends the input without spending any Novikov order. A cut
+in each cone shows that all ordinary nonconstant disks in this closed
+exact immersion stay in the fillings. On a small test patch in the cap
+the pullback vanishes.
+
+A forced disk starts at a constant disk through this patch and ends
+in an empty moduli space. Its negative area is bounded by the planar
+size of the cap. Stokes' formula writes the endpoint count as a sum of
+terms with one full curvature insertion. The same formula with
+formal inputs yields \eqref{eq:ideal}. To return to \(X\) one must
+estimate what is lost on restriction. Long but finite cylindrical
+coordinates separate the cost of crossing the collar from the cost
+relative to the jumps. The latter remains positive as the collar thins.
+
+\paragraph{Local sharpness.}
+For a fixed fillable oriented source and parametrized boundary germ let
+\(j\) be the number of even-index double points minus the number of
+odd-index double points. Both orderings have the same parity.
+The local problem takes place in a ball, with exact Maslov-zero
+immersions. It does not require the closed target \(X\).
+
+\begin{mainthm}[Fixed source]\label{thm:local}
+Suppose the connected boundary is loose. The attainable numbers of
+even- and odd-index double points are precisely
+\[
+  \oddn=\evn-j,\qquad \evn\in\Z,\qquad \evn\ge\max(1,j).
+\]
+If instead \(k\ge1\) disjoint interior balls with loose conical
+sections are required, with their locations and links free, the same
+formula holds with \(1\) replaced by \(k\), even for a nonloose outer
+boundary. In particular \(\dbl^{\min}=2\max(k,j)-j\) in this case.
+Each loose filling has a positive-weight switch of degree two.
+For a spin filling with loose outer boundary and \(\evn=1\),
+the one-copy closure of Section~\ref{sec:local} has, after separating
+zero actions, a unique odd Chekanov--Eliashberg generator \(a\), and
+\(\partial a=\pm1\) in the untwisted integral free algebra on the original chords.
+\end{mainthm}
+
+\paragraph{Relation to earlier work.}
+We use the cap theorem of Eliashberg and Murphy \cite{EM} and the
+construction of immersions with few double points by Ekholm,
+Eliashberg, Murphy and Smith \cite{EEMS}. Theorem~\ref{thm:local}
+keeps the filling source and its parametrized outer germ fixed.
+For the necessity argument we close the filling without adding double
+points and apply the chord bound of Dimitroglou Rizell--Golovko
+\cite{DRG}. Akaho \cite{Ak} relates displacement energy to a
+single-jump area threshold. Jeong--Karaba\c{s}--Lee
+\cite[Proposition 4.2]{JKL} relate bounding cochains supported on a
+specified sign of the double points to augmentations. The quantitative
+question here involves arbitrarily accurate approximate solutions,
+including mixed signs of the inputs.
+
+The withdrawn manuscripts on split abelian eightfolds, Kuga--Satake
+correspondences and products of K3 surfaces \cite{OA8,OAKS,OAK3}
+used a stabilization trace with an incorrect intersection sign.
+Lekili and Sheridan \cite[Sections 3--4]{LS} explain the sign and sketch
+the one-corner count for a particular stabilized filling. Their
+small-scale discussion motivates a question about changing the filling
+itself. Our obstruction concerns any replacement retaining the specified
+loose end and the indicated Floer data. Section~\ref{sec:applications} treats a replacement with one forward
+trace and several reverse traces. It satisfies \Hd\ and hence gives
+an all-scale bound conditional on the geometric data and, for
+the prescribed models, the filtered comparisons.
+We make no assertion about other approaches to algebraicity or about
+the truth of the rational Hodge conjecture.
+
+\section{Ordered switches and finite geometric data}\label{sec:data}
+
+\subsection{Actions and degrees}
+
+On \(\C^n\) use symplectic orientation and
+\[
+ \lambda=\tfrac12\sum_{j=1}^n(x_j\,dy_j-y_j\,dx_j),\qquad
+ \omega_0=d\lambda,\qquad s=|z|^2,\qquad \lambda=s\alpha .
+\]
+We use the same letter for a filling and its parametrized source when
+taking a preimage. A boundary lift is a map to the source along the
+open arcs between marked points. At a switch write \(p\) for the
+incoming and \(q\) for the outgoing lift. Put
+\[
+ x=(p,q),\qquad x^\vee=(q,p),\qquad
+ w(x)=h(q)-h(p),\qquad w(x^\vee)=-w(x).
+\]
+Outside the inner filling we assign weight zero, as we do on the
+diagonal sector. This assignment requires no primitive on the exterior.
+
+Orient the domain boundary counterclockwise. An input carries the
+actual ordered pair. The output carries its reverse. At a node the
+input label on the parent equals the output label on the child. Thus
+the two actual jumps are inverse. Indeed after smoothing, the lift
+arriving on the parent must equal the lift leaving on the child, and
+conversely. This is the convention of
+\cite[Definition 4.2 and (24)--(25)]{AJ}. Appendix~\ref{sec:nodes}
+gives two checks on the use of this convention in finite constructions.
+
+Choose a lift \(\theta\) of \(\arg\det/\pi\) modulo one. Let
+\(0<\alpha_i(p,q)<\pi\) be the positive simultaneous rotation angles
+from the tangent plane at \(p\) to that at \(q\). We use ordinary
+cohomological degrees
+\begin{equation}\label{eq:degree}
+ |x|=n+\theta(q)-\theta(p)-\sum_i\alpha_i(p,q)/\pi,\qquad
+ |x^\vee|=n-|x|.
+\end{equation}
+The formula follows by summing the integer parts in
+\cite[Proposition 12.2, (141)]{AJ}. The phase on the ball is compatible
+with the ambient one, since the two determinant trivializations are
+homotopic there. Shifting the grading on a connected copy changes no
+difference in \eqref{eq:degree}.
+
+For a nonzero primitive difference set \(\ell=|h(q)-h(p)|\).
+In the contactization with form \(dz+\lambda\) the lift has height
+\(z=-h\). Write \(p_{\rm lo},p_{\rm hi}\) for the lower and upper
+points of the lifted chord. Its positive-weight switch runs from
+the upper to the lower point, and
+\[
+ \nu=|(p_{\rm hi},p_{\rm lo})|=\theta(p_{\rm lo})-\theta(p_{\rm hi})
+               +\sum_i\alpha_i(p_{\rm lo},p_{\rm hi})/\pi .
+\]
+The path along the source from \(p_{\rm hi}\) to \(p_{\rm lo}\),
+closed by positive rotation back to \(p_{\rm hi}\), gives the chord grading \(\nu-1\) of
+\cite[Section 2.3]{EES}. Table~\ref{tab:signs} records both readings
+of an actual jump. In particular a positive contribution to area
+can come from a degree-one input.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Actual jump & Input degree & Output degree & Area contribution\\
+\midrule
+\(p_{\rm lo}\longrightarrow p_{\rm hi}\) & \(n-\nu\) & \(\nu\) & \(+\ell\)\\
+\(p_{\rm hi}\longrightarrow p_{\rm lo}\) & \(\nu\) & \(n-\nu\) & \(-\ell\)\\
+\bottomrule
+\end{tabular}
+\caption{A jump is read either as an input or as an output. The area
+column uses the preceding primitive value minus the following one.}
+\label{tab:signs}
+\end{table}
+
+For a disk tree let \(E\) denote actual symplectic area, summed over
+components, and put
+\begin{equation}\label{eq:S}
+ U=\sum_{\text{inputs }x}w(x),\qquad S=w(y)-U
+\end{equation}
+when \(y\) is the output. The same sum can be computed over all
+actual inner jumps, including the output jump. Every internal edge
+contributes zero. If the entire tree is in the exact region, Stokes'
+formula on its lifted arcs gives \(E=S\). This formula counts all the
+corners, without a restriction on their signs.
+
+\subsection{Coefficients and admissible geometric operations}
+
+Write \(\oo\) for sums \(\sum_i c_i T^{\lambda_i}\) with \(c_i\in\C\),
+\(\lambda_i\ge0\), finite support below every finite bound, and with
+equal exponents combined. Let \(\mm=\{a:v(a)>0\}\), with \(v\) the
+least exponent and \(T\) of degree zero. We use the analogous ring
+allowing exponents bounded below for intermediate scalar expressions.
+Completion of a complex of forms means a series of forms with the same
+support condition. Valuation is read before evaluating the forms at
+any particular point. For a nonzero series with coefficients in a
+direct sum of sectors this is the minimum of the sector valuations.
+
+Our geometric model has diagonal summand \(\Omega^*(L;\C)\) and a
+one-dimensional graded orientation line for each ordered off-diagonal
+pair. We extend coefficients to \(\oo\) and complete. The suspended
+degree is \(|x|'=|x|-1\). The bar differential has degree one, including
+its zero-input component. We do not impose cyclic symmetry on the
+perturbations.
+
+Here and below a finite system means a system containing the terms
+under consideration together with all factors of their faces and the
+identities used to that order. It may be obtained by restriction from
+a full model. We spell out the geometric assumptions in order to
+separate the argument about depth from the construction of the model.
+
+\begin{hypothesis}[Ordinary disks, \Vh]\label{hyp:V}
+For the indicated ordinary disk problems on \(X\) and the auxiliary
+closed immersion in \(\C^n\) we assume the following data.
+\begin{enumerate}
+\item For given bounds on energy and external arity there are compact
+oriented virtual disk data with lifted boundary and the node convention
+above. The operations are supported on the classes, sectors and
+compactified images of the corresponding unperturbed problems, with
+evaluation supports in arbitrarily small neighborhoods at a finite
+cut. Nonconstant components have a positive energy gap for the fixed
+geometry. The class sums used at each such cut are finite.
+\item Boundary and corner data are compatible with componentwise
+fiber products and with integration of differential forms. We
+require submersive output evaluation on the charts and perturbations
+used for pushforward, or an equivalent system of transverse
+correspondences giving smooth forms with the same support control. Signed
+Stokes and composition give the suspended curved \(\ai\) relations.
+The zero-energy unary term is the de Rham differential on the diagonal
+and zero on point lines. The nullary zero-energy term is zero.
+Purely diagonal constant operations are the usual de Rham operations.
+Constant polygons with switches are retained.
+\item Data can be chosen first on closed and open parts of the
+compactifications that are identified by identical local boundary
+problems, and then extended relative to their prescribed faces and
+corners. Use the spin determinant convention of
+Section~\ref{sec:copy}, including its capping and duality
+identifications. These choices can be made consistently to the finite
+orders being compared.
+\end{enumerate}
+\end{hypothesis}
+
+The support requirement concerns the whole stable map. It is stronger
+than specifying only a relative class. It permits separating inner and
+escaping solutions even if they represent the same class. The statements
+below with an infinite series can equivalently be read at each finite
+order of compatible systems. When a single model is used for a
+supremum, all its truncations refer to that model.
+
+For comparison, see \cite[Sections 4 and 12]{AJ} for lifted stable
+disks and indices, \cite[Theorems 3.23--3.24]{Fuk} for clean
+intersections, and \cite[Sections 9.1--9.3]{AF} for forms and
+orientation lines. We use precisely \Vh. In particular an energy-only
+bound on the number of non-diagonal markings is unnecessary. Given
+\(v(b)\ge\varepsilon>0\), at total order at most \(b_*\) an ordinary
+term has at most \(\lfloor b_*/\varepsilon\rfloor\) external insertions.
+For a fixed stable tree the numbers of nonconstant components are
+bounded by the energy gap. A constant disk without interior markings
+needs three special boundary points. More generally, counting an
+interior special point twice, stability bounds the number of constant
+components in terms of the number of markings and nonconstant
+components. For example one can double the domains and apply
+\(\sum_v(\operatorname{val}(v)-2)=-2\) to the doubled genus-zero
+tree, counting external flags separately. Unstable unary differential
+terms are handled algebraically.
+
+\subsection{The comparison needed for an upper bound}
+
+\begin{hypothesis}[Filtered comparison, \Mh]\label{hyp:M}
+Given a model \(\mathcal D\) whose depth is in question, there is a
+degree-preserving curved filtered \(\ai\) morphism
+\(\Phi:\mathcal D\to\A\) into the chosen calculation model, or a
+compatible comparison to each required finite order. Its coefficients
+have nonnegative valuation in the specified lattices and
+\(\Phi_0\) has strictly positive valuation or is zero. The finite maps
+satisfy the morphism identities through the order used, with sufficient
+arity for the input. For a finite construction a common positive gap
+for the positive-energy terms suffices to select the cuts in advance.
+\end{hypothesis}
+
+\begin{lemma}[Direction of comparison]\label{lem:comparison}
+Under \Mh, \(v(\Delta_{\A}(\Phi_*b))\ge v(\Delta_{\mathcal D}(b))\)
+through the compared orders. An upper bound in \(\A\) gives the same
+upper bound in \(\mathcal D\). Two such comparisons in opposite
+directions give equality of depths.
+\end{lemma}
+
+\begin{proof}
+Set \(\Phi_*b=\sum_{j\ge0}\Phi_j(b^{\otimes j})\in\mm\A^1\).
+Evaluating the bar identity on the series of all powers of \(b\)
+and taking length one gives
+\begin{equation}\label{eq:comparison}
+ \Delta_{\A}(\Phi_*b)
+  =\sum_{i,j\ge0}\Phi_{i+1+j}
+   (b^{\otimes i},\Delta_{\mathcal D}(b),b^{\otimes j}).
+\end{equation}
+There is no prefix sign since \(|b|'=0\). Every summand has the claimed
+lower bound. At a finite cut take \(\varepsilon\) no larger than the
+positive orders of \(b\) and the nonzero nullary terms. The number of
+external inputs and nullary insertions is then bounded. For compositions
+the tree identity \(\sum_v(\operatorname{arity}(v)-1)=k-1\) for \(k\)
+leaves bounds the remaining branching vertices. Positive-energy unary
+vertices use the energy gap. This gives the same identity modulo
+terms above the cut. A putative violation of an upper bound need only
+be compared through that bound.
+\end{proof}
+
+No coordinate of \(\Delta\) is asserted invariant under this operation.
+In particular an isomorphism after extending to the Novikov field,
+without control of the integral lattices, does not give the assertion.
+When we vary the almost complex structure on an outer collar, the
+upper bound applies directly to the resulting calculation model.
+Transport to a preassigned one uses \Mh. The canonical inclusion
+constructed in Section~\ref{sec:transfer} is one example of a comparison.
+
+\section{An embedded cap with two negative ends}\label{sec:cap}
+
+We first work in auxiliary Euclidean space, with inner radius one.
+The use of an arbitrary reference filling in this construction is
+important. A cap built by doubling the filling under test could have
+a projection radius depending on that filling.
+
+\subsection{The intersection number}
+
+For a transverse double point of an oriented immersion let
+\(\operatorname{sgn}_{\omega}\) be the sign of the concatenated
+oriented tangent bases relative to symplectic orientation. In even
+dimension interchanging the two blocks does not change the sign.
+We normalize by multiplying by \((-1)^m\).
+
+\begin{lemma}\label{lem:sign}
+The normalized sign is \((-1)^{|x|}\) for either ordered pair at
+the point. For a closed oriented Lagrangian immersion
+\(N\looparrowright\C^n\),
+\begin{equation}\label{eq:euler}
+ \chi(N)+2j(N)=0,\qquad j=\evn-\oddn .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In unitary coordinates send the first tangent plane to \(\R^n\) with
+its orientation. Orient the second temporarily by the positive
+rotations through the angles \(\alpha_i(p,q)\). The determinant has
+sign \((-1)^{n(n-1)/2}=(-1)^m\), since after interleaving the bases
+the remaining factors are \(\sin\alpha_i>0\). The change to the actual
+orientation is
+\((-1)^{\theta(q)-\theta(p)-\sum_i\alpha_i(p,q)/\pi}\).
+Indeed the continuous oriented phase on the connected source and the
+exponential of the lifted phase agree up to one common sign. Equation
+\eqref{eq:degree} gives the first claim, including zero primitive
+difference. A transverse push-off of a closed immersion counts the
+Euler number of the normal bundle and twice the geometric double-point
+sum. The complex structure identifies the tangent and normal bundles
+with orientation factor \((-1)^m\) by the same interleaving. The
+homological self-intersection in Euclidean space vanishes. This proves
+\eqref{eq:euler}.
+\end{proof}
+
+\subsection{A relative construction}
+
+\begin{proposition}\label{prop:cap}
+Fix a connected parametrized loose link \(\Lambda\) which admits at
+least one connected oriented graded exact filling of the specified
+type. There is a connected embedded exact cap \(\capper\) in the
+complement of two disjoint open unit balls in \(\C^n\). At the two
+boundary spheres it has the prescribed conical collars, extending
+to radius at least \(4\) about the respective centers without other
+sheets there. It admits the following operations.
+\begin{enumerate}
+\item Attach two copies of any such filling, the second with reversed
+source orientation. The resulting closed immersion \(N\) is exact
+and graded, with no new double points. A spin structure on the
+filling extends using the corresponding reflected structure on
+the second copy.
+\item Given a short enlargement \(F^+\) of the filling in the collar,
+there is a smooth map \(q_N:N\to F^+\) equal to the copy
+identifications on the two fillings and slightly beyond them, with
+the remaining cap mapped to the collar. It is constant on some open
+patch \(\test\) of the cap.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose one reference filling \(F_*\) and put \(j_*=j(F_*)\).
+Starting with \([0,1]\times\Lambda\), take connected sums in its
+interior with \(u_2\) copies of \(S^2\times S^{n-2}\) and \(u_3\)
+copies of \(S^3\times S^{n-3}\), where
+\[
+ u_2-u_3=-2j_*-\chi(F_*),\qquad u_2,u_3\ge0 .
+\]
+Both summands are spin. Their connected sums change the Euler
+characteristic by \(2\) and \(-2\), respectively. Since the boundary
+link is odd dimensional, attaching \(F_*\) and its orientation reverse
+gives a closed source \(N_*\) with
+\begin{equation}\label{eq:twocap}
+ \chi(N_*)=2\chi(F_*)+2u_2-2u_3=-4j_* .
+\end{equation}
+
+\emph{Formal data.}
+Prescribe the actual radial immersions on short collars about two
+distinct centers. On the cylinder the coordinate vector along the
+interval points radially out at one end and radially in at the other.
+At a point \(\xi\in\Lambda\subset S^{2n-1}\) send that vector to a
+positive multiple of \(e^{i\psi}\xi\), where \(\psi\) varies from zero
+to \(\pi\), constant near the ends. Send the link tangent vectors to
+positive scalar multiples, with the common factor realizing the
+desired radii on the collars. The Legendrian condition puts the link
+tangent space perpendicular to both \(\xi\) and \(i\xi\). This is
+a Lagrangian monomorphism, prescribed at both ends.
+
+Here are details of extending the formal construction through the
+connected sums. With the metric induced by the monomorphism its
+complexification is a unitary trivialization. Products of spheres
+are stably parallelizable. Stabilize the frames by trivial lines and
+use the trace of the connected sum, obtained by attaching a one-handle
+to the upper boundary of a product cobordism. On its two attaching
+disks the stabilized frames can be made constant in handle coordinates,
+since the disks are contractible. Join the constants over the handle
+using the connectedness of the unitary group. Restriction to the new
+boundary, with the normal line, gives a stable complex trivialization
+relative to the unchanged collars. To remove the last trivial summand
+in complex rank \(d+1\), its unit vector is a map to \(S^{2d+1}\),
+constant as prescribed on the collars. Since \(d\ge n\), it is
+homotopic relative to the collars to the constant vector. Transport
+the orthogonal complement along the homotopy. Repetition gives an
+actual unitary trivialization in rank \(n\).
+
+The determinant phase on each prescribed collar has a real argument
+by the grading of \(F_*\). Extend the two real arguments to a smooth
+function on the cap. Multiply the first target coordinate of the
+trivialization by the ratio of the desired determinant to its present
+determinant. The ratio is one on the collars. The real restriction is
+now a Maslov-zero monomorphism. A base map can be extended arbitrarily
+off the collars since the target is affine.
+
+\emph{Getting the cap away from the centers.}
+The relative Lagrangian immersion theorem of Haskins--Pacini
+\cite[Theorem 4.6]{HP} gives an exact immersion with the specified
+collars in the given formal homotopy class. For convenience take one
+primitive of \(\omega_0\) which is radial about each center on its
+collar and inward, and standard near infinity. The differences of
+these radial primitives from \(\lambda\) are exact and their
+potentials can be cut off in disjoint neighborhoods.
+
+The immersion just obtained might enter either prescribed ball.
+Make the compact part avoid the two centers, then append inward
+infinite conical tails in the twice-punctured space. Perturb the
+compact part relative to narrower ends to achieve self-transversality.
+For clarity, at distinct active source points exact graph variations
+with independently specified first derivatives of their potentials
+span the normal directions. The source variables supply the tangent
+directions. This gives the required evaluation transversality, also
+against a fixed embedded sheet. The dimension inequalities
+\(n<2n\) and \(3n<4n\) exclude the centers and triple points.
+Only compact pieces of the tails can meet the compact part, which
+has positive distance from the centers. The perturbations preserve
+exactness and the phase class.
+
+Let \(j_{\capper}\) be the normalized sum of the new intersections.
+Temporarily attach small homothetic copies of \(F_*\) at equal
+sufficiently small radii. Each filling has just one boundary component,
+so its primitive can be shifted independently to match. There are no
+mixed double points. Reversing both tangent bases at a double point
+leaves its sign fixed. Equations~\eqref{eq:euler}
+and~\eqref{eq:twocap} give
+\[
+ 0=-4j_*+2(2j_*+j_{\capper}),\qquad j_{\capper}=0 .
+\]
+Remove the temporary fillings and restore the tails.
+
+\emph{Eliminating the intersections.}
+The twice-punctured Euclidean target is simply connected. With the
+chosen primitive its Liouville field is radial at the punctures and
+at infinity and complete, with two negative ends. The source is
+connected, the immersion is proper, exact and cylindrical at negative
+infinity, and it has only finitely many transverse intersections.
+A loose component is loose in the complement of the other, which lies
+in a different end. We have \(n>3\) and the algebraic intersection
+number vanishes. Thus \cite[Theorem 2.3]{EM} gives a compactly supported
+Hamiltonian regular homotopy to an embedding. It leaves sufficiently
+deep collars fixed and preserves the Maslov class. Take smaller equal
+radii if necessary and dilate the entire picture by one common factor.
+We get the two unit balls and the clean extensions asserted in the
+statement.
+
+\emph{Reusing the cap.}
+Both copies of a new filling can now be attached. Adjust the additive
+constants of the primitives and the integral shifts of the gradings
+separately. Returning to the standard primitive changes no difference
+at a double point. Choose the spin structure on the cylinder by
+transport from the first boundary. Its other end glues to the reflected
+copy. The connected sums carry the product spin structures and do not
+change these restrictions.
+
+Finally use the angular projection to \(\Lambda\) in the source
+cylinder. On each short end keep the actual radial coordinate and
+then flatten it smoothly to the same value strictly inside the added
+collar. On small disks in the middle, make the map locally constant
+near their centers by a contraction in a target chart. The attached
+summands can then be sent to the corresponding constants using the
+collars of the removed disks. Reserve one further such disk as the
+test patch. This constructs \(q_N\) on the source, with image a
+positive distance from the outer boundary of \(F^+\).
+\end{proof}
+
+Fix this cap once for the link, and take \(D_*>0\) bounding the first
+complex coordinate of the cap and the two closed unit balls, relative
+to some center. Set
+\begin{equation}\label{eq:K}
+             K_\Lambda>\pi D_*^2 .
+\end{equation}
+If the link has no reference filling the assertion about fillings is
+vacuous. In all other cases this choice involves no data from the
+subsequent filling. Write \(N_\rho\) for the result of the construction
+scaled by \(\rho\), using the given filling at scale \(\rho\). Its
+projection radius is at most \(D=\rho D_*\). In particular
+\(B=K_\Lambda\rho^2>\pi D^2\). The primitive used near each copy
+may again be chosen radial about its center.
+
+\section{Restriction, orientation and the two copies}\label{sec:copy}
+
+\subsection{The cut identity}
+
+Use the standard complex structure \(I\) on the auxiliary Euclidean
+space. In \(X\) keep \(I\) in the inner ball and on a short exterior
+collar. Farther out in the conical annulus we also allow the following
+structures. Use a coordinate \(u\) with \(ds/du>0\), set
+\(J\partial_u=R_\alpha\), and take on \(\ker\alpha\) a fixed
+\(d\alpha\)-compatible structure induced by \(I\). The choice
+\(ds/du=4s\) gives \(I\). These structures are compatible with
+\(d(s\alpha)\) and can be joined to \(I\) by varying the positive
+derivative.
+
+\begin{lemma}[Radial cut]\label{lem:cut}
+Cut a connected stable disk tree along a regular value \(s_0\) of
+\(s\) in the cone. Use regularity both in the interior and on the
+domain boundary, and avoid all special points and constant components.
+Orient the cut as boundary of the part below it and write
+\(\mathfrak q(s_0)=\int_{\mathrm{cut}}\alpha\), with all multiplicities.
+Then
+\begin{equation}\label{eq:cut}
+ \begin{aligned}
+ E_{<s_0}&=S+s_0\mathfrak q(s_0),\\
+ \mathfrak q(s_1)-\mathfrak q(s_0)&=\int_{s_0<s<s_1}d\alpha\ge0,\\
+ E_{(s_0,s_1)}&=s_1\mathfrak q(s_1)-s_0\mathfrak q(s_0).
+ \end{aligned}
+\end{equation}
+The first identity uses all the inner jumps of the tree. The last two
+use any two such regular values in the cone. The flux is positive when
+the cut is nonempty.
+\end{lemma}
+
+\begin{proof}
+The primitive on the lifted boundary is constant on the connected cone.
+Thus on the inner pieces all boundary endpoint terms on the cut cancel,
+leaving the signed jumps and the integral over the cut. Internal node
+contributions cancel by reversal. This proves the first identity by
+Stokes, including the portions of sphere components below the cut.
+On a domain component use any conformal metric, let \(j_{\rm dom}\)
+be its complex structure and let \(\mathbf n\) be the outward unit
+normal. For a map \(f\) the positive tangent is
+\(j_{\rm dom}\mathbf n\) and
+\[
+  \alpha(df(j_{\rm dom}\mathbf n))
+     =d(u\circ f)(\mathbf n)=|\nabla(u\circ f)|.
+\]
+Finally \(d\alpha\) is nonnegative on complex lines and the boundary
+of the cone is tangent to \(\ker\alpha\) in the sphere directions.
+Applying Stokes in the intervening band proves both remaining identities.
+\end{proof}
+
+On \(N_\rho\) every double point lies in one of the two balls.
+The total area equals the sum of the inner jump contributions in
+both balls. Apply the first formula of \eqref{eq:cut} in each ball and
+add the nonnegative exterior area. Each flux and the exterior area
+must vanish. Let the cuts approach the inner radii. Every nonconstant
+ordinary tree therefore lies in one closed inner ball. A tree without
+a switch is constant by exactness. In particular a tree meeting
+\(\overline{\test}\), chosen away from both balls, has no switches and
+is constant.
+
+In \(X\) the same argument in one ball shows that a nonconstant tree
+with an evaluation in \(F^+\) either stays inside the closed inner ball
+or reaches arbitrarily far through the clean cone up to radius \(R\).
+Call the latter trees escaping. In this case
+\begin{equation}\label{eq:escape}
+                    E-S=s_0\mathfrak q(s_0)+E_{\ge s_0}>0
+\end{equation}
+at every regular cut beyond the short collar. A sphere component that
+leaves the ball is included in this test. We have used no exterior
+primitive.
+
+\subsection{The sign of a reflected copy}
+
+An orientation reversal of the source must be distinguished from
+reversing the direction of a boundary jump. We detail the convention
+in \Vh. Use determinant lines of input capping operators for the point
+sectors. For a disk with all its boundary flags regarded as inputs,
+cap each flag in boundary order and use the spin orientation on the
+resulting disk. To convert a flag to an output use the inverse pairing
+of the two opposite capping lines. Orient that pairing by gluing the two
+inverse paths to the constant real disk. For the diagonal use integration
+on the oriented source. Permutations of the lines use their graded
+signs. This is the determinant gluing convention underlying
+\cite[Section 9.2, (9.27)--(9.32)]{AF}. One can use it on individual
+disk tensors without imposing cyclic invariance of their sums.
+
+\begin{lemma}[Reflection]\label{lem:reflection}
+Identify the input lines of the two copies by the same unoriented
+capping operators, and identify diagonal forms by pullback. In these
+coordinates the local operations on the two copies are identical.
+\end{lemma}
+
+\begin{proof}
+Choose the same paths of Lagrangian subspaces for corresponding
+caps. The linear operators, degrees, ordering of flags and evaluation
+maps of the unreflected and reflected problems are the same. Transport
+the spin structure by reversing one vector of a stabilized oriented
+frame. More explicitly, identify the two oriented frame bundles
+by right multiplication by a fixed reflection. Use the automorphism of the orthogonal frame group given by conjugation by a
+fixed reflection, lifted to the spin group by the corresponding
+Clifford reflection. Along a capped boundary a trivialization representing
+the old spin structure is replaced by its product with this one
+constant reflection. There is no extra loop of frames at a corner, as
+the same change is made all along each cap.
+
+In the determinant construction for the capped real disk, trivialize
+the stabilized real boundary and separate the constant real disk factor
+from the complex oriented factor by pinching an interior circle. The
+first factor has kernel the real fiber and cokernel zero. Changing the
+trivialization by a constant reflection reverses precisely its
+orientation. The complex factor keeps its complex orientation.
+Equivalently the extended constant change of complex frame on that
+factor is complex linear. Thus the scalar tensor, with the input
+orientation lines fixed, acquires one sign \(-1\) for the whole
+boundary, independently of the number of capped flags.
+
+If the output is diagonal, passing from a scalar tensor to a form
+uses integration against the source orientation, which changes sign.
+For a switch output, glue the two capping paths at that switch.
+The concatenation is contractible by the inverse-path choice.
+The constant real disk used to identify the gluing determinant with
+the oriented tangent space has its orientation reversed once. Hence
+the pairing of the two fixed lines changes sign, as does its inverse.
+Each output conversion cancels the sign of the scalar tensor.
+The real domain parameters and the complex orientations of interior
+factors are unchanged. On a boundary stratum this argument assigns one
+reflection sign per disk and one per internal pairing, leaving one
+sign before output conversion since the dual disk graph is a tree.
+This is consistent with the smooth-disk calculation.
+\end{proof}
+
+The argument uses naturality of determinant gluing and the stated
+spin convention. A model specifying unrelated signs on the two
+copies must first be identified with these lines. Merely reversing a
+list of inputs would give a different operation.
+
+\subsection{A collar quotient}
+
+Take \(F^+\) to end strictly within the common region of standard
+structure. Use smooth forms up to its boundary. Reserve a slightly wider
+collar, still in the standard region, for the support argument. Let
+\(\res_N\) restrict forms to the first copy of \(F^+\) and retain
+exactly its inner switch lines. It is onto, by smooth extension of
+forms across a collar and a cutoff. Use \(\res_X\) for the corresponding
+linear restriction from \(X\).
+
+\begin{proposition}\label{prop:restriction}
+Under \Vh, \(\ker\res_N\) is an ideal for the operations with inputs.
+The quotient \(\A_F\) is a curved filtered algebra, and copying the
+switch lines to both fillings and pulling forms back by \(q_N\)
+defines a strict filtered morphism \(\Pi:\A_F\to\A_N\). In particular
+\begin{equation}\label{eq:fold}
+ \Delta_N(\Pi b_F)=\Pi\Delta_F(b_F),\qquad
+ \depth(\A_N)=\depth(\A_F).
+\end{equation}
+In the closed target the corresponding identity is
+\begin{equation}\label{eq:restriction}
+ \Delta_F(\res_X b)=
+ \res_X\Delta_X(b)-\res_X\Delta_{\esc}(b),
+\end{equation}
+where the last term retains all the inputs of escaping trees.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:cut} an ordinary nonconstant tree giving output on
+the first copy stays in its inner ball. Constant trees with switches
+are supported at a double point. In a constant tree with only diagonal external flags, switching
+edges would form a nonempty forest with a leaf incident to precisely
+one such edge. A single jump around a constant disk is impossible.
+Thus only the purely diagonal de Rham operations remain in this case.
+They are local and commute with pullback. These facts prove the ideal
+assertion and identify all induced operations.
+
+We explain the separation needed for the support argument. Choose
+three nested collar widths. Use the innermost for the region in
+which \(q_N\) is the copy identification, the next for its possible
+image, and the outermost as a buffer before the variable structure.
+The evaluation supports of inner operations involving nonconstant
+disks or switches can be kept inside the first region. On the
+remaining collar the image of \(q_N\) stays outside these supports,
+by making the radial flattening monotone with a positive margin.
+In \(X\) a tree contained in the closed inner ball and one reaching
+a fixed outer cut cannot be limits of each other. The image of a
+stable map, including its bubbles, varies continuously as a compact
+set in stable-map convergence. The forbidden intermediate region for
+the maximum radius follows from the cut argument. Thus the inner
+parts are unions of components, with all their factors inner or
+constant. For the possibly pure diagonal constant factors take the
+usual product with the domain space. At a fixed finite cut use
+\Vh(iii) on the inner parts first and extend on all remaining corners.
+In particular a perturbed exterior output reaching \(F^+\)
+must come from a tree meeting the slightly wider collar or its
+interior. That tree crosses the outer buffer. The distinction is
+made in the moduli problem before summing classes.
+
+Lemma~\ref{lem:reflection} now identifies the inner operations on the
+second copy, including their output lines. On the rest of the cap only the
+de Rham operations remain. Hence \(\Pi\) commutes with the operations
+in every arity, including zero. The two morphisms give
+\[
+ v(\Delta_N(\Pi b_F))\ge v(\Delta_F(b_F)),\qquad
+ v(\Delta_F(\res_N b_N))\ge v(\Delta_N(b_N)).
+\]
+Taking suprema separately proves the depth equality. The fold flattens
+a collar, so \(\res_N\Pi\) need not act as the identity on forms
+supported near the outer edge of \(F^+\). The same local
+identifications in \(X\) give \eqref{eq:restriction} by subtraction.
+There is no claim that \(\res_X\) is an \(\ai\) morphism.
+\end{proof}
+
+\section{The winding-one product problem}\label{sec:graph}
+
+Throughout this section let \(N\looparrowright\C^n\) be a closed
+graded exact immersion with the orientation data of Section~\ref{sec:data}.
+Assume that all ordinary stable trees meeting a relatively compact
+embedded patch \(\overline{\test}\) are constant and have no switches.
+The construction of Section~\ref{sec:cap} has this property. Translate
+the first complex coordinate so that its modulus on the immersion is
+at most \(D>0\). Fix \(B>\pi D^2\). Translation alters the primitive
+by an exact ambient differential, hence preserves the weights.
+
+\subsection{A forcing term with a controlled negative part}
+
+Choose \(f\in C_c^\infty(\mathring{\bD};\R_{\ge0})\) such that
+\begin{equation}\label{eq:f}
+ \int_{\bD} f\,dA_{\rm eucl}>\pi D,\qquad
+ \int_{\bD} f^2\,dA_{\rm eucl}<B .
+\end{equation}
+Indeed multiply a number between \(D\) and \(\sqrt{B/\pi}\) by
+interior cutoffs tending boundedly to one. Let
+\(\zeta:[0,1]\to[0,1]\) be smooth, equal to zero near zero and one
+near one. In a distinguished disk coordinate consider
+\begin{equation}\label{eq:forced}
+ \partial_{\bar z} W=\zeta(t)f(z)e_1,\qquad
+ \partial_{\bar z}=\tfrac12(\partial_x+I\partial_y).
+\end{equation}
+Write \(W\) for the vertical coordinate or map. We will
+use a degree-one horizontal projection to supply the coordinate and
+to specify which component receives the inhomogeneous term.
+
+\begin{lemma}\label{lem:force}
+For a stable tree with one component satisfying \eqref{eq:forced}
+and all others ordinary, let \(e\) be its signed vertical area. If the
+output is diagonal and all vertical boundary arcs lift to \(N\), then
+\begin{equation}\label{eq:forcebounds}
+ e=-\sum_{\text{inputs }x}w(x),\qquad e\ge-B,\qquad
+ E_{\dir}\le e+2B ,
+\end{equation}
+where \(E_{\dir}\) is the total half Dirichlet energy in the vertical
+factor. Here all switches of \(N\) use its exact primitive. There
+are no such trees at \(t=1\).
+\end{lemma}
+
+\begin{proof}
+The first identity is the lifted Stokes formula. On the distinguished
+disk the area density is \(|W_z|^2-|W_{\bar z}|^2\), and the half
+Dirichlet density is \(|W_z|^2+|W_{\bar z}|^2\). The other components
+have equal area and half Dirichlet energy. Apply \eqref{eq:f}. At the
+last parameter the first coordinate satisfies
+\[
+ \int_{\bD}f\,dA_{\rm eucl}
+    =\frac{1}{2i}\int_{\partial\bD} W_1\,dz .
+\]
+The right side has modulus at most \(\pi D\). This holds also for a
+distinguished component with boundary nodes, by integrating first on
+concentric circles. The projected boundary is continuous at a change
+of lift. This contradicts \eqref{eq:f}.
+\end{proof}
+
+\subsection{A compatible almost complex family}
+
+The vertical equation can be realized without an assumption about
+virtual perturbations of an inhomogeneous operator. We record the
+symplectic form as well as the almost complex structure.
+
+Let \(Y=\C_z\times\C^n_W\), \(z=x+iy\), with immersed boundary
+\(S^1\times N\). For a large \(M_0\) choose a radial cutoff
+\(\xi\) equal to one on \(|W|\le M_0\), supported in
+\(|W|\le 2M_0\), with derivative bounded by a fixed multiple of
+\(M_0^{-1}\). Extend \(f\) by zero. Put
+\[
+ H_t=2\zeta(t)f(z)\operatorname{Re}(W_1)\xi(W),\qquad
+ \Omega_t=\omega_0+\kappa\,dx\wedge dy+d(H_t\,dy),
+\]
+where \(\omega_0\) is vertical and
+\(\kappa>1+\sup_{t,z,W}|\partial_x H_t|\) with \(\pi\kappa>B\).
+Let \(\mathcal Z_t\) be the vertical vector field determined by
+\(\omega_0(\mathcal Z_t,\cdot)=d_W H_t\). The horizontal symplectic complement
+of the vertical bundle is spanned by
+\[
+             \partial_x,\qquad \partial_y+\mathcal Z_t .
+\]
+The mixed terms cancel since
+\(d(H_t\,dy)(\partial_y,v)=-d_WH_t(v)\) for vertical \(v\).
+The area of this pair is \(\kappa+\partial_xH_t>0\). Use \(I\) on
+the vertical factor and send the first horizontal vector to the second.
+This gives an \(\Omega_t\)-compatible structure \(J_t\), product near
+the boundary condition. The projection to \(z\) is holomorphic.
+If a fixed ambient form is required, the compactly supported Moser
+field defined by
+\(\iota_{V_t}\Omega_t=-(\partial_t H_t)dy\) pulls the forms back to
+\(\Omega_0\) and is zero near the boundary condition. We use the
+unpulled coordinates to describe the solutions.
+
+\begin{proposition}[Graph description]\label{prop:graph}
+In total horizontal winding one there is exactly one nonconstant
+horizontal component. It projects biholomorphically to the unit disk.
+Its vertical map satisfies \eqref{eq:forced}, for \(M_0\) sufficiently
+large independently of the solution. All other disk components are
+ordinary vertical disks at constant angles. The product area is
+\(\pi\kappa+e\).
+\end{proposition}
+
+\begin{proof}
+Each horizontal projection with boundary on the circle is either
+constant or a finite Blaschke product, as follows by removing its
+interior zeros and applying the maximum principle to the remaining
+nonvanishing factor and its inverse. Degrees add and are nonnegative.
+There are no nonconstant spheres by exactness of \(\Omega_t\).
+A constant sphere tree cannot be stable here, since no interior
+markings are required. Thus winding one gives exactly one horizontal
+isomorphism. Use that isomorphism as a coordinate on its component,
+which we call the principal component. The equation is
+\(2\partial_{\bar z}W=I\mathcal Z_t\). Where \(\xi=1\) one has
+\(\mathcal Z_t=-2\zeta f I e_1\), giving \eqref{eq:forced}.
+
+In the transition region \(|d_W H_t|\) is bounded independently of
+\(M_0\), since \(|W||d\xi|\) is bounded there. If
+\(|\partial_{\bar z}W|\le K_0\), the Cauchy transform of the right
+side has norm at most \(4K_0\), by integrating the kernel
+\(1/(\pi|z-\zeta'|)\) over a disk of radius two. Subtraction gives
+a holomorphic map. The maximum principle bounds the original map by
+\(\sup_N|\iota_N|+8K_0\), where \(\iota_N\) is the auxiliary immersion.
+Ordinary vertical disks have the boundary maximum bound. Choose
+\(M_0\) larger than these bounds, and then choose \(\kappa\) as above.
+This gives both directions of the graph identification. Finally
+\(H_t\) vanishes along the boundary condition, so the integral of
+\(d(H_t\,dy)\) vanishes. The remaining horizontal integral is
+\(\pi\kappa\).
+\end{proof}
+
+The lifted self-intersections of the product are clean circles.
+For an input on a point line we use its pullback along this circle.
+All diagonal inputs are also pulled back from \(N\). The output
+will be paired with the product of a normalized angular one-form
+and a top form on \(N\). This integrates over the output angle,
+including when the output lies on a vertical bubble.
+
+\subsection{Linear reduction at a tree}\label{sec:linear}
+
+We give the local calculation that motivates the relative hypothesis
+below. All linearizations in the following calculation are taken
+before virtual perturbation. Choose the horizontal equation as the
+first block. It is independent of the vertical variables. On the
+principal disk its boundary condition is \(TS^1\) along a degree-one
+map. Its real index is three and it is onto. In the projection
+coordinate a holomorphic variation \(v_0\) satisfies
+\(\operatorname{Re}(v_0/z)=0\) on the circle. The Fourier series
+leaves a purely imaginary constant and a conjugate pair of modes
+at \(\pm1\). These three real dimensions are exactly infinitesimal
+automorphisms of the disk. They disappear upon using the projection
+as a coordinate, with free positions for the special points.
+On a constant horizontal component the scalar real boundary operator
+has constant tangential kernel and zero cokernel.
+
+For horizontal matching take the principal component as root,
+regardless of where the output lies. More explicitly, direct the edges away from that component and choose a particular
+solution of each horizontal inhomogeneous linear equation. The matching
+error at the incoming node of each constant component is a tangent
+vector to the circle. Add its constant kernel vector with the opposite
+sign. Proceeding away from the principal component solves every
+matching equation. The matrix on these kernel vectors in parent-first
+order is triangular with unit diagonal, using child minus parent for
+the equations. The argument applies also to a switching node, whose
+horizontal evaluation is still to a circle. It leaves one free
+angular location for the principal flag toward the output, together
+with the remaining ordered domain data. At a smooth disk these are the
+positions of its boundary flags in the projection coordinate.
+
+After solving the horizontal block, the vertical operator with the
+horizontal coordinate fixed is the ordinary real linearized boundary
+operator, since in the relevant region the forcing term is independent
+of \(W\). The parameter contributes one finite-dimensional column.
+On a principal component a finite-dimensional space of smooth vertical
+sections supported off the markings and nodes suffices for surjectivity.
+Indeed an annihilator of all such sections vanishes in an interior
+open set, hence on the interior by elliptic unique continuation for
+the adjoint. For the operator with smooth-branch point evaluations adjoined, the
+remaining point functionals are killed by variations with arbitrary
+specified boundary values tangent to the smooth branch at the
+distinct markings. There is no vertical tangent constraint at a
+point-sector target. Taking the span of translates deals with finite
+isotropy. For an ordinary bubble one keeps the already chosen
+evaluation-submersive data. For example, suppose an ordinary output attaches to the principal
+component. First solve the principal equation with its chosen
+obstruction space. Prescribe the resulting value at the node on
+the ordinary output by its evaluation submersion. Repeating along
+the rooted tree solves the vertical constraints on that face.
+For a face with the output on an ordinary component one can instead
+prescribe the smooth-branch value on the principal component by
+the augmented evaluation calculation. At a point sector there is
+no vertical matching equation. The horizontal kernel
+of a constant component pairs with its incoming circle constraint in
+the determinant sequence. Changing the order of two such cancellations
+exchanges two kernel factors and two constraint factors, with product
+sign \(+1\).
+
+\subsection{What is required of the virtual construction}
+
+\begin{hypothesis}[Relative graph data, \Gh]\label{hyp:G}
+At each of the finite cuts used below, for the parameterized product
+problem of Proposition~\ref{prop:graph} assume the following.
+\begin{enumerate}
+\item There are compact oriented virtual data with collared parameter
+ends and evaluations, supported on the winding-one problem, with the
+usual nodal boundary and iterated corners. The regular constant
+vertical problem over the test patch at \(t=0\) can be left unperturbed.
+\item Winding-zero components use the circle times the prescribed
+ordinary data of \Vh, including their orientation lines. After solving
+horizontal matching, the chart data at each face are compatible with
+the corresponding fiber products, with the same perturbations on the
+ordinary factors. Relative extension is available over the remaining
+charts, preserving the parameter collars, evaluation supports and
+compatibility on repeated faces.
+\item Integration satisfies virtual Stokes and composition for these
+faces, with the determinant gluing orientation and suspended order
+of the ordinary disk operations. The parameter line is ordered first.
+Specifically, at an input face the orientation on the ordinary
+factor is the one used in its operation. After identifying the
+constant circle with the matching circle, this factor acts in the
+suspended tensor product as an operator of degree one, with the same
+relative Stokes sign as the de Rham differential at that slot.
+This is a requirement on the face identifications before summation.
+\end{enumerate}
+\end{hypothesis}
+
+To locate the extra input precisely, on a vertical bubble the angle is
+a free constant, and the vertical graph is literally its ordinary
+problem. The forcing vanishes on every boundary neck. At the linear
+level Section~\ref{sec:linear} permits vertical obstruction spaces
+extending the prescribed ordinary ones and the direct sum at
+corners. On the thick part the horizontal projection fixes the
+support coordinates for the forcing. The remaining requirements
+include compatible choices of charts under stabilization, uniform
+gluing on the collars of all corners, and a relative extension of
+perturbations over a compact system. Linear surjectivity by itself
+does not supply these requirements.
+
+For context, \cite[Lemma 9.24 and Proposition 9.25]{FII} treat
+componentwise obstruction data for parameterized embedded disk
+problems. Relative extension of collared structures and perturbations
+is addressed in \cite[Section 17, in particular Proposition 17.65]{VCII}.
+For Stokes and composition see \cite[Proposition 9.26 and
+Theorem 10.20]{VCI}. The clean-intersection and orientation issues are
+discussed in \cite[Section 3]{Fuk} and \cite[Section 9]{AF}.
+We do not infer from any one of these statements the simultaneous
+relative choices in \Gh\ for the immersed product. In particular
+\Gh\ does not assume a bound on depth or a relation involving its
+curvature. We derive the relation next.
+
+\section{The parameter boundary and the curvature insertion}\label{sec:forcing}
+
+The scalar identity in this section is the only use of the
+parameterized virtual construction. Assume \Vh\ and \Gh. Let
+\(\eta\) be a smooth top form on \(N\) of integral one supported in
+\(\test\), and let \(\vartheta\) be the positive angular form of
+integral one on \(S^1\). Pair the diagonal output with
+\(\vartheta\wedge\eta\), using the ordered product orientation.
+Require the diagonal part of \(b_N\in\mm\A_N^1\) to vanish on a
+neighborhood of the support of \(\eta\).
+
+\begin{proposition}[Curvature insertion]\label{prop:identity}
+There are signed scalar operations \(\mathcal H_{i,j}\), each term
+weighted by \(T^e\) with \(e\) as in \eqref{eq:forcebounds}, for which
+\begin{equation}\label{eq:identity}
+ \pm1=\sum_{i,j\ge0}\mathcal H_{i,j}
+       (b_N^{\otimes i},\Delta_N(b_N),b_N^{\otimes j})
+       \pmod{\{v>0\}} .
+\end{equation}
+Here the congruence means equality of coefficients of all orders
+at most zero. In particular \(v(\Delta_N(b_N))\le B\).
+\end{proposition}
+
+\begin{proof}
+Take the parameterized winding-one problem with \(k\) boundary
+inputs, one diagonal output and no interior markings. For fixed
+\(t\) the expected dimension is
+\[
+ (n+1)+2+(k+1)-3-\sum_{\rm switches}|x_i|
+      = n+1+k-\sum_{\rm switches}|x_i|.
+\]
+The \(2\) is the Maslov contribution of the circle factor. At a
+switch the common clean circle contributes no transverse grading,
+so the vertical correction is the same as for the corresponding
+point line. One can also obtain this dimension from the free
+horizontal marking positions of Section~\ref{sec:linear}.
+After adding the parameter, and for degree-one inputs, the result is
+\(n+2\) plus the number of diagonal inputs. The product of the
+pulled-back input forms with the output test form thus has degree
+one less than the virtual dimension.
+
+\emph{Parameter ends.}
+At \(t=1\) the compactification is empty by Lemma~\ref{lem:force}.
+At \(t=0\) its vertical projection is a tree of ordinary disks with
+possibly unstable constant components after forgetting the horizontal
+coordinate. Any nonconstant part incident to the test patch is excluded
+by the hypothesis on \(\test\), by retaining the output in the
+stabilization. A constant component contracted during this operation
+has the same vertical value as its attaching point. A switch could
+not occur on a constant tree through the embedded patch. Thus there
+is no contribution with inputs. The problem without inputs is the
+degree-one disk on the first factor and a constant real boundary
+problem on the second, modulo reparametrization. Its evaluation is
+the identity on \(S^1\times\test\). The scalar is \(\pm1\),
+with vertical area zero. At the finite cuts in use, supports can
+be shrunk in \Vh\ and \Gh\ to preserve these conclusions.
+
+\emph{Faces at which the output is on an ordinary component.}
+Cut the edge separating the principal component from this output.
+The ordinary subtree on the output side must be constant through
+the patch, and the node must also evaluate there. If that subtree
+has an ordinary external input its insertion vanishes. Otherwise
+it has only the output and the attaching point, too few flags to
+stabilize a constant disk tree. To see this for a tree of \(d_0\)
+constant disks count \(2(d_0-1)+2<3d_0\) flags. Thus these faces
+give zero. There are no sphere faces.
+
+\emph{Input faces.}
+The remaining faces have the principal component on the output
+side. An ordinary subtree at an input flag consumes a consecutive
+block of the input list, possibly empty. The empty block gives
+\(m_0\) with its own position in the output-side list. In particular
+the case of a one-switch teardrop has only one insertion position
+for the specified rooted splitting. When a zero-energy stable polygon
+is involved it is counted in this rule as well. On a winding-zero
+factor the angle is constant. Integration along that factor of forms
+pulled from \(N\) gives the pullback of the ordinary operation,
+since the circle parameter is common to the evaluation and the
+matching constraint. In oriented local coordinates one orders the
+base circle first on both spaces and cancels the two corresponding
+lines in the relative orientation. The only unpaired angular
+integration is at the tested output.
+
+\emph{Signs and the differential.}
+For clarity, use the bar convention in which inserting an ordinary
+operation after the first \(i\) inputs has the sign
+\[
+       (-1)^{\sum_{r\le i}(|b_r|-1)} .
+\]
+This is the sign of moving the degree-one bar operator past the
+prefix. Compare the input insertion sign with no interior insertions in
+\cite[(9.33), (9.39)]{AF}.
+Here it equals \(+1\). In the product linearization the principal
+component contributes the extra even Maslov index. The output-angle
+factor is outside the inserted block, and the constant angles cancel
+as above. Homotoping the zero-order term to zero preserves the
+orientation of the determinant gluing isomorphism, since the operator
+on the gluing neck is unchanged. With the parameter ordered first the
+outward normal to an input face crosses that parameter once. Moving
+the exterior derivative on the fiber forms past the parameter gives
+the same additional sign. The exterior derivative of the output test
+form is zero. By the relative sign convention in \Gh(iii), the terms
+differentiating an input are precisely the unstable zero-energy part of \(m_1\) with the same relative convention
+as the bubble insertions. In particular an insertion of the wedge
+product must not be counted again as a differentiated input.
+
+Virtual Stokes now groups the terms for each output-side problem
+with \(i\) inputs before a distinguished degree-two flag and \(j\)
+after it. Denote integration on this parameterized problem, with
+the indicated global orientation sign, by \(\mathcal H_{i,j}\).
+The insertion at that flag is the sum over all ordinary arities,
+including zero and the differential. This proves the right side of
+\eqref{eq:identity} coefficientwise. No cancellation argument
+groups together different outer moduli spaces before the entire
+ordinary operation at the flag has been formed.
+
+\emph{Finite scope of Stokes.}
+For a fixed input choose \(\varepsilon>0\) no larger than its nonzero
+orders, arbitrary if it vanishes. A term of total order at most zero
+has \(k\le B/\varepsilon\) by \eqref{eq:forcebounds}. Its vertical
+half Dirichlet energy is at most \(2B\). An ordinary subtree has
+area at most \(B\), as the complementary principal tree has area at
+least \(-B\). In a face the principal side can acquire a distinguished
+extra flag. There is exactly one principal component. The number of
+positive-area ordinary components is bounded by the gap in \Vh,
+and stability then bounds the constant components, including those
+with switches. Taking the remaining corners does not cause an
+unbounded recursion. A positive-area split reduces the remaining
+ordinary energy budget by at least the gap, while a stable constant
+split with no interior marks reduces the remaining number of flags.
+One may therefore perform the grouping just described on one finite
+system. Multiplication adds the actual vertical areas, which explains
+the factor \(T^e\) in \(\mathcal H_{i,j}\). If the full curvature has
+order greater than \(B\), every grouped summand has strictly positive
+order. This contradicts the parameter endpoint.
+\end{proof}
+
+\begin{corollary}\label{cor:localbound}
+For the cap of Proposition~\ref{prop:cap},
+\(0<\depth(\A_F)=\depth(\A_N)\le B\).
+In particular at least one point-line component of the local
+\(m_0\) is \(a_yT^A y\) with \(a_y\ne0\) and \(0<A=w(y)\le B\).
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:identity} to \(\Pi b_F\). The pullback
+of a one-form under a constant map vanishes on \(\test\).
+By \eqref{eq:fold} the order of \(\Delta_F(b_F)\) is at
+most that of \(\Delta_N(\Pi b_F)\), and the two depths agree. For \(b_F=0\) there is no zero-energy
+nullary operation, so the order is positive. An ordinary local
+nullary disk with diagonal output has area zero by exactness and
+cannot contribute. For any fixed switch output the only possible
+area is its weight. This proves the assertion.
+\end{proof}
+
+Thus the local part of Theorem~\ref{thm:depth} is established. Its
+conclusion about \(m_0\) makes no claim about the signs of the
+separate counts of all possible outputs.
+
+\section{The local switch ideal}\label{sec:transfer}
+
+The proof of Theorem~\ref{thm:switch} requires a change in the order of
+two operations. We first form the curvature with formal inputs and
+only then impose a valuation cut. An arity estimate for positive
+Novikov inputs alone would not justify this order.
+
+\subsection{Charging a switch by a one-form}
+
+\begin{lemma}[Disjoint tubes]\label{lem:tubes}
+For each inner degree-one switch \(x\) there is a compactly supported
+one-form \(\beta_x\) in the open inner ball whose pullback to the
+source is the differential of a function with jump \(1\) at \(x\),
+\(-1\) at \(x^\vee\) and zero at every other double point.
+The supports may be chosen pairwise disjoint. One may include a
+specified degree-two output \(y\) with jump \(-1\) at \(y\).
+\end{lemma}
+
+\begin{proof}
+For \(x=(p,q)\) use a source function equal to one near \(q\) and
+zero outside a small neighborhood of \(q\). Its differential is
+supported in an annulus in a single embedded branch disjoint from
+all other sheets. This follows by first taking a double-point chart
+and then a compact annulus avoiding the central intersection.
+Pull the differential back by a tubular projection, multiply by a
+normal cutoff equal to one near the zero section and extend by zero.
+The finitely many double-point charts can be taken disjoint.
+The opposite sector has degree \(n-1\), so no two degree-one
+requirements are made at the same point. The output and its opposite
+have degrees \(2,n-2\), both different from one. Use the negative of
+the same construction for that output.
+\end{proof}
+
+Choose \(\epsilon_x>0\) so that
+\(\epsilon_x\|d\beta_x\|_{\rm comass}\le1\), in the fixed inner
+metric. Use the same construction on both copies in the cap. With
+input multiplicities \(\gamma_x\) and, when desired, the extra output
+charge, write
+\[
+            C=\epsilon_y+\sum_x\gamma_x\epsilon_x .
+\]
+Omit the first term if the output has not been charged. Disjointness
+bounds the comass of the sum of the scaled differentials by one.
+The integral on a tree with one degree-two output and degree-one
+inputs is \(-C\), since that output is read in reverse. Thus
+\begin{equation}\label{eq:charge}
+            C\le E_{\core}
+\end{equation}
+for ordinary trees, where the right side is their area in the open
+inner ball. An upper bound using the closed inner ball suffices as
+well. For a principal tree replace area on the right by vertical
+half Dirichlet energy, using
+\(|\partial_x W||\partial_y W|\le
+ (|\partial_x W|^2+|\partial_y W|^2)/2\).
+All statements apply to a collection of trees joined by linear maps
+preserving sectors. The jump at each internal point line cancels,
+and an internal diagonal map has zero jump, even if it moves the
+evaluation point. For a virtual term we integrate on unperturbed
+representatives of its factors. Only the sector labels and areas
+enter the estimate.
+
+In particular take all input jumps equal to one before scaling, omit
+the output charge, and use an upper bound \(M_1\) on the comass of
+the resulting differential. The number of external degree-one
+switches in an ordinary tree of area \(E\) is at most \(M_1E\)
+when the output is diagonal or of degree two. For a degree-one
+switch output the bound is \(1+M_1E\). These bounds are specific to
+the indicated degrees and orientations of external flags.
+
+\subsection{A sectorwise contraction}
+
+Assume \(H^1(F;\C)=H^2(F;\C)=0\). Use a contraction of the diagonal
+de Rham complex of \(F^+\) onto its cohomology. On point lines take
+the identity with homotopy zero. Denote the resulting complex by
+\(H_F\), with inclusion \(\mathsf i\), projection \(\mathsf p\),
+and homotopy \(\mathsf h\) of degree \(-1\), normalized by
+\[
+ d\mathsf h+\mathsf h d=1-\mathsf i\mathsf p,\quad
+ \mathsf p\mathsf i=1,\qquad
+ \mathsf p\mathsf h=\mathsf h\mathsf i=\mathsf h^2=0 .
+\]
+These data exist by splitting cycles and boundaries over \(\C\).
+Positive-valuation completion is taken after the splitting.
+
+We recall the transfer in enough detail to keep track of its nullary
+terms and its internal edges. On the suspended tensor coalgebras include
+the empty word and take deconcatenation coproduct \(\nabla\).
+Use tensor powers of \(\mathsf i,\mathsf p\) and the tensor homotopy
+which at a chosen position applies \(\mathsf h\), with
+\(\mathsf i\mathsf p\) to its left and the identity to its right,
+summed with the Koszul signs. Write the same letters for these
+extensions. In particular
+\[
+ \nabla\mathsf h=(\mathsf h\otimes1+
+       \mathsf i\mathsf p\otimes\mathsf h)\nabla .
+\]
+Let the complete bar differential be \(Q=d+\mathsf D\), where
+\(d\) is the zero-energy unary part. Set
+\begin{equation}\label{eq:hpt}
+ \incl=(1+\mathsf h\mathsf D)^{-1}\mathsf i,\qquad
+ \proj=\mathsf p(1+\mathsf D\mathsf h)^{-1},\qquad
+ Q_H=\mathsf p\mathsf D\incl .
+\end{equation}
+The inverses are geometric series. For fixed input length and energy
+cut, every nullary operation costs positive energy, and every remaining
+zero-energy summand of \(\mathsf D\) strictly decreases length.
+This proves local finiteness, also for the empty word.
+
+\begin{lemma}\label{lem:hpt}
+The two maps in \eqref{eq:hpt} are filtered coalgebra maps with
+\(\proj\incl=1\). The operator \(Q_H\) is a square-zero coderivation,
+and \(Q\incl=\incl Q_H,\ \proj Q=Q_H\proj\). Every internal edge in
+the expansions preserves the sector.
+\end{lemma}
+
+\begin{proof}
+The recursions are
+\(\incl=\mathsf i-\mathsf h\mathsf D\incl\) and
+\(\proj=\mathsf p-\proj\mathsf D\mathsf h\). They give
+\(\mathsf h\incl=\proj\mathsf h=0\) and
+\(\mathsf p\incl=\proj\mathsf i=\proj\incl=1\).
+Apply \(\nabla\) to the first recursion. Substituting
+\((\incl\otimes\incl)\nabla\) for \(\nabla\incl\) in its correction term
+gives
+\[
+ (\mathsf h\mathsf D\incl\otimes\incl+
+   \mathsf i\otimes\mathsf h\mathsf D\incl)\nabla
+  =(\mathsf i\otimes\mathsf i-\incl\otimes\incl)\nabla .
+\]
+Uniqueness in the finite recursion proves the coalgebra identity.
+For the second map use
+\[
+ (\proj\otimes\proj)\nabla(1+\mathsf D\mathsf h)
+   =(\proj\otimes\proj+\proj\mathsf D\mathsf h\otimes\proj
+       +\mathsf p\otimes\proj\mathsf D\mathsf h)\nabla
+   =\nabla\mathsf p .
+\]
+The signs here are those of composition on the graded tensor product.
+Now \(Q_H=\proj\mathsf D\mathsf i\) by the series identity.
+The coderivation rule follows from \(\mathsf p\incl=1\).
+Since \(d\mathsf D=-\mathsf D Q\) and \(Q\mathsf D=-\mathsf Dd\),
+expanding the recursions gives
+\[
+ (1+\mathsf h\mathsf D)Q\incl=\mathsf i Q_H,\qquad
+ \proj Q(1+\mathsf D\mathsf h)=Q_H\mathsf p .
+\]
+This proves the intertwining identities, whence \(Q_H^2=0\).
+Only the original contraction acts along an edge, and its three
+maps preserve sectors.
+\end{proof}
+
+The nullary parts of the maps have positive valuation or vanish.
+Thus Lemma~\ref{lem:comparison} identifies the two depths.
+The construction is purely algebraic once the geometric model is
+given. Compare the finite filtered constructions in
+\cite[Sections 3.5 and 3.7]{AJ}.
+
+\subsection{A polynomial certificate}
+
+Write \(Z=\sum_jZ_jx_j\) when used as an input and put
+\(b_F(Z)=\incl_*Z\). The point part is exactly \(Z\), since
+\(\mathsf h\) is zero on point lines. The diagonal part has positive
+order. An ordinary tree with diagonal output and a switch input has
+positive area by \eqref{eq:charge}, and nullary vertices have
+positive area as well. In each finite cut the entries are polynomials
+by the arity bounds following Lemma~\ref{lem:tubes}.
+Since \(H_F^2\) consists only of point lines, the morphism equation gives
+\begin{equation}\label{eq:factor}
+ \Delta_F(b_F(Z))=\sum_{i=1}^{d_2} f_i(Z)\,\mathcal L_i(Z),
+ \qquad
+ \mathcal L_i(Z)=\sum_{a,b'\ge0}
+ \incl_{a+1+b'}(Z^{\otimes a},y_i,Z^{\otimes b'}).
+\end{equation}
+The distinguished degree-two slot is uncharged and the resulting
+output also has degree two. Hence the entries of \(\mathcal L_i\)
+are again polynomial at fixed energy.
+
+\begin{proof}[Proof of Theorem~\ref{thm:switch}]
+Use \(\Pi b_F(Z)\) in the parameterized Stokes calculation. This
+substitution has some order-zero coefficients. We justify it directly
+on the terms before Stokes. Continuity on the positive ideal alone
+would not justify the substitution. Expand the transfer trees attached
+to the external slots. Denote their total ordinary area by
+\(E_{\rm add}\). Through total order zero,
+\[
+ e+E_{\rm add}\le0,\qquad
+ E_{\rm add}\le B,\qquad
+ M_1(e+2B+E_{\rm add})\le 2M_1B .
+\]
+The last expression bounds the number of formal input letters by
+integration of the common charging form on the principal tree and
+the attached trees. For a diagonal pullback the jump is zero. On
+either copy every point-line edge is matched with the same jump
+data. Equivalently, bound the direct switch slots on the principal
+tree by \(M_1(e+2B)\). All its other slots have positive-order
+diagonal input, bounded below by the ordinary energy gap.
+The point slots of the inclusion have no nonlinear corrections.
+These observations bound both the original number of slots and the
+total number of letters after substitution. The same bounds hold
+with a single uncharged degree-two slot for the factored problems
+in \eqref{eq:factor}. In particular the finite systems may be chosen
+before combining any of the polynomials.
+
+Multiply \eqref{eq:identity} by \(T^B\) and reduce modulo valuation
+strictly greater than \(B\). By \eqref{eq:fold} the curvature
+slot is \(\Pi\Delta_F(b_F(Z))\). Insert \eqref{eq:factor} and
+collect each \(f_i\). Every remaining coefficient has nonnegative
+valuation after the shift, since \(e\ge-B\). The patch condition
+holds identically as a polynomial, by the constant fold on \(\test\).
+We obtain polynomials \(g_i\) over \(\oo_B\) with
+\begin{equation}\label{eq:certificate}
+                   \sum_i g_i f_i=T^B .
+\end{equation}
+We absorbed the common endpoint sign in the \(g_i\). This proves
+\eqref{eq:ideal}, in particular \(d_2\ne0\).
+
+For one equation let \(a_f,a_g\) be the minimum orders among the
+coefficients of \(f_1,g_1\). Their sum is at most \(B\), since their
+product survives the cut. At this summed order the coefficient
+polynomial is the product of the two initial polynomials over \(\C\).
+It is nonzero. Thus \(a_f+a_g=B\) and the two initial polynomials
+multiply to one. Both are nonzero constants.
+
+Every monomial contributing to \(f_1\) has area exactly
+\(w(y)-U(\gamma)\), by \eqref{eq:S} at each vertex and cancellation
+on internal edges. In particular the constant has order \(A=w(y)>0\),
+because a tree without inputs needs a positive-area nullary vertex.
+We have \(A\le B\). Every nonconstant monomial with \(U(\gamma)\ge0\)
+would have order at most \(A\), so its total coefficient vanishes.
+These are all visible at the original cut, even if the formula is
+later read in a larger system. This proves \eqref{eq:single}.
+Every positive input leaves the leading order \(A\) unchanged.
+Applying both comparisons of Lemma~\ref{lem:hpt} gives
+\(\depth(\A_F)=A\).
+\end{proof}
+
+\begin{example}\label{ex:ideal}
+A two-equation calculation illustrates why individual leading terms
+need not be constant. Through order eight take
+\(f_1=T^7-T^5 Z_1Z_2\) and \(f_2=T^3 Z_1\). Then
+\[
+                 Tf_1+T^3 Z_2 f_2=T^8 .
+\]
+The first equation vanishes at \(Z_1=T,\ Z_2=T\), but the second
+has order four. This is an algebraic illustration only. Commuting
+variables are essential in the initial-polynomial argument and no
+vanishing of individual ordered disk counts follows from it.
+\end{example}
+
+\section{Passage to the closed target}\label{sec:escape}
+
+\subsection{A finite cylinder estimate}
+
+The relative area in \eqref{eq:escape} is strictly positive without
+any change of structure. A quantitative version also controls the
+actual area, including when \(S\) is large and negative. Recall
+\(s=|z|^2\) and the structures of Lemma~\ref{lem:cut}.
+The minimum positive time \(\tau\) exists. The Reeb field is
+transverse to the compact embedded \(\Lambda\), giving a uniform
+interval of positive times with no chord. Compactness supplies the
+minimum, and the Hopf return at \(\pi\) gives \(\tau\le\pi\).
+
+\begin{proposition}\label{prop:flux}
+For any finite energy bound \(M_E\) and any \(\eta_0>0\), there is
+a structure of the indicated form, changed only outside a prescribed
+short inner collar, for which every escaping tree of area
+\(E\le M_E\) satisfies
+\begin{align}
+ E-E_{\core}&\ge(R^2-\rho^2)\tau-\eta_0,\label{eq:real}\\
+ E-S&\ge R^2\tau-\eta_0 .\label{eq:relative}
+\end{align}
+Here \(E_{\core}\) denotes the area inside radius \(\rho\).
+\end{proposition}
+
+\begin{proof}
+Fix a band \(s_0\le s\le s_1<R^2\) outside the short collar. Make
+its length in the coordinate \(u\) arbitrarily large by increasing
+\(du/ds\) on the interior, with the standard value on the buffers.
+By \eqref{eq:cut}, on any regular section \(s_*\) in that band,
+\begin{equation}\label{eq:fluxbounds}
+ \begin{split}
+ \mathfrak q(s_*)&\le M_E/(R^2-s_1),\\
+ E-E_{\core}&\ge(s_*-\rho^2)\mathfrak q(s_*),\\
+ E-S&\ge s_*\mathfrak q(s_*),\qquad
+ E_{\core}\le S+\rho^2 \mathfrak q(s_*).
+ \end{split}
+\end{equation}
+For the first bound use the band up to any larger regular level
+and let it increase to \(R^2\). For the second use the band from
+just above \(\rho^2\), and use monotonicity of \(\mathfrak q\) at its lower end.
+The last bound follows either by subtraction on that band or by the
+first identity of \eqref{eq:cut} at the lower end. No bound on the
+signed sum of jumps is needed.
+
+Write \(f_S\) for the spherical part of a map and
+\(\pi_\alpha\) for projection onto \(\ker\alpha\) along \(R_\alpha\).
+Use the metric in which \(R_\alpha\) is unit, perpendicular to
+\(\ker\alpha\), with horizontal metric \(d\alpha(\cdot,J\cdot)\).
+At a regular \(u\)-level set
+\[
+ \mathcal E(u)=\int_{\mathrm{cut}}
+  \frac{|\pi_\alpha df_S(j_{\rm dom}\mathbf n)|^2}
+       {|\nabla(u\circ f)|}\,dl .
+\]
+By coarea, the integral of \(\mathcal E\) in \(u\) is at most the
+integral of \(d\alpha\) on the band. The equality of the two
+horizontal derivative norms on an orthonormal pair follows from
+the Cauchy--Riemann equation. The last integral is at most
+\(M_E/s_0\), since both terms of \(d(s\alpha)\) are nonnegative
+on these curves. There is consequently a regular level where
+\(\mathcal E\le 2M_E/(s_0 L_u)\), with \(L_u\) the length of the
+band. All integrals here sum over the components of the tree.
+
+The cut is nonempty. Each of its arcs or circles admits the increasing
+parameter of accumulated \(\alpha\)-integral by the normal formula
+of Lemma~\ref{lem:cut}. On an interval of length \(T_0>0\) in this
+parameter its spherical projection satisfies
+\begin{equation}\label{eq:almostReeb}
+  \dot\gamma=R_\alpha+v_\alpha,\qquad
+  \int_0^{T_0}|v_\alpha|^2\,dt\le\mathcal E .
+\end{equation}
+Indeed the normal derivative in the denominator above is exactly
+the change of parameter. There is a uniform lower bound on \(T_0\)
+when \(\mathcal E\) is small. Otherwise take a sequence with
+\(T_0,\mathcal E\to0\). Its lengths are at most
+\(T_0+\sqrt{T_0\mathcal E}\). For an arc, close the endpoints on a
+single embedded chart of \(\Lambda\) by a path of length at most a
+fixed multiple of that length. Compact embeddedness gives the chart
+and the uniform constant for all sufficiently short arcs. This
+adds zero \(\alpha\)-integral. A circle needs no closure. Subtracting
+the constant covector at the initial point in a coordinate chart
+bounds the integral around the loop by a constant times squared
+length. It follows that
+\[
+             T_0\le c_0(T_0+\sqrt{T_0\mathcal E})^2 ,
+\]
+which is impossible after division by \(T_0\).
+
+The upper bound for \(\mathfrak q\) in \eqref{eq:fluxbounds} bounds the times.
+Along a sequence of expanding bands in the \(u\) coordinate, but
+with \(s_0,s_1\) fixed, any sequence of such components thus has a
+subsequence with convergent positive times and convergent initial
+points. Applying the inverse Reeb flow for time \(t\) to \(\gamma(t)\)
+gives speed at most a fixed multiple of \(|v_\alpha|\). The endpoint
+error tends to zero by \eqref{eq:almostReeb}. The limit is a chord
+with endpoints on \(\Lambda\), or a closed orbit. Every such limiting
+time is at least \(\tau\). This proves a uniform lower bound
+\(\mathfrak q(s_*)\ge\tau-o(1)\) at the selected level. First take \(s_0\)
+sufficiently close to \(R^2\), then take a sufficiently long finite
+band and apply \eqref{eq:fluxbounds}.
+\end{proof}
+
+One cannot simply replace \(R^2-\rho^2\) by \(R^2\) in the first
+estimate. For a Reeb chord \(\gamma\) of time \(T_0\), the strip
+\((u,t)\mapsto\sqrt{s(u)}\,\gamma(t)\) is holomorphic and has area
+\((s_{\rm out}-s_{\rm in})T_0\) between its end sections.
+The two estimates measure different quantities even for this strip.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:depth}]
+Put \(d_F=\depth(\A_F)\). Corollary~\ref{cor:localbound} gives
+\(0<d_F\le B\). Under \eqref{eq:threshold} take \(M_E=B\) and
+\(\eta_0\) sufficiently small that the right side of
+\eqref{eq:real} exceeds \(d_F\). Keep the local data fixed.
+For every \(b\in\mm\A_X^1\) the restriction of the escaping contribution
+has order strictly above \(d_F\). If the entire curvature had order
+above \(d_F\), \eqref{eq:restriction} would yield an inner input with
+curvature order above its supremum. This is impossible. The explicit
+sufficient condition follows by solving
+\((R^2-\rho^2)\tau>K_\Lambda\rho^2\). Lemma~\ref{lem:comparison}
+gives the comparison assertion.
+\end{proof}
+
+\subsection{Tests at the actual order of a point output}
+
+Fix the nonzero coefficient \(a_yT^A y\) of Theorem~\ref{thm:all}.
+By \eqref{eq:escape} no escaping nullary term can have this order.
+For \(v(\Delta_X(b))>A\) there must therefore be at least one term
+with nonempty input at exactly this order. Expand the input series
+to the order in question and choose one such term. With the notation
+of \eqref{eq:S}, let \(\vin\) be the sum of the inserted exponents.
+Then
+\begin{equation}\label{eq:match}
+ E+\vin=A,\qquad S=A-U,\qquad E-S=U-\vin,\qquad \vin>0 .
+\end{equation}
+This is a necessary condition for cancellation in the signed sum.
+It uses neither positivity of individual counts nor a choice of
+a distinguished contributing map among maps with the same signs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+All ordinary terms in question have \(E\ge S\). Under \Hd\ one
+has \(U\le0\), contrary to \eqref{eq:match}. This argument allows
+zero primitive differences. For nonzero differences \Hd\ says
+exactly that no positive-weight point has \(\nu=1\).
+
+In the second case connect the two preimages of each jump in \(F\)
+by an oriented path from the incoming to the outgoing lift. Its
+projection is a loop in the ball. Attach a disk spanning that loop,
+with the path direction used to fill in the missing boundary
+segment. The added area is the primitive at the outgoing point
+minus the primitive at the incoming one. The sum is \(-S\).
+One may do this componentwise, since opposite labels at an inner
+node have opposite corrections. The exterior is embedded, so no
+other switch requires a path. Add the sphere periods. This proves
+\[
+                        E-S\in\delta\Z .
+\]
+It does not require \(E\in\delta\Z\) for a disk with corners.
+Since \(U\in\delta\Z\), \eqref{eq:match} gives
+\(\vin\in\delta\Z_{>0}\). But \eqref{eq:charge} with the output tube
+included gives \(E\ge\epsilon_y>0\). Hence \(\vin<A\le\delta\),
+a contradiction.
+\end{proof}
+
+The same conclusion under the period hypothesis holds if for each
+inner degree-one input there is a number
+\(\widehat w(x)\in\delta\Z\) with
+\(0\le\widehat w(x)-w(x)\le\epsilon_x\).
+In fact \(0<\widehat U-(E-S)=\vin+\widehat U-U
+\le A-\epsilon_y<\delta\), with hats denoting sums of the rounded
+weights. This is a one-sided error allowance.
+
+\subsection{Testing the spectrum}
+
+Let \(\Sigma\) be the set of all nonempty finite sums of positive
+times of chords and closed orbits, with repetitions. The following
+refinement only uses finite cylinders.
+
+\begin{lemma}[Necessary window]\label{lem:window}
+For a point component as in Theorem~\ref{thm:all}, if the curvature
+order can exceed \(A\) for arbitrarily long bands approaching the
+outer sphere, then there is an inner input multiplicity vector
+\(\gamma\) with \(C\le A\) satisfying one of
+\begin{align}
+ &0<U\le A-C, \label{eq:innerwindow}\\
+ &R^2\sigma\le U\le A+\rho^2\sigma-C
+                    \quad\text{for some }\sigma\in\Sigma .\label{eq:window}
+\end{align}
+There are only finitely many vectors to test. In the single-output
+case of Theorem~\ref{thm:switch}, \eqref{eq:window} alone is necessary.
+\end{lemma}
+
+\begin{proof}
+Take a sequence of bands whose two radii tend to \(R\) and whose
+\(u\)-lengths tend to infinity. Select a term as in
+\eqref{eq:match} in each model. Equation~\eqref{eq:charge} bounds
+the multiplicity of each inner degree-one input by \(A/\epsilon_x\).
+Pass to a fixed vector, without fixing any lower bound for \(\vin\).
+An inner term has \(E=S\), giving \eqref{eq:innerwindow}.
+
+Otherwise the selected cuts in Proposition~\ref{prop:flux} have
+\(s_*\mathfrak q(s_*)\le E-S\le U\). This bound remains uniform as the bands
+approach the outer sphere. The noncollapse argument there bounds
+the number of components, so on a subsequence \(\mathfrak q(s_*)\to\sigma\)
+with \(\sigma\in\Sigma\). Now
+\[
+     s_*\mathfrak q(s_*)\le U-\vin,\qquad
+     C\le E_{\core}\le A-U+\rho^2 \mathfrak q(s_*) .
+\]
+Passing to the limit proves \eqref{eq:window}. The first inequality
+in that window is weak because the inputs may change with the band.
+
+In the single-output case put \(b_F=\res_X b\) and apply
+\eqref{eq:comparison} to \(\proj\) in \eqref{eq:hpt}. By
+\eqref{eq:single} the left side has nonzero coefficient at order
+\(A\). Substituting \eqref{eq:restriction} on the right, the
+\(\res_X\Delta_X\) terms have strictly higher order. Thus a
+contribution at order \(A\) must involve an escaping tree inserted
+in the distinguished slot, together with ordinary local transfer
+vertices. The local vertices have area exactly their signed jump sum.
+Adding them preserves both inequalities above, with their areas
+included in \(E_{\core}\). The cut is taken only on the escaping
+tree. Internal point charges cancel and diagonal edges have zero
+charge. The finite multiplicity and limit arguments now give only
+\eqref{eq:window}.
+\end{proof}
+
+\begin{proposition}[Spectral rounding]\label{prop:grid}
+Assume \Vh\ and the geometry and nonzero component of
+Theorem~\ref{thm:all}. Fix a step \(\delta\ge A\). Suppose
+\(0\le\widehat w(x)-w(x)\le\epsilon_x\) with
+\(\widehat w(x)\in\delta\Z\) for all inner degree-one switches.
+For each positive chord or orbit time \(T_0\) needed below suppose
+\begin{equation}\label{eq:grid}
+             [\rho^2T_0,R^2T_0)\cap\delta\Z\ne\varnothing .
+\end{equation}
+Then for a sufficiently long finite outer band,
+\(\depth(\A_X)\le A\), with the same bound under \Mh. It suffices
+to check times at most
+\(\max_{C\le A}\max(0,U)/R^2\), using zero if the list is empty.
+In particular if all \(\rho^2T_0\) already lie on the grid, the
+test imposes no additional lower bound on \(R/\rho\).
+\end{proposition}
+
+\begin{proof}
+In \eqref{eq:innerwindow} one would have
+\(0<\widehat U\le A-\epsilon_y<\delta\).
+For \eqref{eq:window}, sum one choice in \eqref{eq:grid} per
+component of \(\sigma\) to give a grid element \(Q_0\) with
+\(\rho^2\sigma\le Q_0<R^2\sigma\). Hence
+\[
+           0<\widehat U-Q_0\le A-\epsilon_y<\delta .
+\]
+Both conclusions contradict integrality on the grid.
+If there were no suitable finite band we could choose the sequence
+used in Lemma~\ref{lem:window}. Finally each constituent time is
+bounded by \(\sigma\le U/R^2\).
+\end{proof}
+
+The number of multiplicity vectors is finite even for a degenerate
+link. This does not imply that one has an algorithm listing its
+entire action spectrum. The window is a necessary condition on
+actual curves. It gives no gluing theorem for compatible numerical
+data.
+
+
+\section{The fixed-source problem}\label{sec:local}
+
+In this section the filling is an oriented connected exact
+Maslov-zero immersion in the ball with a fixed parametrized conical
+boundary germ, and \(n=2m\ge6\). We use neither the de Rham
+operations nor the relative virtual family. We prove
+Theorem~\ref{thm:local} by a one-copy version of the cap construction,
+a direct index calculation for the two radial traces, and an argument
+in the free chord algebra.
+
+\subsection{A closure with many homology classes}
+
+\begin{lemma}\label{lem:onecap}
+For a loose boundary germ and any integer \(b_*>0\), the filling
+can be closed, after a common rescaling, to a compact exact graded
+immersion in \(\C^n\) with the same double points, with an embedded
+cap and with total Betti number greater than \(b_*\) over any field.
+If the filling is spin the closure may be chosen spin.
+\end{lemma}
+
+\begin{proof}
+Use the oriented double
+\(\mathrm{Dbl}(F)=\partial(F\times[0,1])\), with corners rounded.
+On the second side form the connected sums of
+Proposition~\ref{prop:cap}, now choosing
+\[
+        u_2-u_3=-j-\chi(F).
+\]
+Taking both integers large with this difference gives a closed source
+\(N\) with \(\chi(N)=-2j\) and the required total Betti number. Each
+summand contributes two homology generators in intermediate degrees,
+including the case of \(S^3\times S^3\). Product and connected-sum
+spin structures give the spin assertion.
+
+The differential of the original filling immersion complexifies to a
+trivialization of \(TF\otimes\C\). Restriction from the product
+cobordism gives a stable complex trivialization on the double, which
+persists through the connected sums and destabilizes in rank \(n\)
+as in Proposition~\ref{prop:cap}. We need this trivialization to
+agree with the original differential over the first side and a
+small collar. Choose the metric there to be the induced metric.
+The difference of the two unitary frames is a map to \(U(n)\).
+It extends because the first side with a short collar is a retract
+of the double with the added summands. Indeed one can collapse the
+extra summands to their attaching disks, fold the double and move
+the cutting hypersurface by a collar isotopy. Smooth the extension
+relative to a slightly smaller prescribed region. Correct the
+determinant by extending its real argument as before. This gives
+formal relative data of Maslov class zero.
+
+Realize the second side by \cite[Theorem 4.6]{HP}. Apply the
+avoidance and negative-tail construction of
+Proposition~\ref{prop:cap} with one center. Temporary attachment of
+a small copy of \(F\) gives
+\[
+              0=\chi(N)+2(j+j_{\capper})=2j_{\capper}.
+\]
+The hypotheses of \cite[Theorem 2.3]{EM} hold as before, this time
+with one loose negative end. Its conclusion gives the embedded cap
+after cutting sufficiently far down the tail. Attachment and
+rescaling give the claimed closure.
+\end{proof}
+
+The same temporary-attachment calculation before eliminating the cap
+intersections proves invariance of \(j\) for a fixed source and
+parametrized boundary germ. Use the same immersed cap for both
+fillings. The two closed sources have the same Euler characteristic
+and the cap has the same intersection sum. This argument does not
+need the outer boundary to be loose.
+
+\begin{proposition}\label{prop:positive}
+Every filling of a connected loose link in this section has a
+positive-weight degree-two switch.
+\end{proposition}
+
+\begin{proof}
+First separate any zero primitive differences. On one branch choose
+a small source function constant near the preimage and zero beyond a
+small neighborhood. Replace the branch in its cotangent model by
+the exact differential graph, with the sign chosen to give the
+desired change of primitive. The difference between the local
+ambient primitive and the cotangent primitive is exact, and at the
+two ends of the transition the graph is unchanged. Thus the jump
+can be varied in either direction. Disjoint supports and a sufficiently
+small perturbation preserve the double points, tangent planes there,
+and old nonzero signs. At each zero choose the new positive-weight
+direction to have degree different from two. This is possible because
+the indices add to \(n\ge6\).
+
+Use Lemma~\ref{lem:onecap} with \(b_*=2\dbl\), increasing it to one
+if necessary. The lift at height \(-h\) is a closed connected embedded
+chord-generic Legendrian. Its projection is horizontally displaceable
+by cutting off a sufficiently large translation on a neighborhood
+of the compact translation track. The change from the radial primitive
+to the usual contactization coordinates is an exact change of height.
+The number of chords is \(\dbl\).
+
+If no chord has degree one, the degree \(-1\) differential with
+coefficients in \(\F_2\) has no constant term on any generator.
+Sending all chords to zero therefore gives a graded augmentation,
+hence a graded one-dimensional representation of the characteristic
+algebra. The bound of \cite[Theorem 1.6, (1.2)]{DRG} gives
+\[
+       b_i(N;\F_2)\le c_i+c_{n-i}\quad(0\le i\le n),
+       \qquad \sum_i b_i(N;\F_2)\le2\dbl ,
+\]
+where \(c_i\) counts chords of degree \(i\). This contradicts the
+choice of closure. A chord of degree one has positive-weight
+switch degree two by \eqref{eq:degree}. It cannot be one of the
+separated zero differences, which proves the original statement.
+\end{proof}
+
+\subsection{The two traces with their ordered indices}
+
+We compute the trace in the cusp model of
+\cite[Sections 2.1--2.2]{EEMS}. Work in contact coordinates with
+form \(dz-y_{\rm c}\,dx_{\rm c}\), where \(x_{\rm c}\in\R^{n-1}\).
+In the following local calculation abbreviate the front base coordinates
+by \(\mathbf x\). The two sheets are \(\pm H_{\rm c}\) with
+\[
+ H_{\rm c}(\mathbf x)=\tfrac{2\sqrt2}{3}\mathbf x_1^{3/2},
+ \qquad \mathbf x_1>0 .
+\]
+Put a nonnegative radial bump \(\psi\) inside this half-space, with
+one nondegenerate maximum greater than one, strictly decreasing away
+from the center in its positive set and flat at the edge. Set
+\(\phi=2H_{\rm c}\psi\). The lower sheet changes to
+\(g=-H_{\rm c}+\chi_0(t/L_0)\phi\) while the upper one stays fixed.
+For the forward trace take a smooth step \(\chi_0\) from zero to one,
+with positive derivative throughout its open transition. For the
+reverse trace use the decreasing step. The endpoint region where the
+lower front has passed the upper one is a ball with regular boundary.
+
+The lower suspension in the symplectization is
+\[
+  (t,\mathbf x)\longmapsto
+    (t,\mathbf x,g_{\mathbf x},g+g_t),\qquad
+  e^t(dz-y_{\rm c}\,d\mathbf x)\longmapsto d(e^t g_t).
+\]
+It is the \(g_t\) term in the last coordinate that makes this
+Lagrangian. If the contact chart has conformal factor \(c>0\),
+replace the target symplectization coordinate by \(t-\log c\).
+This keeps the primitive in the displayed formula. The chart can be
+chosen to contain only the two portions of the cusp under consideration.
+Use a small supported modification inside it and take \(L_0\) large
+so that the additional \(g_t\) displacement stays in the chart.
+The rest is the unchanged cylinder. After the conformal coordinate
+change the transition still occupies a compact radial band.
+
+\begin{lemma}[Trace index]\label{lem:trace}
+Each of these suspensions has exactly one transverse double point
+for \(L_0\) sufficiently large. The forward point has normalized
+sign \(+1\) and \(\nu=2\). The reverse point has normalized sign
+\(-1\) and \(\nu=n-1\).
+\end{lemma}
+
+\begin{proof}
+In coordinates \(\mathbf Q=(t,\mathbf x)\),
+\(\mathbf P=(e^tz,e^ty_{\rm c})\) the primitive is
+\(d(e^tz)-\mathbf P\,d\mathbf Q\). The sheets are gradient graphs of
+\(e^tH_{\rm c}\) and \(e^tg\). With
+\(G_{\rm c}=g-H_{\rm c}\), the equations for a double point are
+\[
+ G_{\rm c}+L_0^{-1}\partial_\upsilon G_{\rm c}=0,\qquad
+ \nabla_{\mathbf x}G_{\rm c}=0,\qquad \upsilon=t/L_0 .
+\]
+At \(L_0^{-1}=0\) they say
+\(\chi_0\psi=1,\ \nabla\psi=0\). This selects the maximum and
+a unique interior parameter. The Jacobian is block triangular with
+scalar entry \(\chi_0'\phi\ne0\) and negative definite spatial
+block. The implicit function theorem gives a unique nearby point.
+No other points appear, by compactness of the supported transition,
+separation outside it and regularity of the final level set. The
+unchanged cusp tip is one smooth sheet.
+
+Let \(\mathbf B\) be the Hessian of \(e^tG_{\rm c}\) at this
+critical point. Dividing by \(e^t\) gives
+\[
+ \begin{pmatrix}
+ \chi_0'\phi/L_0+\chi_0''\phi/L_0^2 &
+            \chi_0'(\nabla\phi)^{\mathsf t}/L_0\\
+ \chi_0'\nabla\phi/L_0 & (G_{\rm c})_{\mathbf x\mathbf x}
+ \end{pmatrix}.
+\]
+The Schur complement of the negative spatial block is
+\(\chi_0'\phi/L_0+O(L_0^{-2})\).
+Thus the positive inertia \(r_+\) is one in the forward direction
+and zero in the reverse direction.
+
+It remains to determine the integer shift of the graph phases.
+Parametrize the original cusp by
+\(\mathbf x_1=v_0^2/2,\ (y_{\rm c})_1=v_0,\ z=v_0^3/3\).
+On crossing from \(v_0>0\) to \(v_0<0\), the tangent in the first
+cusp plane has components \((v_0,e^t)\). The other entries coupling
+to that plane tend to zero at the tip. The standard graph phases
+\(\operatorname{tr}(\arctan\operatorname{Hess})/\pi\) tend to
+\(1/2\) and \(-1/2\), respectively. Continuity thus adds one to
+the phase of the lower graph relative to the upper. This shift
+continues along the graphs to the intersection.
+
+Subtract the upper Hessian from both graph matrices through a
+common symplectic shear, then diagonalize the difference.
+Transversality is preserved. In a positive eigen-direction the
+positive angle from upper to lower is \(\arctan\mu\), in a negative
+one it is \(\pi+\arctan\mu\). By \eqref{eq:degree} the switch
+from upper to lower has degree \(1+r_+\), and its inverse has
+degree \(n-1-r_+\). The lower primitive is \(e^tg_t\) relative to
+the upper one. It is positive in the forward and negative in the
+reverse direction. Selecting the positive-weight direction now
+gives the asserted values of \(\nu\). The signs follow from
+Lemma~\ref{lem:sign}.
+\end{proof}
+
+\subsection{Realizing all admissible counts}
+
+A first forward trace on a standard real disk gives a loose sphere
+and counts \((1,0)\). Further forward steps end at loose spheres.
+For a reverse step, first isotope the current loose sphere to a
+stabilization of another loose sphere by
+\cite[Corollary 2.5]{EEMS}. The construction there can be made
+parametrically by using a ball and a disjoint auxiliary modification
+of Euler characteristic \(-1\). The connecting Legendrian isotopy
+has an embedded cylindrical trace by \cite[Lemma 3.1]{EEMS}.
+Now use the decreasing suspension of Lemma~\ref{lem:trace}.
+All these sphere cylinders have \(H^1=0\), so their closed pullback
+one-forms are exact. Separate the compact transitions into disjoint
+radial shells and match primitive constants. This gives a disk with
+a loose outgoing link and any counts \((\evn,\oddn)\) with \(\evn\ge1\)
+and \(\oddn\ge0\). There is also an outward path from that link back
+to the standard one with normalized sum \(-(\evn-\oddn)\). Construct it
+by taking the steps in reverse order, redoing the suspensions with
+opposite step and taking embedded traces of the reversed isotopies.
+A reversal of the radial coordinate of an existing trace would not
+justify this conclusion.
+
+\begin{proof}[Proof of the counting assertion in Theorem~\ref{thm:local}]
+The lower bound is Proposition~\ref{prop:positive} on each required
+ball, together with \(\evn-\oddn=j\). For a loose outer boundary
+without specified inner balls, use the proposition on the filling
+itself.
+
+For the converse choose \(\evn\ge\max(k,j)\) and distribute
+\((\evn,\evn-j)\) amongst \(k\) disks, each with at least one forward point.
+For just the loose outer boundary take \(k=1\). Extend the fixed
+fillable immersion at its outer collar by a positive infinite cone.
+At \(k\) disjoint embedded points, straighten the immersion in small
+Darboux balls and remove their centers. As in the two-ended
+construction adjust the ambient primitive by exact differentials
+to be radial in these balls. Insert the outward return paths just
+constructed, meeting the standard sheets on the outside and continued
+by infinite negative cones at the punctures. Each inserted path has
+a single constant to match on its outer end. The resulting source
+is connected with the same punctured smooth type, since the insertions
+are parametrized cylinders. Its normalized sum is now
+\(j-(\evn-(\evn-j))=0\). Its Maslov class is zero since the first homology
+is represented away from the removed disks.
+
+The target with finitely many centers deleted is simply connected,
+and the negative ends are separated. The same application of
+\cite[Theorem 2.3]{EM} eliminates all intersections. Cut sufficiently
+deep in the fixed tails and insert the specified forward disks.
+There are no mixed intersections. On the positive end cut beyond
+the support of the regular homotopy, where only the old cone remains,
+and rescale to the given outer radius. Parametrize the final collar
+by its original radius and link coordinates, extending the radial
+reparametrization over the added cylinder. This restores the
+parametrized boundary germ and the source. The retained interior
+balls may scale with the construction, as allowed. This proves
+attainability and the formula for the minimum.
+\end{proof}
+
+\subsection{The differential of the unique odd generator}
+
+For this assertion let \(F\) be spin with loose boundary and
+\(\evn=1\). Separate the remaining zero actions by small exact
+graphs as in Proposition~\ref{prop:positive}. Take its one-copy
+closure. The oriented chord algebra below has coefficients in
+\(\Z\) with the boundary homology variables specialized to one.
+It uses the ordinary single-positive-puncture differential. There
+are only finitely many chords, and the strict action drop bounds
+word length in the differential of any one of them.
+
+\begin{lemma}\label{lem:lift}
+The Legendrian lift of the one-copy closure is loose.
+\end{lemma}
+
+\begin{proof}
+On a clean conical band shift the height \(z\) so that the lift is
+at \(z=0\). Write \(R_\alpha^t\) for Reeb flow. The change
+\[
+ (\xi,s,z)\longmapsto
+       \bigl(R_\alpha^{Q_1z}\xi,Q_1=1/s,P_1=z\bigr)
+\]
+pulls \(\alpha-P_1\,dQ_1\) back to
+\(\alpha+d(Q_1z)-z\,dQ_1=Q_1(dz+s\alpha)\).
+The \(Q_1\) variable ranges over an interval, and \(P_1\) ranges
+over the full line. The lift in this region becomes the product of
+the link with that interval and the zero covector.
+
+For a loose chart \(\psi_0\) of the link with
+\(\psi_0^*\alpha=c\,\alpha_0\), the extension
+\[
+   (\xi',u',v')\longmapsto
+   \bigl(\psi_0(\xi'),Q_*+b_0u',c(\xi')v'/b_0\bigr)
+\]
+has pullback \(c(\alpha_0-v'\,du')\). Choose \(b_0>0\) small enough
+for the base interval to contain the required box. There is no
+restriction in the extra cotangent direction. Restricting the box
+to the standard product-chart radii preserves the original strict
+loose-chart inequality, as in \cite[Section 2.2]{MS}.
+The clean-band condition excludes any other sheet in this chart.
+\end{proof}
+
+\begin{proof}[Proof of the unit assertion in Theorem~\ref{thm:local}]
+We first explain the integer coefficient input. A closed loose
+Legendrian is isotopic to a local ball stabilization by
+\cite[Corollary 2.5]{EEMS}. In the cusp version of that stabilization
+the short chord of \cite[Example 4.7 and proof of Proposition 4.8]{EES}
+has differential the unit up to sign. The local calculation confines
+the disk to the cusp plane and counts a single rigid disk. This
+last feature is needed for the integer statement. One cannot deduce
+an integral unit from mod-two acyclicity alone. Use the spin
+orientations and stable tame invariance of
+\cite[Theorems 4.1 and 4.12]{EESor}, transporting the spin structure
+along the isotopy. A stabilization of the algebra by a cancelling
+pair projects onto the old algebra by sending the pair to zero.
+Consequently the unit is a boundary in the original algebra.
+This argument locates the unit in the image of the differential,
+without tracking a particular chord through the isotopy.
+
+By Proposition~\ref{prop:positive} and the parity formula, the original
+chord set has just one odd letter \(a\), and its degree is one.
+Write the remaining, even, alphabet as \(\mathcal X\). In
+\(\Z\langle a,\mathcal X\rangle\) the Leibniz rule gives a finite
+identity
+\[
+              1=\sum_j n_j u_j(\partial c_j)v_j ,
+\]
+where \(u_j,v_j\) are words and \(n_j\) are integers. Each monomial
+in the differential of an even letter contains \(a\), by parity.
+The polynomial \(\partial a\) cannot contain \(a\), by strict
+action drop. Projecting \(a\) to zero exhibits one in the two-sided
+ideal generated by \(\partial a\) in \(\Z\langle\mathcal X\rangle\).
+Its constant coefficient must therefore divide one.
+
+If \(\partial a\) is nonconstant, extend scalars to \(\Q\) and
+choose a letter occurring in it. By the associative Freiheitssatz
+of Makar-Limanov \cite{ML}, the ideal generated by this polynomial
+has zero intersection with the free algebra on the other letters.
+One may adjoin an unused letter first. The intersection contains
+one, a contradiction. Since words form an integral basis,
+\(\partial a=\pm1\) in the uncompleted free algebra. This assertion
+concerns the total signed coefficient of each ordered word. It
+does not assert emptiness of every moduli space for that word.
+\end{proof}
+
+\section{Implications for stabilization replacements}\label{sec:applications}
+
+We give the precise scope of an application to the three withdrawn
+manuscripts \cite{OA8,OAKS,OAK3}. For the sign convention we follow
+Lekili and Sheridan \cite[pp.~1--2 and Section 3]{LS}, who credit
+Nathan Humphrey with reporting the discrepancy.
+Their Lemma 4.1 sketches a signed count of \(\pm1\) for the particular
+one-corner problem there. Section 4 then considers the small-ball
+regime and the possibility of cancellation as the ball grows.
+The argument below uses no comparison between that count and an
+ordinary immersed Floer count. Corollary~\ref{cor:localbound} supplies
+nonvanishing under \Vh\ and \Gh, without specifying the absolute value
+of the coefficient. For the trace replacement below it is the
+direction of the remaining switches that controls cancellation.
+
+\subsection{An index constraint and one concrete replacement}
+
+Require the preliminary local geometry of the respective construction.
+All double points to be changed lie in a simply connected exact domain
+with a standard one-sheet ball, a cylindrical extension and room to
+return the positive end to its prescribed collar. For the local
+cancellation require the hypotheses of \cite[Theorem 2.3]{EM} on the
+punctured completion. We take these data as input. In particular
+we do not use the conclusion of any of the disputed cancellation
+steps. With geometric intersection sum \(I_{\rm geo}\), write
+\[
+                   j=(-1)^m I_{\rm geo}=-d_-,\qquad d_->0.
+\]
+By Lemma~\ref{lem:trace} the forward and reverse traces contribute
+\(+1\) and \(-1\) to \(j\), respectively. Inserting \(d_-\) reverse
+traces leaves \(-2d_-\). It cannot give the zero intersection sum
+required for the cancellation.
+
+Instead use the outward return path for one forward step and
+\(d_-+1\) reverse steps from Section~\ref{sec:local}. It adds
+\(d_-\) on the punctured exterior. After cancellation fill back with
+the original path, starting at a standard disk. The resulting loose
+ball has the minimum \(d_-+2\) points. The degree pairs, with the
+positive-weight entry first, are
+\begin{equation}\label{eq:replacement}
+       (2,n-2)\quad\text{once},\qquad
+       (n-1,1)\quad\text{\(d_-+1\) times}.
+\end{equation}
+For every replacement retaining such a loose section,
+Proposition~\ref{prop:positive} already obstructs an all-odd
+configuration, even with a different filling topology. For the
+particular replacement \eqref{eq:replacement} we can say more.
+
+\begin{corollary}\label{cor:replacement}
+Let a closed graded spin immersion contain the clean conical section
+of \eqref{eq:replacement} as in the introduction. Under \Vh\ and
+\Gh, if \(A\) is the primitive jump of its unique positive-weight
+degree-two switch, then
+\[
+          \depth(\A_F)=A,\qquad \depth(\A_X)\le A .
+\]
+There is no size condition. The upper bound holds in a prescribed
+model satisfying \Mh.
+\end{corollary}
+
+\begin{proof}
+The source of the local filling is a disk, and \(n\ge6\) gives a
+unique degree-two switch. Apply Theorem~\ref{thm:switch}.
+Corollary~\ref{cor:localbound} locates the nonzero ordinary
+coefficient on this same switch. Every degree-one switch inside
+has negative weight by \eqref{eq:replacement}. The first part of
+Theorem~\ref{thm:all} applies. In detail, a term with \(d_i'\) inputs
+at the \(i\)-th reverse point, of absolute jump \(\ell_i\), has
+\(E\ge A+\sum_i d_i'\ell_i\). Every nonempty list of inputs also
+adds strictly positive valuation, including lists of diagonal forms.
+\end{proof}
+
+\subsection{Where the three arguments use the trace}
+
+\paragraph{Split abelian eightfolds.}
+In \cite[Lemma 3.6, (3.6), pp.~13--14]{OA8} the forward point has
+geometric sign \(+1\), since \(n=8\). The forced pair is
+\(\{2,6\}\). Both entries reduce to \(2\) modulo four. The argument
+for Proposition 3.1 uses negative points and an odd residue for its
+oriented handle choice. This point does not meet those hypotheses.
+
+\paragraph{Kuga--Satake correspondences.}
+The ambient product in \cite[p.~7]{OAKS} has Lagrangian dimension
+\(514\). The parity identity (4.7) on p.~28 agrees with
+Lemma~\ref{lem:sign}. The two signs assigned at the bottom of
+p.~27 in Lemma 4.8 are interchanged. The forced point has negative
+geometric sign and degrees \(\{2,512\}\). In particular the argument
+excluding a degree-two point output is unavailable. For the
+replacement above Corollary~\ref{cor:replacement} precludes the
+approximate solutions to arbitrarily high order needed to continue
+the argument of \cite[Lemmas 5.4--5.5, pp.~38--40]{OAKS} in any
+fixed model admitting \Mh. Those lemmas have further hypotheses,
+including the parity condition. This tests extending their conclusion
+to the replacement.
+
+The same obstruction survives the specific quotient of
+\cite[(5.10), p.~41]{OAKS}. Indeed, suppose the curvature belongs to
+a fixed finite free Novikov lattice with a fixed basis. For a sequence
+of positive inputs the valuations of its coordinates are nonnegative,
+and at every index at least one coordinate has valuation at most \(A\).
+For any ultrafilter one of these finitely many coordinate conditions
+holds on a set in the ultrafilter. This coordinate is bounded below
+and is not of valuation larger than every real number in the
+ultrapower. Hence the curvature is nonzero in
+\(\mathcal O_b/\mathfrak m_\infty\) in the notation of that formula.
+A basis change invertible over \(\mathcal O_b\) preserves nonvanishing.
+The argument needs a uniform bound and an identified finite lattice.
+It gives no such claim for singular changes of lattice or unbounded
+families of actions.
+
+\paragraph{Products of K3 surfaces.}
+For \(n=g+2\) in \cite[Proposition 7.1, pp.~33, 38--39]{OAK3} the
+self-intersection identity (7.7) is consistent with the Euler
+calculation in Section~\ref{sec:cap}. The error occurs in (7.8).
+The forced pair is \(\{2,n-2\}\), so reducing the degree-two
+summand to ordinary cohomology omits a point line. More concretely,
+the zero-input identity (8.9) on p.~46 used for Proposition 8.2 is
+\eqref{eq:comparison} at \(b=0\). A zero canonical curvature would
+give a positive or zero input in the forms model with zero curvature.
+For \eqref{eq:replacement} this contradicts
+Corollary~\ref{cor:replacement}, provided the transfers and the
+change of almost complex structure to the calculation model satisfy
+\Mh. A comparison after forgetting the filtration would not suffice.
+
+These implications concern a particular geometric step and specified
+replacement data. We leave open both the possibility of constructions
+avoiding a loose section and the general all-scale problem with
+positive degree-one weights outside the tests of Section~\ref{sec:escape}.
+
+\appendix
+\section{Two checks on the disk conventions}\label{sec:nodes}
+
+Here we test the displayed conventions of two specific versions.
+The examples use stable maps and do not require a nonzero virtual
+count. They also explain why the finite systems in \Vh\ include both
+an order cut and an arity cut.
+
+\subsection{Ordered flags in AFOOO, Definition 9.12}
+
+In \cite[Definitions 9.10--9.12, pp.~69--70]{AF}, (9.2) reads the
+incoming and outgoing branches in counterclockwise order at every
+flag. If a parent flag is \((p,q)\) and a child flag is \((r',s')\),
+continuity on the smoothed arcs requires \(p=s'\) and \(r'=q\).
+Thus for these raw labels the equality in Definition 9.12 used for
+(9.4)--(9.5) and the Type II face (9.10) needs the involution
+\[
+           p'_{i+1}=\sigma_{\rm sw}(p''_0),\qquad
+                  \sigma_{\rm sw}(p,q)=(q,p).
+\]
+Equivalently reverse the output when labeling it. This agrees with
+the convention in (9.27) of the same text and with
+\cite[(24)--(25)]{AJ}. Ordinary intersection points of distinct
+embedded objects are still matched at the geometric point.
+
+\begin{example}[A nonconstant class test]\label{ex:whitney}
+In a Darboux ball of a closed integral symplectic manifold, for
+example the standard integral symplectic torus, use the scaled
+Whitney sphere
+\[
+ W_c(t,\mathbf x)=c(1+it)\mathbf x,\qquad
+            t^2+|\mathbf x|^2=1,\qquad n\ge3 .
+\]
+The real part determines \(\mathbf x\), and the imaginary part then
+determines \(t\) off the poles. The same calculation on tangent
+vectors gives injectivity of the differential there. At the poles
+\(p=(1,0)\), \(q=(-1,0)\) the planes are
+\((1\pm i)\R^n\) and are transverse. Direct substitution gives
+\[
+ W_c^*\lambda=\tfrac{c^2}{2}(1-t^2)\,dt=dh,\qquad
+ h(t)=\tfrac{c^2}{2}(t-t^3/3).
+\]
+The sphere is spin and admits a grading in the ball. Choose \(c>0\)
+small so that \(A_{\rm W}=h(p)-h(q)=2c^2/3\)
+satisfies \(0<2A_{\rm W}<1\). Take the standard complex structure in
+the ball. In the first complex coordinate line the path
+\(c(1+it)\sqrt{1-t^2}\), from \(t=-1\) to \(t=1\), bounds a
+positively oriented Jordan region. A Riemann map \(u_{\rm W}\)
+extends continuously to its boundary, and by reflection is smooth
+on the open analytic arc. Mark the corner. It has one actual jump
+\(x_{\rm W}=(p,q)\) and area \(A_{\rm W}\).
+
+Take \(u_{\rm W}(z^2)\) for the parent and \(u_{\rm W}(z)\) for
+the child. Both are nonconstant stable maps. Their lists of jumps
+are \((x_{\rm W},x_{\rm W})\) and \((x_{\rm W})\). Literal equality
+allows joining the second parent flag to the child flag. The proposed
+class would have one remaining jump \(x_{\rm W}\) and area
+\(3A_{\rm W}\). Every disk with that single jump has area in
+\(A_{\rm W}+\Z\). Indeed subtract the reference disk, fill the
+difference of the lifted boundary paths on the simply connected
+sphere, and use the zero area of this filling and integrality on
+the remaining closed cycle. This would force \(2A_{\rm W}\in\Z\).
+\end{example}
+
+There is a second indexing issue on p.~73 of \cite{AF}. If the child
+has exactly one switching flag, \(K''=0\), the two distinguished
+indices \(i\) and \(i+K''\) in the piecewise rule coincide. With
+\((k'_i,k''_0,k'_{i+1})=(1,2,3)\) the two cases give 3 and 5.
+When another parent switch remains, the merged interval contains
+the preceding parent arc, the entire child arc and the following
+parent arc, hence \(k_i=k'_i+k''_0+k'_{i+1}=6\).
+If neither disk has another switch, all diagonal marks instead
+form one cyclic list.
+
+\subsection{Energy and arity in Fukaya, Lemma 3.31}
+
+Lemma 3.31 of \cite[p.~41]{Fuk} bounds the number of nondiagonal
+inputs of a nonempty moduli space by an energy cutoff when every
+input is nondiagonal. At the double point of Example~\ref{ex:whitney}
+take a constant disk with \(2d\) distinct cyclically ordered boundary
+marks, \(d\ge2\). Lift successive open arcs alternately to \(p,q\).
+Both jumps are nondiagonal components in Definition 3.2(5).
+The disk is holomorphic, all arc lifts are smooth, and the branch
+limits agree with Definition 3.17. Three marks fix the automorphism
+group. Its energy is zero and there are \(2d-1\) inputs, already on
+the unbroken stratum.
+
+Even a positive total energy condition on the compactification
+does not give the asserted bound. Use that constant disk as root,
+replacing one input by an edge to \(u_{\rm W}\) at its only corner.
+Choose a root flag of opposite jump, or the other parity for the
+literal equal-label fiber product of (3.13) and (3.18) in \cite{Fuk}.
+There are marks of both parities among the inputs. The two vertices
+are stable by the marks and the positive area, respectively. In
+the tree stratum of Definitions 3.20--3.22 there are now \(2d-2\)
+external inputs, all nondiagonal, at fixed energy \(A_{\rm W}\).
+No assertion about smoothability is needed.
+
+For a finite calculation through order \(M_E\), if each inserted
+input has valuation at least \(\varepsilon>0\), one needs at most
+\(\lfloor M_E/\varepsilon\rfloor\) such inputs for ordinary
+nonnegative areas. The energy gap and tree identity of
+Section~\ref{sec:data} then bound the number of stable vertices.
+This is a bound on relevant terms for a specified evaluation.
+The two cuts already appear together in \cite[(5.3), p.~31]{OAKS}.
+
+\section*{Reproducibility and AI assistance}
+
+From the companion repository run \texttt{python -B verify.py --lean}
+with Lean 4.36.0 and \texttt{Std} available. The script and
+\texttt{proof/Depth.lean} check finite implications and examples,
+including sign arithmetic, word and tree calculations, inequalities
+and the finite-coordinate argument. The optional source checks use
+\texttt{sources.lock.json} to compare document digests and locate
+passages. The repository README gives the full commands. These checks do not construct
+virtual chains, certify a disk count, prove the comparison hypotheses
+or formalize the geometric proofs.
+
+OpenAI's Codex was used in the literature review, development and
+checking of mathematical arguments, writing the English text and
+LaTeX source, and preparing and running the accompanying code.
+The manuscript is a research draft for independent mathematical
+review. The computations do not constitute such a review.
+
+\begin{thebibliography}{AFOOO}
+\setlength{\itemsep}{.35em}
+\raggedright
+
+\bibitem[AFOOO]{AF}
+M.~Abouzaid, K.~Fukaya, Y.-G.~Oh, H.~Ohta and K.~Ono,
+\emph{Quantum cohomology and split generation in Lagrangian Floer theory},
+\arx{2606.12257v1}.
+
+\bibitem[Ak]{Ak}
+M.~Akaho, \emph{Symplectic displacement energy for exact Lagrangian
+immersions}, \arx{1505.06560v1}.
+
+\bibitem[AJ]{AJ}
+M.~Akaho and D.~Joyce, \emph{Immersed Lagrangian Floer theory},
+\arx{0803.0717v1}.
+
+\bibitem[DRG]{DRG}
+G.~Dimitroglou Rizell and R.~Golovko,
+\emph{Estimating the number of Reeb chords using a linear representation
+of the characteristic algebra}, \arx{1409.6278v3}.
+
+\bibitem[EEMS]{EEMS}
+T.~Ekholm, Y.~Eliashberg, E.~Murphy and I.~Smith,
+\emph{Constructing exact Lagrangian immersions with few double points},
+\arx{1303.0588v2}.
+
+\bibitem[EES]{EES}
+T.~Ekholm, J.~Etnyre and M.~Sullivan,
+\emph{Legendrian submanifolds in \(\R^{2n+1}\) and contact homology},
+\arx{math/0210124v3}.
+
+\bibitem[EESo]{EESor}
+T.~Ekholm, J.~Etnyre and M.~Sullivan,
+\emph{Orientations in Legendrian contact homology and exact Lagrangian
+immersions}, \arx{math/0408411v1}.
+
+\bibitem[EM]{EM}
+Y.~Eliashberg and E.~Murphy, \emph{Lagrangian caps},
+\arx{1303.0586v1}.
+
+\bibitem[Fuk]{Fuk}
+K.~Fukaya, \emph{Unobstructed immersed Lagrangian correspondence
+and filtered \(A_\infty\) functor}, SIGMA \textbf{21} (2025), 031,
+\arx{1706.02131v6}.
+
+\bibitem[FO1]{VCI}
+K.~Fukaya, Y.-G.~Oh, H.~Ohta and K.~Ono,
+\emph{Kuranishi structure, pseudo-holomorphic curve, and virtual
+fundamental chain, Part 1}, \arx{1503.07631v1}.
+
+\bibitem[FO2]{VCII}
+K.~Fukaya, Y.-G.~Oh, H.~Ohta and K.~Ono,
+\emph{Kuranishi structure, pseudo-holomorphic curve, and virtual
+fundamental chain, Part 2}, \arx{1704.01848v1}.
+
+\bibitem[FO3]{FII}
+K.~Fukaya, Y.-G.~Oh, H.~Ohta and K.~Ono,
+\emph{Construction of Kuranishi structures on the moduli spaces of
+pseudo-holomorphic disks, II}, \arx{1808.06106v2}.
+
+\bibitem[HP]{HP}
+M.~Haskins and T.~Pacini,
+\emph{Obstructions to special Lagrangian desingularizations and the
+Lagrangian prescribed boundary problem},
+Geom.\ Topol.\ \textbf{10} (2006), 1453--1521, \arx{math/0609352}.
+
+\bibitem[JKL]{JKL}
+W.~Jeong, D.~Karaba\c{s} and S.~Lee,
+\emph{Generation of immersed Lagrangians by cocores}, \arx{2605.09082v2}.
+
+\bibitem[LS]{LS}
+Y.~Lekili and N.~Sheridan, \emph{Rigidity, flexibility, and a sign error},
+\arx{2610.30976v2}.
+
+\bibitem[ML]{ML}
+L.~Makar-Limanov, \emph{Algebraically closed skew fields},
+J.~Algebra \textbf{93} (1985), 117--135,
+\href{https://doi.org/10.1016/0021-8693(85)90177-2}{doi:10.1016/0021-8693(85)90177-2}.
+
+\bibitem[MS]{MS}
+E.~Murphy and K.~Siegel, \emph{Subflexible symplectic manifolds},
+\arx{1510.01867v3}.
+
+\bibitem[OA1]{OA8}
+OpenAI, \emph{Algebraicity of Weil classes on split abelian eightfolds},
+18 September 2026,
+\paperurl{Algebraicity-of-Weil-classes-on-split-abelian-eightfolds-September-18-2026/paper.pdf}{withdrawn manuscript, archived PDF}.
+
+\bibitem[OA2]{OAKS}
+OpenAI, \emph{Algebraicity of Kuga--Satake correspondences for K3 surfaces},
+3 October 2026,
+\paperurl{Algebraicity-of-Kuga-Satake-Correspondences-for-K3-Surfaces-October-3-2026/manuscript.pdf}{withdrawn manuscript, archived PDF}.
+
+\bibitem[OA3]{OAK3}
+OpenAI, \emph{The rational Hodge conjecture for products of K3 surfaces},
+4 October 2026,
+\paperurl{The-rational-Hodge-conjecture-for-products-of-K3-surfaces-October-4-2026/hodge-conjecture-products-k3.pdf}{withdrawn manuscript, archived PDF}.
+
+\end{thebibliography}
+\end{document}

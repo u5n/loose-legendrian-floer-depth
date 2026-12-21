@@ -1,0 +1,26 @@
+# Release archives
+*.zip
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Lean / Lake build outputs
+.lake/
+*.olean
+*.ilean
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# OS metadata
+.DS_Store
+Thumbs.db
