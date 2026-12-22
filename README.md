@@ -1,63 +1,43 @@
 # Quantitative Maurer–Cartan obstructions at a loose Legendrian end
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25501134.svg)](https://doi.org/10.5281/zenodo.25501134)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(44%20pp.)-1d4457.svg)](paper/main.pdf)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+**Haozun Huang** · [ORCID](https://orcid.org/0009-0001-3656-0400) · [Version 2.0.0](https://github.com/u5n/loose-legendrian-floer-depth/releases/tag/v2.0.0)
 
-**Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
+[Manuscript PDF](paper/main.pdf) · [Standalone LaTeX](paper/main.tex) · [Theorems and notation](BLUEPRINT.md) · [Citation](CITATION.cff)
 
-[Read the manuscript](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Notation and proof dependencies in Chinese](BLUEPRINT.md) · [Citation](CITATION.cff)
+How accurately can a positive-valuation input solve the immersed Maurer–Cartan equation near an exact filling of a loose Legendrian? We measure this by the supremal valuation of the curvature. For a graded spin immersion of even dimension at least six, Theorem A bounds the local depth by $K_\Lambda\rho^2$ under finite disk hypotheses. A collar estimate transfers the bound to a closed target. Theorem C gives separate tests with no radius ratio. Theorem D gives sharp fixed-source intersection counts independently of the virtual disk hypotheses.
 
-This research preprint establishes quantitative Maurer–Cartan depth obstructions for closed immersed Lagrangians containing an exact filling of a loose Legendrian inside a Darboux ball, together with sharp fixed-source double-point counts and integral free-algebra unit differentials. Its main Floer-theoretic estimates are conditional on the explicit finite geometric structures stated in the paper (`(V)`, `(G)`, and `(M)` for preassigned models); the sharp local double-point count and the free Chekanov–Eliashberg differential result (`Theorem D`) have an independent proof, and the general all-scale problem remains open.
+## Reading the comparison results
 
-## Proof and verification guide
+Start with **Theorem E on page 5**. In the graph problem, only the constant endpoint with zero external inputs needs to remain unperturbed. Prescription of ordinary operations alone does not determine the perturbation at a marked corner.
 
-| Manuscript | What to inspect | Related namespaces in `Immersed` |
-|---|---|---|
-| Sections 2–4 | Filtered comparison, the two copies and the reflected orientation | `Depth`, `Corners` |
-| Sections 5–6 | Horizontal linearization, relative graph hypothesis `(G)` and parameter boundary | `Depth` |
-| Section 7 | Local transfer and the polynomial ideal certificate | `Switch` |
-| Section 8 | Flux, period and spectral-rounding action bounds | `Actions` |
-| Sections 9–10 | Trace indices, optimal counts, the chord differential and finite lattices | `Filling`, `Corners` |
-| Appendix A | Reversal at a node (`AFOOO`) and the arity counterexample (`Fukaya`) | `Corners` and Python function `residue_and_period` |
+* **Section 7** distinguishes the genuine marked-disk obstruction from a change of virtual degree on actual torus disk spaces. The latter tests abstract presentations. It changes the Fredholm problem. The general comparison question with genuine reductions and fixed regular constants remains open.
+* **Corollary 7.11** gives depth $A$ on the exact closure under (V), fixed regular constants, reference data (R), and the single-action, degree-two and degree-normalization conditions. It requires no comparison of the prescribed higher operations. Lemma 7.2 gives disk existence independently of virtual counts.
+* **Appendix B** treats completed word algebras, a finite-cycle criterion and failure of a signed charge condition under an action-preserving isomorphism.
 
-## Reproduce the finite checks
+Section 11 addresses a specific stabilization step in three withdrawn Hodge preprints. It leaves other constructions and the rational Hodge conjecture open.
 
-Run commands at the repository root. Python 3.10 or newer suffices for the offline numerical and combinatorial tests.
+## Reproduce the checks
+
+From the repository root, with Python 3.10 or newer, run
 
 ```sh
 python -B verify.py
-python -B verify.py --lean
-python -B verify.py --lean --paper --all-sources
 ```
 
-Lean 4.36.0 with `Std` was used for [the single module](proof/Depth.lean). Specify `--lean-exe PATH` or set `LEAN` to override the executable. The script checks the axiom report for every one of the 39 declarations introduced with `theorem`. The module treats finite inequalities, initial terms, words, sign arithmetic, trees, counting and a finite-basis argument. It takes the relevant numerical inequalities and algebraic certificates as inputs.
-
-The script also tests the symplectic splitting, angle matching, signed frame determinants through dimension 514, and deliberately incorrect sewing and orientation choices. Neither program constructs a virtual chain, proves transversality, computes disk counts, verifies a geometric Floer comparison or formalizes the manuscript.
-
-The optional `--paper` check uses `PyMuPDF` to audit labels and citations, internal destinations, embedded fonts and bibliographic links in the supplied PDF. It does not rebuild the source. The source download checks use `requests` and `PyMuPDF`. Install them with `python -m pip install requests pymupdf`. [The source lock](sources.lock.json) stores 45 distinct digests with 132 page anchors. `--sources` checks the paper subset. `--all-sources` includes related background retained for provenance. Supply `--pdf-dir DIR` to use local `<key>.pdf` files instead of downloading. Version drift at an unversioned URL produces a digest failure. The checks establish byte identity and the presence of text, not the meaning of any theorem. The journal reference for the associative Freiheitssatz is cited by DOI separately.
-
-## Build the paper
+This offline entry point uses the standard library. It verifies the [release fingerprints](SHA256SUMS), checks that the two Lean developments assemble to the exact solution source, runs finite regression tests and invokes the [comparison audit](comparison-audit/README.md). For the compiled paper, Lean proofs and release metadata use
 
 ```sh
-cd paper
-pdflatex main.tex
-pdflatex main.tex
-pdflatex main.tex
+python -B verify.py --paper --lean --metadata
 ```
 
-Alternatively, `tectonic main.tex` builds the manuscript in one command. All bibliography entries and four TikZ figures are self-contained inside `paper/main.tex`; no external figure files, bibliography processor, shell escape or repository files are required to compile the manuscript.
+The extra checks use PyMuPDF, Lean and Lake 4.36.0, and PyYAML. Set `LEAN` or supply `--lean-exe PATH` if needed. The [Palomar project](palomar/README.md) contains 70 proved declarations, with 12 principal statements selected for Comparator. The separate [preflight](PALOMAR_PREFLIGHT.md) describes the local evidence, trust limits and optional v0.4 schema check. The proofs concern finite algebra and combinatorics. They assume the relevant geometric inequalities and identities.
 
-## Citation
+[Document fingerprints](sources.lock.json) cover the cited PDFs and a background collection. With PyMuPDF and requests installed, `python -B verify.py --all-sources --pdf-dir PATH` checks cached files named `<key>.pdf`. Omit `--pdf-dir` to fetch the recorded URLs, or use `--sources` for the paper subset. A changed remote PDF requires inspection before updating a digest.
 
-```bibtex
-@misc{Huang2026LooseLegendrianDepth,
-  author       = {Haozun Huang},
-  title        = {Quantitative Maurer--Cartan obstructions at a loose Legendrian end},
-  year         = {2026},
-  month        = dec,
-  doi          = {10.5281/zenodo.25501134},
-  url          = {https://doi.org/10.5281/zenodo.25501134},
-  howpublished = {Zenodo preprint, accompanying code at \url{https://github.com/u5n/loose-legendrian-floer-depth}}
-}
-```
+To rebuild the manuscript without overwriting the archived PDF, create an empty build directory outside this checkout. From `paper/` run `pdflatex -no-shell-escape -halt-on-error -output-directory=PATH main.tex` three times with the same output path. The release fingerprints identify the supplied bytes. TeX distributions and build dates can change PDF bytes.
+
+## Project files and attribution
+
+[Depth.lean](proof/Depth.lean) contains 39 proofs and [Check.lean](comparison-audit/Check.lean) another 31. [The audit index](comparison-audit/README.md) links detailed derivations and finite certificate examples. The source and companion suite use [Apache-2.0](LICENSE). Third-party works retain their own terms.
+
+The [Zenodo record](https://doi.org/10.5281/zenodo.25501134) identifies **version 1.0.0**. Use the version and exact repository revision when citing this snapshot. The manuscript and [formalization disclosure](palomar/formalization.yaml) describe the contributions of OpenAI Codex and the scope of the checks.

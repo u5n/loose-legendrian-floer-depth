@@ -1,0 +1,139 @@
+Python 3.13.18
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+check.py --local --lean
+{
+  "brute": 216,
+  "collar": {
+    "labelled": 64956,
+    "orders": 39152,
+    "triples": 5600
+  },
+  "cycles": {
+    "threshold_cases": 30,
+    "whole_words": 255
+  },
+  "disks": {
+    "integrals": 36,
+    "interpolants": 1080,
+    "trees": 5439
+  },
+  "families": 6564,
+  "files": 22,
+  "geometry": {
+    "matched": 320,
+    "noncentral": 8,
+    "taper_countertests": 6
+  },
+  "ideals": {
+    "positive_blends": 756,
+    "rank_two_singular": true
+  },
+  "isolated": {
+    "restrictions": 12617,
+    "sampled_windings": 26,
+    "trees": 4929
+  },
+  "lean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lemmas": 31
+  },
+  "lifts": 51,
+  "local_inputs": 35,
+  "matrix": {
+    "bordered": [
+      187,
+      129,
+      "dual"
+    ],
+    "commutator": [
+      27,
+      17,
+      "dual"
+    ],
+    "equality_shifted": [
+      1,
+      1,
+      "primal"
+    ],
+    "negative_before": [
+      1,
+      1,
+      "primal"
+    ],
+    "negative_shifted": [
+      6,
+      15,
+      "dual"
+    ],
+    "no_outputs": [
+      1,
+      0,
+      "dual"
+    ],
+    "scalar_equal": [
+      1,
+      1,
+      "primal"
+    ],
+    "strict_equal": [
+      1,
+      0,
+      "dual"
+    ],
+    "two_outputs": [
+      3,
+      6,
+      "primal"
+    ],
+    "zero_weight": [
+      5,
+      10,
+      "dual"
+    ]
+  },
+  "projections": {
+    "cases": 13454,
+    "contractions": 9388,
+    "faces": 9388,
+    "noise": 27
+  },
+  "signs": 1024
+}
+PASS - finite checks only
+
+check.py --instance example.json
+{
+  "feasible": false,
+  "rows": 6,
+  "columns": 15,
+  "kind": "dual",
+  "certificate": {
+    "XXXXX": "1",
+    "XXXX": "1",
+    "XXX": "1",
+    "XX": "1",
+    "X": "1",
+    "": "1"
+  }
+}
+
+check.py --instance cycle.json
+{
+  "feasible": false,
+  "rows": 6,
+  "columns": 15,
+  "kind": "dual",
+  "certificate": {
+    "XXXXX": "1",
+    "XXXX": "1",
+    "XXX": "1",
+    "XX": "1",
+    "X": "1",
+    "": "1"
+  }
+}

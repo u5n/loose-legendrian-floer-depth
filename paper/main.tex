@@ -73,6 +73,7 @@
 \newtheoremstyle{gtrem}{6pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}{\normalfont}{}{\itshape}{.}{.5em}{}
 \theoremstyle{gtplain}
 \newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
 \newtheorem{proposition}[lemma]{Proposition}
 \newtheorem{corollary}[lemma]{Corollary}
 \theoremstyle{gtmain}
@@ -123,7 +124,16 @@
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\bD}{\mathbb D}
 \newcommand{\Vh}{\textup{(V)}}
-\newcommand{\Gh}{\textup{(G)}}
+\newcommand{\Gh}{\textup{(G\ensuremath{_0})}}
+\newcommand{\Gfull}{\textup{(G)}}
+\newcommand{\Vpres}{\textup{(V\ensuremath{_{\rm pres}})}}
+\newcommand{\Refh}{\textup{(R)}}
+\newcommand{\CRop}{\mathcal{F}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Novi}{\mathcal N}
+\newcommand{\Words}{\mathcal W}
 \newcommand{\Mh}{\textup{(M)}}
 \newcommand{\Hd}{\textup{(H)}}
 \newcommand{\op}{\mathrm{op}}
@@ -142,42 +152,37 @@ at a loose Legendrian end\par}
 \vspace{0.16em}
 {\footnotesize\color{slate}%
 ORCID:\;\nolinkurl{https://orcid.org/0009-0001-3656-0400}\;\textperiodcentered\;
-December 2026\\[1pt]
+Version 2, December 2026\\[1pt]
 Code:\;\nolinkurl{https://github.com/u5n/loose-legendrian-floer-depth}\;\textperiodcentered\;
-DOI:\;\nolinkurl{10.5281/zenodo.25501134}\par}
+v1:\;\nolinkurl{10.5281/zenodo.25501134}\par}
 \end{center}
 \vspace{0.12em}
 \noindent{\color{rulegray}\rule{\linewidth}{0.5pt}}\par
 \vspace{-0.25em}
 
-% [G-HOOK: abstract]
 \begin{abstract}
-Let \(L^n\looparrowright X^{2n}\) (\(n=2m\ge6\)) be a compact, oriented,
-spin, integrally graded Lagrangian immersion into a closed, possibly
-non-exact symplectic manifold whose preimage of a Darboux ball \(B_\rho\)
-is a connected exact filling \(F\) of a loose Legendrian \(\Lambda\),
-surrounded by a clean conical collar to radius \(R>\rho\). Under finite
-immersed disk and relative parameterized graph hypotheses \Vh\ and \Gh,
-we prove a uniform Maurer--Cartan depth bound
-\(\depth(\A_F)\le K_\Lambda\rho^2\), depending only on \(\Lambda\),
-transferring to \(\depth(\A_X)\le\depth(\A_F)\) whenever
-\((R^2-\rho^2)\tau>\depth(\A_F)\) (and via \Mh\ to preassigned models).
-When \(H^1(F)=H^2(F)=0\), the degree-two switch equations satisfy
-\(T^{K_\Lambda\rho^2}\in(f_1,\dots,f_{d_2})\), giving exact depth
-\(\depth(\A_F)=A\) for a single degree-two output; signed action,
-period, and spectral-rounding tests remove any collar-ratio constraint.
-Independently of \Vh, \Gh, and \Mh, we determine the sharp fixed-source
-count \(\dbl^{\min}=2\max(k,j)-j\) and prove \(\partial a=\pm1\) in the
-integral free Chekanov--Eliashberg algebra when \(F\) is spin with
-\(\evn=1\). These results obstruct stabilization-trace repairs in three
-withdrawn Hodge-conjecture preprints (split abelian eightfolds,
-Kuga--Satake correspondences, products of K3 surfaces), extending
-Lekili--Sheridan (arXiv:2610.30976v2). Appendix~A gives explicit
-counterexamples and minimal fixes for AFOOO (arXiv:2606.12257v1,
-Def.~9.12, p.~73) and Fukaya (SIGMA~2025 / arXiv:1706.02131v6,
-Lemma~3.31). A companion Lean~4 and Python suite audits the finite
-algebraic and combinatorial certificates without formalizing the
-geometric analysis.
+An exact filling of a loose Legendrian inside a Darboux ball can
+obstruct arbitrarily accurate solutions of the immersed Maurer--Cartan
+equation. For a graded spin immersion of even dimension at least six
+we bound the local depth by \(K_\Lambda\rho^2\) under finite ordinary
+and relative disk hypotheses. A two-ended cap and a forced disk turn
+a parameter boundary into a curvature insertion. A collar estimate
+transfers the bound to a closed, possibly non-exact target. We give
+action tests independent of the collar ratio and a polynomial
+certificate for the switch equations.
+
+Only the input-free constant endpoint needs protection. A perturbation
+of genuine marked disks preserves all ordinary operations but prevents
+protection at every arity. We give comparison criteria using local
+equation ideals and signed degrees. With isolated degree-normalized
+nullary disks of one positive action \(A\) and degree two, a reference
+construction gives depth \(A\) without comparing the prescribed higher
+operations. Abstract presentations alone can erase every positive-area
+operator. We also prove a completed one-relation elimination theorem,
+characterize bounded bar functionals by finite cycles, and determine
+sharp local double-point counts independently of the disk hypotheses.
+The application concerns stabilization traces in three withdrawn
+Hodge preprints.
 \end{abstract}
 
 \begingroup
@@ -239,25 +244,19 @@ normalized so that its Reeb flow is multiplication by \(e^{2it}\), and
 let \(\tau\) be the least positive Reeb time among all chords of
 \(\Lambda\) and closed orbits (including returns to the starting point).
 
-% [G-HOOK: intro-status]
-\paragraph{Analytic framework and scope.}
-The Floer-theoretic depth bounds below operate under the explicit finite
-geometric hypotheses \Vh\ (Section~\ref{sec:data}) and \Gh\
-(Hypothesis~\ref{hyp:G} in Section~\ref{sec:G-interface}). While
-Section~\ref{sec:graph} derives the graph realization, horizontal linear
-reduction, energy bounds, and boundary-face structure of the
-parameterized product problem, the existence of a coherent relative
-virtual-chain construction extending prescribed ordinary disk data is
-isolated modularly in Hypothesis~\ref{hyp:G}. Throughout, \(\A_X\)
-denotes a calculation model with fixed standard inner data and, for the
-collar estimate of Section~\ref{sec:escape}, a sufficiently long finite
-cylindrical band inside the annulus; transporting upper bounds to a
-preassigned model requires the filtered comparison hypothesis \Mh\ of
-Section~\ref{sec:data}. By contrast, the local topological and
-contact-homological statements in Theorem~\ref{thm:local} are completely
-independent of \Vh, \Gh, and \Mh.
+\paragraph{Which disk data are used?}
+The ordinary problem \Vh\ fixes the operations to be tested.
+The graph problem \Gh\ extends their perturbations on winding-zero
+faces and protects the constant endpoint with no inputs
+(Hypotheses~\ref{hyp:V} and~\ref{hyp:G}). The distinction matters even
+for regular constant disks. Moving a marked evaluation can be invisible
+after integration yet incompatible with an unperturbed parameter
+corner. Theorem~\ref{thm:prescription} gives the precise scope of the
+comparison. Our closed calculation model uses standard inner data
+and, in Section~\ref{sec:escape}, a sufficiently long finite cylindrical
+band. An upper bound passes to a preassigned model by the filtered
+morphism \Mh\ of Section~\ref{sec:data}.
 
-% [G-HOOK: thm-depth]
 \begin{mainthm}[Uniform depth]\label{thm:depth}
 Under \Vh\ and \Gh\ there is a finite \(K_\Lambda>0\) depending only on
 the parametrized unit link. Put \(B=K_\Lambda\rho^2\). The local
@@ -396,6 +395,55 @@ zero actions, a unique odd Chekanov--Eliashberg generator \(a\), and
 \(\partial a=\pm1\) in the untwisted integral free algebra on the original chords.
 \end{mainthm}
 
+\paragraph{Prescribing the ordinary calculation.}
+A virtual presentation can remember the support of a disk, its local
+degree, or its perturbation on a boundary face. These three kinds of
+information enter different conclusions. We use \Vpres\ for the
+presentation axioms of Definition~\ref{def:vp} and \Refh\ for the
+reference atlas and analytic inputs of Hypothesis~\ref{hyp:reference}.
+In particular the positive comparisons below start with one reference
+problem. They do not assume a graph extension for the prescribed system.
+
+\begin{mainthm}[Prescription and depth]\label{thm:prescription}
+At finite cuts, with sufficiently small members of the specified
+perturbation germs, the following statements hold.
+\begin{enumerate}
+\item An ordinary prescription on genuine regular disks can preserve all
+de Rham operations and preclude \Gfull, which protects every marked
+constant endpoint. Protecting the input-free endpoint suffices for
+Theorems~\ref{thm:depth} and~\ref{thm:switch}. From a collared system
+Proposition~\ref{prop:pres} constructs presentations on actual disk
+spaces in a flat torus satisfying \Vpres\ but precluding even \Gh.
+\item For isolated index-zero nullary disks with point outputs and no
+boundary, equality of local signed degrees is necessary and sufficient
+for a smooth family on these footprints with trivial isotropy.
+Under \Refh\ this prescription extends with the other endpoints free.
+Assume also \Vh\ with regular diagonal constants on the exact closure.
+If its positive switches have weight \(A\) and degree two and its
+positive nullary spaces are isolated and degree-normalized, then
+\(\depth(\A_N)=A\) without a graph hypothesis on the prescribed higher
+operations.
+\item Under \Refh, the ordinary family or chart criteria of
+Section~\ref{sec:relative} supply \Gh. In particular, for the embedded
+trials of Proposition~\ref{prop:germ}, equality of the local equation
+ideals with at most one redundant equation suffices. With the regular
+constant systems fixed these criteria supply \Gfull.
+\item In the locally finite word algebra of Appendix~\ref{sec:ordered},
+the closed ideal of one relation meets the subalgebra omitting a
+letter of its initial polynomial only in zero.
+For a fixed exact bar differential, absence of a finite
+cycle with empty coefficient one in the stated quotient characterizes
+the bounded functional. A filtered isomorphism preserving action alone
+can destroy its charged version.
+\end{enumerate}
+\end{mainthm}
+
+The first assertion distinguishes two failures. The marked example
+uses an honest finite reduction. The torus example changes local virtual
+degrees and tests only the abstract presentation axioms. Whether arbitrary
+genuine systems with fixed regular constants admit the required relative
+comparison remains open.
+
 \paragraph{Relation to earlier work.}
 Our cap constructions build on the Lagrangian cap theorem of Eliashberg
 and Murphy \cite{EM} and the minimal-double-point immersion techniques
@@ -407,7 +455,7 @@ Rizell and Golovko \cite{DRG}. Elsewhere in the literature, Akaho
 \cite{Ak} relates displacement energy to a single-jump area threshold,
 and Jeong--Karaba\c{s}--Lee \cite[Proposition 4.2]{JKL} relate bounding
 cochains supported on double points of a fixed sign to augmentations.
-By contrast, the quantitative obstruction studied here addresses
+The quantitative obstruction studied here addresses
 arbitrarily accurate approximate solutions allowing mixed-sign inputs
 and diagonal one-forms simultaneously.
 
@@ -427,7 +475,6 @@ on \Vh, \Gh, and (for preassigned models) \Mh. We make no assertion
 concerning other approaches to algebraicity or the status of the
 rational Hodge conjecture.
 
-% [G-HOOK: overview-table]
 \begin{table}[!t]
 \centering
 \small
@@ -456,6 +503,10 @@ Corollary~\ref{cor:replacement} &
   All-scale bound \(\depth(\A_F)=A\), \(\depth(\A_X)\le A\) for minimal trace replacement \eqref{eq:replacement} &
   \Vh, \Gh\ (+ \Mh\ for preassigned models) &
   \S\ref{sec:applications} \\
+Theorem~\ref{thm:prescription} &
+  Relative data, local degree and finite cycles &
+  Separate inputs in each part &
+  \S\ref{sec:relative}, App.~\ref{sec:ordered} \\
 Appendix~\ref{sec:nodes} &
   Counterexamples and minimal fixes for \cite[Def.~9.12, p.~73]{AF} and \cite[Lemma~3.31]{Fuk} &
   Unconditional (explicit stable maps) &
@@ -468,41 +519,29 @@ enter solely through Section~\ref{sec:forcing} via Hypothesis~\ref{hyp:G}.}
 \label{tab:overview}
 \end{table}
 
-\paragraph{Organization of the paper.}
-Table~\ref{tab:overview} summarizes the logical dependencies among our
-main results. Section~\ref{sec:data} fixes sign, grading, and action
-conventions for ordered switches, states \Vh\ and \Mh, and collects the
-paper's core notation in Table~\ref{tab:notation}. Section~\ref{sec:cap}
-builds the embedded two-ended cap \(\capper\) and fold map \(q_N\), and
-Section~\ref{sec:copy} proves the radial cut identity, the reflection
-sign lemma, and the local-to-closed algebra fold \(\Pi:\A_F\to\A_N\).
-Section~\ref{sec:graph} constructs the winding-one product problem,
-carries out its horizontal-vertical linear reduction, and isolates
-Hypothesis~\ref{hyp:G}, from which Section~\ref{sec:forcing} derives the
-curvature-insertion identity and the local half of
-Theorem~\ref{thm:depth}. Section~\ref{sec:transfer} proves
-Theorem~\ref{thm:switch} via disjoint-tube charging and sectorwise
-homological transfer. Section~\ref{sec:escape} establishes the
-finite-cylinder flux estimate completing Theorem~\ref{thm:depth} and
-proves the all-scale tests of Theorem~\ref{thm:all} and
-Proposition~\ref{prop:grid}. Section~\ref{sec:local} gives the
-independent proof of Theorem~\ref{thm:local},
-Section~\ref{sec:applications} details the implications for
-stabilization replacements in \cite{OA8,OAKS,OAK3,LS}, and
-Appendix~\ref{sec:nodes} presents the two convention checks on
-\cite{AF} and \cite{Fuk}.
+\paragraph{Proof structure.}
+The geometric argument runs from the cap and reflection
+(Sections~\ref{sec:cap}--\ref{sec:copy}) to the parameter boundary
+(Sections~\ref{sec:graph}--\ref{sec:forcing}). Section~\ref{sec:relative}
+examines when that argument can use specified disk data. The switch
+and escape estimates in Sections~\ref{sec:transfer}--\ref{sec:escape}
+use only the resulting identity. Sections~\ref{sec:local} and
+\ref{sec:applications} treat sharpness and stabilization traces.
+Appendix~\ref{sec:nodes} checks two nodal conventions.
+Appendix~\ref{sec:ordered} treats the ordered algebra separately from
+the commutative certificate.
 
 \section{Ordered switches and finite geometric data}\label{sec:data}
 
 This section establishes the algebraic and geometric conventions used
-throughout the paper: Section~2.1 fixes the ordered-switch action and
-grading rules, Section~2.2 states the finite ordinary-disk package \Vh,
-and Section~2.3 formulates the filtered comparison condition \Mh\ that
+throughout the paper: Section~\ref{sec:weights} fixes the ordered-switch action and
+grading rules, Section~\ref{sec:operations} states the finite ordinary-disk package \Vh,
+and Section~\ref{sec:filtered} formulates the filtered comparison condition \Mh\ that
 transports depth upper bounds between models. For quick reference,
 Table~\ref{tab:notation} at the end of the section summarizes our
 recurring notation.
 
-\subsection{Actions and degrees}
+\subsection{Actions and degrees}\label{sec:weights}
 
 On \(\C^n\), equip the ambient space with its symplectic orientation and
 standard Liouville data
@@ -588,7 +627,7 @@ label reversal. Whenever the entire tree lies inside the exact region,
 Stokes' theorem along its lifted boundary arcs yields \(E=S\), without
 imposing any sign restriction on the corners.
 
-\subsection{Coefficients and admissible geometric operations}
+\subsection{Coefficients and admissible geometric operations}\label{sec:operations}
 
 Let \(\oo\) be the real-exponent Novikov ring over \(\C\) consisting of
 formal sums \(\sum_i c_i T^{\lambda_i}\) with \(c_i\in\C\),
@@ -648,6 +687,9 @@ orders being compared.
 \end{enumerate}
 \end{hypothesis}
 
+Here we distinguish prescribing the de Rham operations in \Vh(ii)
+from fixing the regular charts and zero perturbations on all diagonal
+constants. We specify the latter normalization whenever it is needed.
 The support requirement in \Vh(i) tracks the entire compactified stable
 map rather than merely its relative homology class, enabling us to
 distinguish inner disks from escaping ones even within the same class.
@@ -672,7 +714,7 @@ the domains and applying \(\sum_v(\operatorname{val}(v)-2)=-2\) to the
 doubled genus-zero tree, counting external flags separately). Unstable
 unary differential terms are incorporated algebraically.
 
-\subsection{The comparison needed for an upper bound}
+\subsection{The comparison needed for an upper bound}\label{sec:filtered}
 
 \begin{hypothesis}[Filtered comparison, \Mh]\label{hyp:M}
 Given a model \(\mathcal D\) whose depth is in question, there is a
@@ -747,6 +789,8 @@ Symbol & Meaning \\
 \(b,\ \Delta,\ \depth\) & Degree-one input in \(\mm\A^1\); full curvature \(\sum_{k\ge0}m_k(b^{\otimes k})\); depth \(\sup_b v(\Delta(b))\) \\
 \(\res_X,\ \res_N,\ \Pi\) & Linear restrictions to \(F^+\) from \(X\) and \(N_\rho\); strict fold morphism \(\A_F\to\A_N\) \\
 \(\incl,\ \proj,\ \Phi\) & Homological transfer inclusion and projection; filtered comparison morphism in \Mh \\
+\Vh, \Gh, \Gfull, \Mh & Ordinary data, input-free endpoint protection, protection at every arity, filtered comparison \\
+\Vpres, \Refh & Abstract presentation requirements and the reference atlas with analytic inputs \\
 \(Z_j,\ f_i,\ C,\ \epsilon_x\) & Commuting switch variables; degree-two curvature polynomials; total and single tube charging costs \\
 \(\sigma,\ \delta\) & Nonempty finite Reeb-time sum in \(\Sigma\); period-lattice or spectral-rounding step size \\
 \(\evn,\ \oddn,\ j,\ \dbl,\ k\) & Even/odd double-point counts; \(j=\evn-\oddn\); total double points; prescribed loose interior balls \\
@@ -1101,14 +1145,14 @@ with both the auxiliary closed immersion \(N_\rho\) of
 Figure~\ref{fig:cap-fold} and the original closed target \(X\). Two
 ingredients drive this reduction: a radial cut identity confining all
 ordinary nonconstant disk trees of \(N_\rho\) to the two inner balls
-(Section~4.1), and a spin-determinant reflection lemma showing that the
+(Section~\ref{sec:innercut}), and a spin-determinant reflection lemma showing that the
 local operations on \(F\) and \(\overline{F}\) agree identically
-(Section~4.2). Combining them in Section~4.3 produces the local quotient
+(Section~\ref{sec:reflect}). Combining them in Section~\ref{sec:quotient} produces the local quotient
 \(\A_F\), the strict fold morphism \(\Pi:\A_F\to\A_N\) giving
 \(\depth(\A_N)=\depth(\A_F)\), and the restriction decomposition
 \eqref{eq:restriction} in \(X\).
 
-\subsection{The cut identity}
+\subsection{The cut identity}\label{sec:innercut}
 
 Equip the auxiliary Euclidean space with its standard complex structure
 \(I\), and keep \(I\) in \(X\) across the inner ball and a short
@@ -1185,7 +1229,7 @@ at every regular cut \(s_0\) beyond the short collar, with any sphere
 component leaving the ball included automatically and with no exterior
 primitive needed.
 
-\subsection{The sign of a reflected copy}
+\subsection{The sign of a reflected copy}\label{sec:reflect}
 
 Care must be taken to distinguish reversing the orientation of the
 source from reversing the direction of a boundary jump. We record the
@@ -1253,7 +1297,7 @@ identifications on the two copies must first be brought into these
 coordinates, and merely reversing the order of inputs would define a
 different operation.
 
-\subsection{A collar quotient}
+\subsection{A collar quotient}\label{sec:quotient}
 
 Choose \(F^+\) to terminate strictly inside the common region of
 standard almost complex structure, using smooth forms up to its
@@ -1336,10 +1380,10 @@ immersion \(N\looparrowright\C^n\) that admits no nonconstant ordinary
 disks through a test patch \(\overline{\test}\), we now force an
 obstruction by introducing a one-parameter family of inhomogeneous
 disks. Rather than postulating virtual perturbations for an
-inhomogeneous Cauchy--Riemann equation directly, Section~5.2 realizes
+inhomogeneous Cauchy--Riemann equation directly, Section~\ref{sec:jt} realizes
 these disks as genuine pseudo-holomorphic curves of horizontal winding
 one in the product \(Y=\C_z\times\C^n_W\) with boundary on
-\(S^1\times N\), Section~5.3 carries out the horizontal-vertical linear
+\(S^1\times N\), Section~\ref{sec:linear} carries out the horizontal-vertical linear
 reduction along nodal trees, and Section~\ref{sec:G-interface} isolates
 in Hypothesis~\ref{hyp:G} the exact relative virtual-chain interface
 needed in Section~\ref{sec:forcing}.
@@ -1354,7 +1398,7 @@ its modulus on \(N\) is at most \(D>0\) (which alters the primitive only
 by an exact ambient differential and therefore preserves all weights),
 and fix \(B>\pi D^2\).
 
-\subsection{A forcing term with a controlled negative part}
+\subsection{A forcing term with a controlled negative part}\label{sec:forceform}
 
 Choose a smooth nonnegative cutoff
 \(f\in C_c^\infty(\mathring{\bD};\R_{\ge0})\) satisfying
@@ -1407,7 +1451,7 @@ right-hand side has modulus at most \(\pi D\), contradicting
 \eqref{eq:f}.
 \end{proof}
 
-\subsection{A compatible almost complex family}
+\subsection{A compatible almost complex family}\label{sec:jt}
 
 We now lift \eqref{eq:forced} to a genuine pseudo-holomorphic curve
 equation in \(Y=\C_z\times\C^n_W\) (\(z=x+iy\)) with immersed Lagrangian
@@ -1546,12 +1590,10 @@ incoming circle constraint, and permuting two such cancellations
 exchanges two kernel factors and two constraint factors, yielding sign
 \(+1\).
 
-% [G-HOOK: sec5-main-begin]
-\subsection{The relative virtual-chain interface \Gh}\label{sec:G-interface}
+\subsection{The relative virtual-chain interface}\label{sec:G-interface}
 
-We now isolate in a single modular hypothesis the exact relative virtual
-construction required of the parameterized winding-one family. Every
-subsequent appeal to \Gh\ in the paper passes exclusively through
+The following hypothesis concerns a fixed prescription on the ordinary
+factors. Its use in the depth estimates is confined to
 Section~\ref{sec:forcing}.
 
 \begin{hypothesis}[Relative graph data, \Gh]\label{hyp:G}
@@ -1560,8 +1602,10 @@ problem of Proposition~\ref{prop:graph} assume the following.
 \begin{enumerate}
 \item There are compact oriented virtual data with collared parameter
 ends and evaluations, supported on the winding-one problem, with the
-usual nodal boundary and iterated corners. The regular constant
-vertical problem over the test patch at \(t=0\) can be left unperturbed.
+usual nodal boundary and iterated corners. At \(t=0\) keep the regular
+constant vertical problem over the test patch unperturbed for zero
+external inputs. For positive arity retain support control at this
+endpoint, allowing perturbation.
 \item Winding-zero components use the circle times the prescribed
 ordinary data of \Vh, including their orientation lines. After solving
 horizontal matching, the chart data at each face are compatible with
@@ -1580,6 +1624,14 @@ relative Stokes sign as the de Rham differential at that slot.
 This is a requirement on the face identifications before summation.
 \end{enumerate}
 \end{hypothesis}
+
+Write \Gfull\ for the stronger requirement that the marked constant
+vertical problems there also remain unperturbed, through every
+intersection of faces. In both cases prescribing a continuous family
+(CF) perturbation means equality of the restricted germs up to
+compatible chart changes and projection of normalized noises
+\cite[Definitions 7.3--7.6]{VCI}. Equality of integrated operations
+alone carries no such requirement.
 
 To clarify the analytic content of \Gh, observe that on any vertical
 bubble the angle is a free constant, the vertical graph is literally the
@@ -1605,13 +1657,10 @@ theorem immediately delivers all simultaneous relative choices of \Gh\
 for the immersed product. Conversely, Hypothesis~\ref{hyp:G} assumes no
 bound on depth and no algebraic relation involving the curvature; that
 relation is proved next.
-% [G-HOOK: sec5-main-end]
 
 \section{The parameter boundary and the curvature insertion}\label{sec:forcing}
 
-% [G-HOOK: sec6-use]
-This section is the sole point in the manuscript that invokes
-Hypothesis~\ref{hyp:G}. Pairing the diagonal output of the parameterized
+The depth argument uses Hypothesis~\ref{hyp:G} here. Pairing the diagonal output of the parameterized
 winding-one problem with a top form supported inside the constant-fold
 test patch \(\test\) converts the boundary of the one-parameter moduli
 space into a curvature-insertion identity (Proposition~\ref{prop:identity}),
@@ -1778,8 +1827,14 @@ the output in the stabilization excludes any nonconstant piece meeting
 \(\test\) by our hypothesis on \(\overline{\test}\), while any constant
 component contracted in stabilization takes the same vertical value as
 its attaching point; since no switch can occur on a constant tree
-passing through the embedded patch \(\test\), every configuration with
-inputs vanishes. The input-free problem consists of the degree-one disk
+passing through the embedded patch \(\test\), all inputs at a true
+configuration over the test support are diagonal and have the same
+vertical value as the output. For positive arity the diagonal input
+vanishes on an open neighborhood of that compact support. A sequence of
+smaller and smaller perturbations violating the exclusion would limit,
+on a compact reduction, to a true configuration violating the support
+margin. Thus the positive-arity endpoint terms vanish even with the
+prescribed marked perturbations. The input-free problem consists of the degree-one disk
 in the horizontal factor and the constant real boundary problem in the
 vertical factor modulo reparametrization, whose evaluation is the
 identity on \(S^1\times\test\) and hence gives the scalar \(\pm1\) with
@@ -1890,6 +1945,824 @@ This completes the proof of the local part of Theorem~\ref{thm:depth};
 note that Corollary~\ref{cor:localbound} asserts no control over the
 signs of individual counts across multiple outputs.
 
+\section{Prescribing ordinary disks on the graph}\label{sec:relative}
+
+There are two tests of a proposed extension. At a marked constant
+corner both restrictions must give the same perturbation. On an
+unmarked input bubble the integral also detects a local degree.
+We first separate these tests, then give constructions which pass them.
+All comparison families below use smooth charts with trivial isotropy
+and submersive parameter on each stratum, product near the ends.
+All collars below are outer collars on the normalized disk trees. An
+edge carries its occurrence in the tree, even for two identical maps.
+On the added band the equation is pulled back from the unsmoothed
+problem, with one independent inward distance \(d_e\) per edge.
+We use admissible collars as in \cite[Section 17, in particular
+Lemma 17.37]{VCII}. The extra band contributes zero to integration of
+pulled-back forms, which have no differential in its free normal.
+
+\subsection{A marked endpoint can detect a perturbation}
+
+\begin{proposition}\label{prop:pulse}
+Start with a collared ordinary system with regular diagonal constants
+on the closure in Section~\ref{sec:copy}. Prescribing only the standard
+de Rham \emph{operations} on constants in \Vh\ allows a choice of
+ordinary Fredholm reductions and perturbations which leaves every
+operation unchanged but violates \Gfull. The obstruction occurs at
+three external inputs.
+\end{proposition}
+
+\begin{proof}
+Use a small ball in the test patch, disjoint even in its closure from
+ordinary trees with a switch or positive area. Let \(K_k\) denote the
+domain space of stable disks with \(k\) ordered inputs and one output.
+The pure diagonal constant locus is \(K_k\times N\). A switched
+internal leaf would have just one jump, impossible for a constant
+boundary lift. Removing leaves proves the assertion for all trees.
+
+Take a small interval of smooth domains in \(K_3\), with parameter
+\(y\), and output \(p\) on the chosen sheet. The linear real disk
+operator at a constant together with output evaluation is invertible.
+In a unitary frame first solve by the Cauchy transform, cancel the
+imaginary trace by a holomorphic correction, then fix the real constant.
+There are \(3n\) smooth interior sources \(\xi_j\) for which the chart
+\[
+  \bar\partial u=\sum r_j\xi_j,\qquad \ev_0u=p,\qquad s=r
+\]
+has invertible derivative in \(r\) of the three input evaluations.
+Indeed, for each input multiply the factors
+\(1-\cos(\theta-\theta_i)\) at the other three flags and normalize
+to one at the chosen flag. Extend the trigonometric polynomial as a
+Laurent polynomial near the boundary and cut it off near the origin.
+Take \(\bar\partial\) after multiplication by each real basis vector.
+The resulting variations interpolate the flags and vanish at the
+output. The assertion persists locally by the implicit function theorem
+in \(W^{1,q}\), \(q>2\), flattening the smooth sheet. To fix all marks
+one may first pull the operator and smooth sources back by a smooth
+family of disk diffeomorphisms.
+
+Let \(\varphi\) be the flow of a vector field supported in this patch
+and nonzero on a smaller ball. For a nonnegative interior bump \(b_*\)
+on the interval, the inverse function theorem gives unique small
+coefficients \(a(y,p,\epsilon)\) making the three evaluations
+\[
+                    (\varphi_{\epsilon b_*(y)}p,p,p).
+\]
+Use the deterministic CF section \(r-a\). Use a closed activation
+region with a buffer about the support. On the buffer \(a=0\), so
+the regular charts embed by zero coefficients, with identity normal
+derivative. The perturbed graph projects diffeomorphically to the old
+base with its orientation by continuation. Its output is submersive.
+Each vertical integrand is of the form
+\(g(p,\epsilon b_*(y))\epsilon b_*'(y)\,dy\), hence integrates to zero
+by taking a primitive. This proves equality on all forms.
+
+To check higher arities, keep the binary problem fixed. At level \(k>3\)
+choose \(3w\) smaller than all lower product widths. Cut the edges
+with \(d_e\le2w\), take their actual lower chart products, and use
+on all factors the common scale
+\[
+ \epsilon\left(1-\prod_e(1-\lambda(d_e))\right),
+ \qquad \lambda=1\text{ through }5w/4,\quad
+        \lambda=0\text{ from }7w/4 .
+\]
+Take smooth cutoffs in \([0,1]\). With no cut use the regular chart.
+A dropped cut, when another remains, lies in a lower pure band.
+Refining gives identical formulas, since the dropped multiplier
+contributes a unit factor to the product. When the last cut disappears
+the scale is already zero and the change inserts zero coefficients.
+Triple overlaps follow by the common refinement. On \(d_e\le w\)
+the scale is unchanged, including on intersections. Matching prescribes
+each child output from its parent input. In this order the coefficient
+equations have triangular derivative with identity diagonal, also on
+strata. The paired coefficient determinants cancel. Thus the graph
+integrates over the original base. At fixed root output all evaluations
+factor through at most one flow time for each terminal ternary factor.
+If there are \(h\) such factors, then
+\(2h\le\sum_v(k_v-1)=k-1\), so \(h<k-2=\dim K_k\) for \(k\ge4\).
+The vertical integrand vanishes. No other tree meets the support by
+compactness and separation. This constructs the prescription at every
+finite order.
+
+Attach the four-marked disk to a winding-one disk with diagonal output
+and that single node at \(t=0\), taking distinct node and output angles.
+At the true constant point with \(a\ne0\) the product section has a
+nonzero component \(-a\). Restriction from the unperturbed parameter end
+has zero section value. More intrinsically the noise measure of the
+event \(s^\epsilon(q,\xi)=0\) at this fixed true point \(q\) is zero
+in the first restriction and one in the second. This number is unchanged
+under compatible injections and normalized noise projections.
+The two restrictions cannot agree.
+\end{proof}
+
+This example does not apply if the regular diagonal perturbations
+are fixed to zero. The support argument in the proof of
+Proposition~\ref{prop:identity} explains why the change to \Gh\
+suffices. We next check that the unmarked test probes actual disks.
+
+\subsection{A one-corner disk without virtual counts}
+
+\begin{lemma}\label{lem:actual}
+For a compact exact Lagrangian immersion without boundary in \(\C^n\)
+with only transverse double points, suppose a translated unitary
+coordinate has modulus at most \(D\) on its image. There is a
+nonconstant holomorphic disk with continuous lifted boundary away
+from one output \(y\) and exactly one jump, with
+\(0<E=w(y)\le\pi D^2\).
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:f} and \eqref{eq:forced} for \(B>\pi D^2\), on
+parametrized disks with continuous contractible boundary lift, fixing
+the lifted value at \(1\) to be a point \(p\). The \(W^{1,q}\) disk
+space for \(q>2\) is locally a Banach manifold by sheet charts along
+the lift and the trace right inverse. The boundary loop of tangent
+planes contracts, so the real disk index is \(n\) before imposing the
+point constraint and zero afterwards. The parameterized index is one.
+At zero there is exactly the regular constant by exactness and the real
+disk calculation above. At one there is no solution by Green's formula.
+Exactness gives
+\[
+          \int |u_z|^2=\int |u_{\bar z}|^2=\zeta(t)^2\int f^2<B .
+\]
+Subtracting a smooth particular solution times \(\zeta(t)\) bounds the
+maps by the maximum principle.
+
+The unbroken zero set cannot be compact. Otherwise smooth interior
+inhomogeneities span its cokernels by density and a finite subcover.
+Use these with finitely many common coefficients, cut off near the
+regular and empty ends. In the regular augmented zero manifold take
+a relatively compact neighborhood of the original compact set. Its
+relative frontier misses the zero coefficient. A sufficiently small
+regular coefficient value therefore cuts out a compact one-manifold
+with just one boundary point, impossible.
+
+If gradients stayed bounded, derivatives of the boundary lifts would
+also be bounded by compactness and injectivity of the immersion
+differentials. Uniform convergence followed by elliptic estimates in
+single-sheet patches would give compactness, preserving contractibility.
+For the local totally real estimates see \cite{FZ}. Take maxima
+\(M_j=\max|du_j|\to\infty\), necessarily near the boundary by interior
+estimates. If their rescaled distances to it were unbounded a subsequence
+would yield a bounded entire nonconstant map. Otherwise flatten at the
+nearest boundary point and rescale by \(M_j^{-1}\). The forcing vanishes
+on every rescaled compact set. Bounded gradients, including those of
+the lifts, give smooth local convergence up to the real axis to a
+nonconstant half-plane disk of area at most \(\int f^2\).
+
+For the missing point write the end as a strip by \(z=e^{\pi(s+i\tau)}\).
+The gradient tends uniformly to zero there. Otherwise on translated
+slabs of width four centered at bad points maximize the gradient times
+distance to the two artificial ends. Rescaling at the maximum gives
+unit derivative and derivative at most two on a fixed smaller radius,
+meeting at most one horizontal boundary. Single-sheet compactness gives
+a nonconstant limit of zero energy. Thus the lengths \(l(s)\) of
+crosscuts tend to zero. The lifted endpoints eventually lie near the
+diagonal or near a single ordered double point, by compactness and
+connectedness of the tail. Close the crosscut by a lifted path of length
+\(O(l(s))\) in the first case, or two such paths through the double
+point in the second, using invertibility of the difference map of the
+sheets. Subtracting a constant covector gives an \(O(l(s)^2)\) integral
+around this short loop. In Stokes on \([s,S]\times[0,1]\) the primitive
+differences cancel the arcs and the fixed possible jump cancels between
+the cuts. Passing to infinity gives for the remaining area
+\(a(s)\le C l(s)^2\le -C a'(s)\) by Cauchy--Schwarz.
+
+Hence the tail area decays exponentially. The midline derivative is
+bounded by a constant times \(\sqrt{a(s-1)}\) by the interior mean-value
+estimate. Thus the midline converges, and so does the whole end. Each
+lift converges since the limiting fiber is finite. Equal limits would
+give zero area by exactness. The unequal limits give the stated jump
+by Stokes. Let \(B\) decrease to \(\pi D^2\), using finiteness of the
+possible weights.
+\end{proof}
+
+
+\subsection{What the ordinary presentation determines}
+
+\begin{definition}\label{def:vp}
+In \Vpres\ impose the explicit support, grading, orientation-line,
+product, relative and integration requirements of \Vh\ on oriented
+Kuranishi presentations of the actual lifted spaces, of their stated
+virtual dimensions. Impose no identification of their local virtual
+classes with the Cauchy--Riemann problem. A Fredholm reduction includes
+this additional geometric information.
+\end{definition}
+
+\begin{proposition}\label{prop:pres}
+Starting with an ordinary collared system as above, there are \Vpres\
+data on genuine compactifications of disks in a flat complex torus and
+its Euclidean auxiliary problem for which \Gh\ is impossible. All
+positive-area operations vanish even though the added perturbed
+fibers are nonempty.
+\end{proposition}
+
+\begin{proof}
+Take one forward trace on the standard disk as in
+Lemma~\ref{lem:trace} and its two-copy closure
+(Proposition~\ref{prop:cap}). Both positive switches have weight
+\(A\) and degree two. Place a ball containing the closure in an
+injective chart of a large flat complex torus. Lift each ordinary
+disk to the cover. Its connected boundary lies in one translate of
+this ball, hence so does its interior by the maximum principle.
+Spheres lift and are constant. The unique choice of translate
+identifies the two ordinary systems, including nodes and separated
+inner problems. All areas are multiples of \(A\).
+Lemma~\ref{lem:actual} gives a nullary disk of area \(A\).
+No such disk splits. With \(d>1\) vertices the \(d-1\) constants
+and the positive disk need at least \(3(d-1)+1\) flags whereas
+only \(2(d-1)+1\) are available.
+
+Choose a common outer collar with \(4c\) inside the product width.
+At each center cut the edges \(I=\{e:d_e\le2c\}\), giving a tree of
+pieces with integral masses \(m_v=E_v/A\). Keep zero-mass vertices
+for connectivity. Let \(H\) have one coordinate per positive vertex
+with inner product \(\sum m_v x_v z_v\). For \(J\subset I\) let
+\(\Pi_J\) average with these weights in each block obtained by
+contracting the edges outside \(J\), ignoring massless blocks. Set
+\[
+ P=\sum_{J\subset I}\prod_{e\in J}h_e\prod_{e\notin J}(1-h_e)\Pi_J,
+ \qquad L_*=1-P,\qquad h_e=h(d_e),
+\]
+where \(0\le h\le1\) is smooth, one through \(c/2\) and zero from
+\(c\) on. The stochastic average \(P\) is self-adjoint. At \(h_e=1\)
+it splits across that edge by summing the weights on the other side.
+For any set of edges with \(h_e=0\), let \(J_*\) repeat values from
+the contracted tree. It is an isometry, its adjoint averages the
+merged blocks, and
+\begin{equation}\label{eq:merge}
+          P=J_*P_{\rm coarse}J_*^*,\qquad
+          L_*|_{\ker J_*^*}=1 .
+\end{equation}
+Only partitions contracting these edges occur, and mass averaging
+is associative even along paths through massless vertices.
+
+Append \(H\oplus H\) to both chart and obstruction variables, with
+section \((x^{\odot2}+L_*x,b')\), using componentwise squares.
+The weighted sum forces \(x=0\) at a zero, and \(b'=0\).
+Keep the old evaluations. On changes repeat the coordinates and
+obstruction blocks by \(J_*\). Keep the center's cuts below \(3c\),
+exclude new cuts and restrict so that dropped cuts stay above \(c\).
+Refining there gives \eqref{eq:merge}. Repetition preserves squares
+and composes literally. The new normal derivative is identity on both
+complements at a zero. Pair the added determinants in the same order.
+These even blocks preserve the spin line and ordered normals.
+
+For each positive piece use a pair of independent noises in
+\((-1/2,1/2)\), each distributed as the average of \(m_v\) independent
+samples from a smooth probability bump supported in \((-1/4,1/4)\).
+The second coordinate keeps the pair even. For the first coordinates
+\(w\) use
+\begin{equation}\label{eq:square}
+ x^{\odot2}+L_*x=\epsilon(\mathbf1+Pw),\qquad b'=0 .
+\end{equation}
+On both noise blocks \(J_*^*\) pushes the fine density to the coarse
+one by addition of the masses. Equation~\eqref{eq:merge} gives pullback
+equality on the entire change domain. At solutions
+\(\sum m_vx_v^2=\epsilon\sum m_v(1+w_v)\), hence
+\(\|x\|_\infty<1/4\) uniformly at small scale on the finite cut.
+An annihilator of the joint derivative in \(x,w\) lies in \(\ker P\)
+and then in \(\ker(1+2\operatorname{diag}x)=0\). Projection of the
+joint zeros to the old perturbed chart is submersive on strata.
+With \(Q_*=J_*J_*^*\), projection onto the complementary block gives
+\[
+ \|(1-Q_*)x\|_m\le
+ \|x^{\odot2}-(Q_*x)^{\odot2}\|_m
+ \le 2\|x\|_\infty\|(1-Q_*)x\|_m .
+\]
+Every fine solution thus lies in the repeated subspace. Its normal
+derivative there has positive determinant by the same bound.
+
+For each noise the residual has opposite strict signs on the lower
+and upper faces of \([0,2\sqrt\epsilon]^{\dim H}\) in the corresponding
+coordinate by stochasticity. Subtract the residual and project to
+that cube. A Brouwer fixed point is interior and solves
+\eqref{eq:square}. On a fixed symmetric isolating cube the signed
+degree is nevertheless zero when \(H\ne0\). Move the target linearly
+to \(-\epsilon\mathbf1\). The weighted sum excludes boundary zeros
+throughout and all zeros at the end. At regular values of the noise
+projection the signed multiplicity is this degree. Integration of
+the top noise density gives zero by the degree formula.
+
+Refine the old relatively compact reductions by the cut neighborhoods
+above and pull back their partitions. On an intersection refine to
+the union of the persistent cuts. Any cut omitted by a representative
+is inactive there by the buffer between \(c\) and \(2c\).
+The complementary estimate and noise projection identify localized
+integrals on this refinement. No solutions escape the reductions since
+the new coordinates tend uniformly to zero. Thus one may integrate
+first over the auxiliary fiber. On faces the equations split and
+densities multiply, so this calculation works on the whole matched
+product. Partition derivatives cancel on refinements in Stokes.
+Zero-area problems are unchanged. Use identical choices on the
+identified ordinary problems and prescribed faces. A common extra
+outer collar keeps \(c\) fixed as the cut increases.
+
+The putative identity \eqref{eq:identity} at zero input would express
+a signed unit by inserting zero curvature. At the unsplit disk the
+added equation is \((x^2,b')\), of local degree zero with an extra
+kernel and cokernel. It changes the Fredholm class. Thus the example
+does not disprove comparison for genuine Fredholm virtual cycles.
+\end{proof}
+
+
+\subsection{Transport on a prescribed system}\label{sec:transport}
+
+A chart embedding includes a bundle injection intertwining sections
+and an isomorphism on the normal tangent and obstruction quotients at
+zeros \cite[Definitions 3.8 and 3.20]{VCI}. All embeddings preserve
+the oriented lines, evaluations, lifts and normalized products.
+Families interpolate unperturbed charts over a fixed footprint.
+Their intermediate sections need not themselves be Fredholm
+reductions of the original operator. This distinction matters even
+at one point. The sections \(x^3\) and \(x^5\) are joined by
+\((1-s)x^3+sx^5\), with the parameter flattened at the ends.
+No chain of chart embeddings joins them. Indeed the normal section
+entries of an embedding give normal coordinates by the inverse
+function theorem. Quotienting by them restricts functions to the
+embedded chart, so the local smooth ring modulo the section ideal
+is preserved. Its dimensions here are three and five by Taylor's
+formula.
+
+\begin{hypothesis}[Reference data, \Refh]\label{hyp:reference}
+Use a finite lower-closed list of compact admissibly collared ordinary
+and horizontally reduced framed problems on \(N\), with trivial
+isotropy. Assume an oriented unperturbed reference atlas on these
+spaces, including the physical ends, with genuine products on open
+bands, stratumwise submersive vertical output, regular diagonal
+constants and the oriented face identifications of
+Hypothesis~\ref{hyp:G}(iii). Write \(P_0\) for its ordinary part.
+Use the regular unforced charts over the test patch. Work in the
+category of \cite{VCI,VCII} where the good-coordinate extension,
+shrinking, CF and integration results specified below apply with
+these maps and strata. Require common collared footprints throughout.
+\end{hypothesis}
+
+Thus \Refh\ assumes the reference nonlinear charts and oriented gluing.
+It assumes no comparison to a second ordinary system. All conclusions
+use sufficiently small members of fixed CF germs, with thresholds chosen
+after the finite list.
+
+\begin{lemma}[Relative extension]\label{lem:splice}
+Let a compact reference system \(U\) embed over an open set \(O\)
+into one carrying a transverse CF germ strongly submersive for the
+output. Let \(K\subset O\) be closed and contain the boundary in its
+relative interior with the prescribed product collars. One can enlarge
+\(U\) by an embedding, retaining the prescribed charts and germ near
+\(K\), with the same strong submersivity and passive evaluations.
+\end{lemma}
+
+\begin{proof}
+An embedding need not be a thickening. Take a closed neighborhood of
+\(K\) buffered inside \(O\). At centers there use the given larger
+charts. Elsewhere use the old charts with footprints avoiding the
+closed neighborhood. A mixed change first embeds the smaller chart
+at its own center and then uses the larger change. Restrict smaller
+changes in the overlap by open preimages of the larger change domains.
+In the overlap keep the smaller footprints inside \(O\). The
+restrictions contain the center representatives. There is no change
+from a larger chart to a smaller one, since the smaller footprints
+avoid the protected set. In a triple with the transition last, the
+open preimage condition ensures that the first arrow also exists in
+the larger system. Its embedding square gives the cocycle. With the
+transition first, use the larger cocycle directly. The exact sequences
+of the successive normal quotients give the normal isomorphism of
+the composite. Call this system \(U'\).
+
+On a smaller closed neighborhood inside the prescribed part take good
+coordinates with the CF germ and maps by \cite[Theorem 3.30,
+Proposition 6.49 and Lemma 9.10]{VCI}. Use nested support systems.
+Extend the good coordinates and maps by
+\cite[Proposition 7.52 and Lemma 7.53]{VCI}, then the CF germ by
+\cite[Proposition 7.57]{VCI}. The output projection alone is weakly
+submersive after shrinking since its derivative is already onto on
+the embedded source strata. Apply the strong submersion clause to
+that projection. Pass to relatively compact good coordinates and back
+to charts receiving \(U'\) by \cite[Proposition 6.44 and Lemmas 5.14,
+9.8--9.9]{VCI}. The square of \cite[(7.25)]{VCI} preserves the prescribed
+pullback on a smaller neighborhood, as in
+\cite[proof of Lemma 17.61]{VCII}. Finally use \(U'\) on an open
+neighborhood of \(K\) with closure there, restricting its footprints
+inside it, and the enlarged charts elsewhere. Mixed arrows now point
+from the protected region into the enlargement. The same restriction
+argument gives the cocycle and these arrows preserve the CF pullbacks.
+This avoids pulling a general perturbation back through an arbitrary
+embedding.
+\end{proof}
+
+\begin{theorem}[Ordinary family criterion]\label{thm:family}
+Assume \Refh. Suppose the ordinary systems admit oriented families
+on each footprint times \([0,1]\), product near the ends with \(P_0\)
+and the prescribed system, jointly submersive on strata to parameter
+and output, with the same passive evaluations on true objects.
+Require lower products over a common parameter on all open face
+bands, including changes. Then \Gh\ holds for the prescribed germs.
+If the regular diagonal systems and perturbations stay fixed,
+\Gfull\ holds as well. A finite chain of ordinary embeddings in
+either direction suffices.
+\end{theorem}
+
+\begin{proof}
+For an embedding use the smaller system on one open side of the
+midpoint and the larger one at and beyond it. The mixed change in
+Lemma~\ref{lem:splice} gives a family with the same decision in each
+factor. Reverse or concatenate along open end products as needed.
+
+Cut at \(d_e\le2c\) as in Proposition~\ref{prop:pres}, using common
+widths for the frame and the family. Keep the reference chart on
+the piece carrying the frame. On every other piece \(v\) use its
+ordinary family at
+\begin{equation}\label{eq:path}
+                 s_v=1-\prod_{e\in[*,v]}(1-h(d_e)),
+\end{equation}
+where the path starts at the frame independently of the output.
+Pull back by these equations on charts before perturbing.
+Prescribe the free normal variations first. Lift the required \(s_v\)
+variations while solving vertical matches from the actual output
+toward the leaves by joint submersivity. This proves transversality
+on strata. The parameter equations and matching rows are already
+onto on the smaller chart of a change. Every normal quotient class
+therefore lifts to the constraints, leaving the normal derivative
+unchanged.
+
+On a dropped edge \(h=0\) in the restricted change domain. Refining
+across it uses the same parameter on both sides or the reference end
+next to the frame. The product rule and \eqref{eq:path} identify all
+changes on a triple by refining to the largest list. On a genuine
+face every detached descendant has parameter one. This gives exactly
+the prescribed ordinary system. Eliminate each auxiliary parameter
+against its equation in determinants. The constant angles and matching
+rows in rooted order form triangular pairs with diagonal \(+1\)
+as in Section~\ref{sec:linear}. Permuting occurrences permutes both
+lists. The remaining lines and ordered normals are those of the
+reference products with physical parameter first. In particular the
+sign at each suspended slot survives before summation.
+
+Prepare the physical ends before the interval at each framed level.
+For gap \(g\) use complexities \(k-1+2\lfloor E/g\rfloor\) on ordinary
+problems and \(k+2\lfloor(e+B)/g\rfloor\) on framed ones. They are
+superadditive under splitting by \(k_1+k_2=k+1\). Stable ordinary
+vertices have positive complexity, so all lower framed factors are
+ready. Prescribe the lower products on disk collars and the prepared
+ends on parameter collars. They coincide on intersections by the
+cut rule. The embedding into these products uses the previous framed
+embeddings and identities on ordinary factors. Apply
+Lemma~\ref{lem:splice} with narrower protected bands. At arity zero
+the left test region has no disk faces by the flag count. With fixed
+regular constants use the same regular charts at every marked
+constant end, whose face products now agree. The right end is empty.
+Compactness on finite reductions preserves the support exclusions
+as the scale decreases. Stokes and composition
+\cite[Proposition 9.26 and Theorem 10.20]{VCI} give the required
+prescription. The given ordinary perturbations never have to be
+made transverse to \eqref{eq:path}.
+\end{proof}
+
+
+\subsection{Recognizing an ordinary chart}
+
+We specify the local analytic input once. On each stratum work in
+fixed Banach coordinates for the geometric equation \(\CRop(u)=0\).
+Include slices, trace and matching rows when differentiating, or
+eliminate regular rows first. Write \(L_u=d\CRop_u\). An old chart
+\((V_p,E_p,s_p)\) has a smooth trial map \(u_p\) to configurations
+realizing its evaluations. Changes \((\phi_{pq},j_{pq})\) preserve the
+trial configuration, with \(s_p\phi_{pq}=j_{pq}s_q\).
+On a product band the realization is the matched product with free
+normals. Sources are allowed only on persistent compact interior
+parts of the vertical equation.
+
+Assume the following fixed-domain calculus for the simultaneous
+equations used below. Domain coordinates and finitely many smooth
+interior measurements separate true configurations locally, support
+nested cutoff functions and detect all directions in the finite kernel
+of \(L_u\). Smooth functions of these measurements and finite source
+variables give smooth local Fredholm equations, also after simultaneous
+changes of stabilization and cutting on the unsmoothed collars. The same
+configuration and additional variables in these charts identify the
+same local solutions smoothly. These are analytic hypotheses. In
+particular we do not differentiate translations on an open Sobolev ball.
+
+\begin{proposition}[Common atlas]\label{prop:common}
+For each ordinary system on this hierarchy suppose there are smooth
+maps \(B_p\) from the obstruction fibers to allowed sources on the
+old charts, with
+\begin{equation}\label{eq:columns}
+ \begin{gathered}
+ \CRop(u_p)=B_p s_p,\qquad
+ \ker ds_p\xrightarrow[\cong]{du_p}\ker L_u,\qquad
+ \coker ds_p\xrightarrow[\cong]{[B_p]}\coker L_u .
+ \end{gathered}
+\end{equation}
+The arrows at true zeros preserve the determinant orientation together.
+Assume the cokernel identifications there agree under changes and with
+the product identifications on the \emph{matched} problem. Then any
+two such systems embed in a common ordinary atlas. In particular
+Theorem~\ref{thm:family} applies when one is the reference system.
+\end{proposition}
+
+\begin{proof}
+First work off the product bands. For each system take finitely many
+anchor charts \(a\) with smaller footprints covering the compact
+region. Choose a measurement vector \(m_a\) such that
+\(v\mapsto(m_a(u_a(v)),s_a(v))\) has injective derivative at its
+center. It suffices to detect \(\ker ds_a\) by \eqref{eq:columns}.
+Invert a nonsingular minor to obtain a smooth left inverse \(R_a\)
+near that point. At a corner retain the free normals in the minor.
+In the fixed trivializations put
+\[
+        \widetilde B_a(u,z)=B_a(R_a(m_a(u),z)).
+\]
+The independent variable \(z\) matters if the trial map forgets part
+of the chart. Use, for each system, a measurement partition \(\chi_a\)
+and cutoffs \(\eta_a=1\) near its respective supports, with both
+supports strictly inside closed activation sets within the chart
+domains. At a center retain all active labels of both systems. Closed
+activation makes nearby lists sublists. Take the new equation and
+section
+\begin{equation}\label{eq:simul}
+        \CRop(u)=\sum_a\widetilde B_a(u,z_a)r_a,\qquad
+                     s_{\rm new}=(r_a,z_a)_a .
+\end{equation}
+Embed an old chart by its trial configuration and the bundle map
+\[
+       e\longmapsto
+       \big(\chi_a j_{ap}e,\ \eta_a j_{ap}e\big)_a
+\]
+on its own labels and zero on the others. Evaluate this formula at
+\(e=s_p\) for the chart map. Where \(\chi_a\ne0\) the second entry is
+the full anchor section, so the corresponding summand of
+\eqref{eq:simul} is \(\chi_a \CRop(u)\). Summing proves the equation
+without equality of the source columns on nonsolutions.
+
+At a zero the new linearization is \(L_u\dot u=\sum B_a\dot r_a\).
+The effective map on the old cokernel is
+\(\sum\chi_a[B_a j_{ap}]=[B_p]\). In particular the columns span the
+Fredholm cokernel, so the equation is regular and defines a finite
+chart. Its section kernel is \(\ker L_u\) and its cokernel is
+\(\coker L_u\) by \((\dot r,\dot z)\mapsto[\sum B_a\dot r_a]\).
+A positive weight gives a bundle injection. A vector killed by the
+chart derivative lies first in \(\ker ds_p\) and then vanishes.
+The tangent and bundle injections induce isomorphisms on kernel and
+cokernel, so their quotient complex is acyclic. This proves the normal
+derivative condition with the paired coefficient orientations.
+Output submersivity follows by restriction to the embedded old charts.
+
+Use zero extension for changes of the active list. The added variables
+vanish on the image and have surjective variation there by the smaller
+augmented equation. All retained formulas are unchanged. Shrink the
+old chart into every active anchor domain. The bundle square for a
+retained anchor is exactly the old cocycle
+\(j_{ap}(\phi_{pq})j_{pq}=j_{aq}\). For an omitted anchor both
+multipliers vanish near the smaller center. Restrict domains by the
+corresponding open preimages. This proves naturality, including on
+triples, without applying old changes on new solutions.
+
+For products we record the matching calculation. Before imposing
+matches let \(L=\bigoplus L_j\) and let \(M\) be the differential of
+matching to \(Y\). It is onto already on the unrestricted old charts
+by child output submersivity. There is an exact sequence
+\begin{equation}\label{eq:matchedcoker}
+ 0\longrightarrow Y/M(\ker L)\longrightarrow
+ \coker(L|_{\ker M})\longrightarrow
+ \bigoplus_j\coker L_j\longrightarrow0 .
+\end{equation}
+The first map sends \([Mv]\) to \([Lv]\). Changing either representative
+has precisely the indicated ambiguity, and the kernel of the last
+projection consists of such classes. Use the identical sequence for
+the old sections with matching \(M\bigoplus du_j\). Both the original
+and any effective lower columns factoring the residual induce the
+same map on the left by differentiation. The right map is the sum
+of the lower cokernel maps. In particular, relative to the original
+product, the effective map has identity on the left and the lower
+relative matrices on the quotient. One cannot omit the left term.
+
+Induct on ordinary complexity. Choose \(3w\) below the lower product
+widths and cut at \(d_e\le2w\). Inherit all lower pairs and add new
+anchors away from the pure band. Choose smooth cutoffs \(\sigma_*,\theta_*\)
+each of the form \(1-\prod(1-h_e)\), with one and zero thresholds
+respectively \((5w/4,3w/2)\) and \((3w/2,7w/4)\) for the individual
+bumps. Multiply every inherited \(r\)-entry of the embedding by
+\(\sigma_*\), every inherited \(z\)-entry by \(\theta_*\). For new
+anchors replace \(\chi_a\) by \((1-\sigma_*)\chi_a\), retaining
+\(\eta_a\). Cover the region with all distances at least \(5w/4\) by
+the new partitions, with supports off the closed \(w\)-bands.
+The equation is still \eqref{eq:simul}. Whenever the inherited part
+contributes, its recovery coordinates are unchanged. Thus the two
+parts contribute \(\sigma_*\CRop(u)\) and \((1-\sigma_*)\CRop(u)\).
+
+Inductively the effective relative matrix is unipotent. Indeed the
+new anchors give identity before weighting, and the inherited product
+is \(1+N_*\) with \(N_*\) nilpotent by \eqref{eq:matchedcoker}: a common
+power of its difference from identity lands in the left term, and
+one more kills it. The mixture is \(1+\sigma_*N_*\), invertible
+with positive determinant. This gives the regularity and embedding
+argument above on the transition as well. When one cut drops but
+another remains, refine within the lower pure bands. All occurrences
+and multipliers agree on the common refinement. At loss of the last
+cut both inherited multipliers have already vanished. This proves the
+change and triple identities on the bands and gives literal products
+at \(d_e\le w\). Pure regular constants may be kept fixed.
+\end{proof}
+
+\begin{proposition}[Equation ideals]\label{prop:germ}
+In the preceding local setting suppose the trials are split embedded
+submanifolds of correct index, with residual in a smooth finite bundle
+of allowed sources, and allowed local sources spanning the Fredholm
+cokernel. In local smooth germs at each true point \(p\) require
+\begin{equation}\label{eq:germ}
+ I_\CRop=\{f:u_p^*f\in I_s\},\qquad
+ d_p=\dim E_p-\dim_{\R}I_s/\mathfrak m_p I_s\le1 .
+\end{equation}
+Here \(I_s\) is generated by the section entries,
+\(\mathfrak m_p\) is the maximal ideal of smooth germs at \(p\),
+and \(I_\CRop\) consists of \(\ell(z)\CRop(z)\) for smooth families of
+bounded linear functionals on the target. For \(d_p=0\) require
+the induced determinant orientation to be the prescribed one.
+Test whole matched charts. Then the common atlas conclusion holds
+without specifying obstruction maps in advance. At \(d_p=0\)
+the cokernel compatibilities themselves follow.
+\end{proposition}
+
+\begin{proof}
+The kernel of \(E_p^*\to I_s/\mathfrak m_p I_s\) consists exactly
+of values of smooth relations \(c(v)s(v)=0\): subtract coefficients
+vanishing at the point from a constant row whose image is zero.
+Complete independent such rows to a smooth frame and write
+\(s=(t,0)\). Let \(W_p\) be their annihilator at the point. It contains
+\(\im ds_p\). The remaining entries \(t_i\) are independent modulo
+\(\mathfrak m_p I_s\). Thus a vector-valued relation on \(t\) has
+zero coefficients at the point, by continuous linear functionals.
+
+Straighten the trial to \(z=0\) in coordinates \((v,z)\).
+Extend the dual frame of the finite residual bundle by retraction.
+By \eqref{eq:germ} each residual coordinate belongs to \(I_s\), giving
+\(\CRop(v,0)=B_*t(v)\) with allowed columns. Any two factorizations agree
+on \(W_p\) at the point. For every normal functional \(\lambda\)
+the other inclusion gives \(\lambda z=A_\lambda \CRop\) and \(t(v)=C_*\CRop\).
+Restricting to the trial and using independence yields at the point
+\[
+                    A_\lambda B_*=0,\qquad C_*B_*=1 .
+\]
+Differentiation shows that \(L_u w=0\) forces \(w\) tangent to the
+trial and then in its section kernel. Conversely use \(L_u du=B_*dt\).
+If \(B_*e=L_u w\), the same normal identities force \(w=du\,v'\),
+so \(e=dt\,v'\). This proves injection on the effective cokernel.
+Index equality leaves exactly \(d_p\) missing dimensions. Supply
+complementary allowed columns multiplying the identically zero rows,
+adjusting one sign when needed. The augmented surjection persists
+nearby. There the trial gives a kernel injection and the columns a
+cokernel surjection, hence isomorphisms by index. The determinant sign
+persists by stabilization. If \(d_p=0\), uniqueness gives the required
+change and product equalities since both maps factor the same residual.
+
+In general identify the geometric cokernel with \(E_p/\im ds_p\)
+by these local columns. Every other oriented isomorphism factoring
+the same residual is identity on \(W_p/\im ds_p\). When \(d_p=1\)
+it is multiplication by a positive scalar on the remaining quotient.
+In a common splitting all such matrices are therefore
+\(\left(\begin{smallmatrix}1&*\\0&\rho\end{smallmatrix}\right)\),
+\(\rho>0\). This applies to the pulled-back anchors. It also applies
+to the inherited effective product: \eqref{eq:matchedcoker} proves its
+invertibility and positive relative determinant by induction, and
+the recovery formula factors the matched residual on the old chart
+as a germ. Every mixture above remains invertible and oriented.
+This replaces the unipotence step. For \(\CRop=s=(x^2,0,0)\) and identity
+trial, the two choices \(1\) and \(\operatorname{diag}(1,-1,-1)\)
+satisfy the same equation and orientation, but their average is
+singular. This is sharpness for the averaging argument alone.
+\end{proof}
+
+
+\subsection{Local degree and single-action depth}
+
+\begin{theorem}\label{thm:degrees}
+For a finite set of isolated, boundaryless, index-zero nullary disk
+problems with point outputs, an oriented unperturbed family on the
+specified footprints exists between two systems if and only if, in
+the same output line, their local degrees satisfy
+\begin{equation}\label{eq:degreetest}
+            \deg_p(s_0)=\deg_p(s_1)\qquad\text{at every disk }p .
+\end{equation}
+Under \Refh\ these endpoints
+can be prescribed in a family on the entire hierarchy when the other
+endpoints are free. The resulting graph prescription retains the given
+CF germs on the specified problems.
+\end{theorem}
+
+\begin{proof}
+In an isolating chart the degree is the Brouwer degree of its section
+in the fixed determinant convention. A chart embedding preserves it
+by the inverse function theorem applied to the normal equations.
+Likewise a small transverse CF perturbation integrates to this degree:
+on a compact noise support the straight interpolation misses zero on
+the boundary of the isolating ball, and at a regular noise the signed
+multiplicity is the degree. Integrate the normalized density. A family
+with submersive parameter preserves the degree locally in the parameter
+by the same isolating ball argument, proving necessity.
+
+For sufficiency stabilize the two germs by identity summands to equal
+dimension \(m\ge2\). Choose coordinates realizing the relative
+orientations, also for a stabilized signed point. Let \(f\) be either
+section and \(r_0\) an isolating radius for both. Put \(x=r\omega\)
+and \(\lambda(r)=\exp(-1/r^2)\). First multiply by
+\(1-u+u\lambda(r)\), \(0\le u\le1\), then use
+\[
+                \lambda(r) f(((1-u)r+ur_0)\omega).
+\]
+Finally rescale the frozen angular vector to unit length by a positive
+linear interpolation of its multiplier. Set the value at zero to zero.
+These formulas are smooth there. Every mixed derivative in the
+second and last stages is bounded by an inverse power of \(r\) times
+\(\lambda(r)\), uniformly in \(u\). The two spherical maps have the
+same degree and hence are homotopic by the Hopf degree theorem
+\cite[Section 5.4.5]{Pet}.
+Use constant end bands, approximate smoothly in Euclidean space
+relative to smaller end bands within \(1/4\), and normalize. Multiply
+this homotopy by \(\lambda\). Reversing the stages on the other side
+gives a smooth family with precisely the point times the interval
+as footprint. Use smooth constant-ended reparameterizations and the
+embedding families of Theorem~\ref{thm:family} at the stabilizations.
+Disjoint neighborhoods handle all specified points.
+
+For completeness write \(H_i\) for these families from the reference.
+Take a common parameter \(s\) and a smooth cutoff \(\gamma(s)\)
+from zero to one with constant end bands. Use \(H_i(\gamma(s))\)
+on an entire designated problem. In any other reference product cut
+at \(d_e\le2c\). A designated piece can only be a leaf with no external
+inputs. At its outgoing edge \(e\) substitute
+\[
+                         H_i(\gamma(s)h(d_e)).
+\]
+All other pieces retain their reference charts. Dropping a cut reveals
+or hides only reference leaves there, since \(h=0\). A retained
+designated piece cannot split. Thus simultaneous changes and triples
+agree after the common refinement. At an actual cut a designated
+detached problem has the full common parameter, and other leaves
+keep their own formulas. The output-side factor has an input from
+the cut and cannot itself be designated. This gives the required
+products. The submersion and normal quotient arguments of
+\eqref{eq:path} apply with \(s\) retained. Flattening \(\gamma\)
+before multiplying by \(h\) ensures a right product end even on
+the taper. At that end extend the given CF data on the remaining
+ordinary spaces in increasing complexity by Lemma~\ref{lem:splice}.
+Append the embedding family into this enlarged endpoint and apply
+Theorem~\ref{thm:family}.
+\end{proof}
+
+Two smooth reductions on a common unbroken Fredholm slice satisfy
+the degree test if \(\CRop(u)=B_i(u)r_i\) have surjective augmented
+derivatives, smooth columns on a common neighborhood, section \(r_i\)
+and the Fredholm orientations. The simultaneous equation
+\(\CRop(u)=B_0(u)r_0+B_1(u)r_1\) is regular, and variation of either
+extra coefficient is onto by the other surjectivity. Thus both
+reductions embed with identity normal derivative. This observation
+requires neither regularity of the original zero nor comparisons
+between different disks.
+
+\begin{corollary}\label{cor:degree}
+Assume \Vh\ on the exact closure with the regular diagonal constants
+fixed and the reference inputs \Refh.
+Suppose all positive switches have weight \(A>0\) and degree two.
+If the positive nullary spaces are isolated and satisfy
+\eqref{eq:degreetest} against the reference, then \(\depth(\A_N)=A\).
+For compact nonisolated spaces the same numerical conclusion holds
+if their total signed degrees agree separately at each output.
+\end{corollary}
+
+\begin{proof}
+Every positive nullary disk has area \(A\). Areas are multiples of
+\(A\), so the flag argument of Proposition~\ref{prop:pres} excludes
+splitting. Compact isolated spaces are finite. Apply
+Theorem~\ref{thm:degrees} to these spaces. In the input-free test any
+ordinary subtree off the frame has just its attaching output. More
+generally, after detaching some leaves the new inputs have weight \(A\).
+An input subtree with \(l\) such flags has area \(w(y)-lA\ge0\).
+Thus \(l\le1\), and \(l=1\) gives an unstable two-flag constant
+tree. Output-side subtrees through the patch are excluded as in
+Proposition~\ref{prop:identity}. Hence the prescription exhausts
+all ordinary insertions needed here.
+
+The signed unit at \(b=0\) forces a nonzero total nullary coefficient
+at some point output \(y\). Indeed the remaining factor sees only
+the output line and weight, so cancellation at every output would
+kill the insertion. This coefficient is the prescribed one.
+For the nonisolated numerical assertion apply the same calculation
+to the reference and use the assumed degree agreement. At \(y\)
+every nonempty degree-one insertion has area at least \(A\) by
+\eqref{eq:S}, since every degree-one weight is nonpositive.
+Its positive input valuation prevents cancellation at order \(A\).
+The unstable differential has no such output. The zero input
+attains \(A\) by exactness, proving equality.
+\end{proof}
+
+With the two ordinary identifications of Section~\ref{sec:copy},
+the same depth holds for the filling by restriction and the fold.
+The forward trace supplies the weight and degree pattern. Existence
+in Lemma~\ref{lem:actual} does not imply isolation or degree
+normalization. This completes the geometric assertions of
+Theorem~\ref{thm:prescription}.
+
 \section{The local switch ideal}\label{sec:transfer}
 
 To upgrade the pointwise depth bound of Section~\ref{sec:forcing} into
@@ -1898,13 +2771,13 @@ we must reverse the order of two operations: first assemble the
 curvature on formal commuting switch variables \(Z_1,\dots,Z_{d_1}\),
 and only afterward truncate in Novikov valuation. Because formal
 variables carry valuation zero, the positive-valuation arity bound of
-Section~\ref{sec:forcing} no longer suffices; Section~7.1 replaces it
+Section~\ref{sec:forcing} no longer suffices; Section~\ref{sec:tubes} replaces it
 with a geometric arity bound obtained by charging each switch with a
-disjointly supported one-form, Section~7.2 constructs a sectorwise
-homological transfer onto \(H_F\), and Section~7.3 combines both with
+disjointly supported one-form, Section~\ref{sec:homotopy} constructs a sectorwise
+homological transfer onto \(H_F\), and Section~\ref{sec:commutative} combines both with
 the forcing identity to prove Theorem~\ref{thm:switch}.
 
-\subsection{Charging a switch by a one-form}
+\subsection{Charging a switch by a one-form}\label{sec:tubes}
 
 \begin{lemma}[Disjoint tubes]\label{lem:tubes}
 For each inner degree-one switch \(x\) there is a compactly supported
@@ -1966,7 +2839,7 @@ is diagonal or of degree two, and at most \(1+M_1 E\) when its output is
 a degree-one switch. (These bounds are specific to the stated degrees
 and flag orientations.)
 
-\subsection{A sectorwise contraction}
+\subsection{A sectorwise contraction}\label{sec:homotopy}
 
 Suppose now that \(H^1(F;\C)=H^2(F;\C)=0\). Choose a strong deformation
 retract of the diagonal de Rham complex of \(F^+\) onto its cohomology,
@@ -2052,7 +2925,7 @@ positive valuation (or vanish), Lemma~\ref{lem:comparison} identifies
 fixed, this transfer is purely algebraic (compare the finite filtered
 transfers in \cite[Sections 3.5 and 3.7]{AJ}).
 
-\subsection{A polynomial certificate}
+\subsection{A polynomial certificate}\label{sec:commutative}
 
 Let \(Z=\sum_j Z_j x_j\) be the formal degree-one input in commuting
 variables, and set \(b_F(Z)=\incl_* Z\). Because \(\mathsf h\) vanishes
@@ -2153,17 +3026,17 @@ no vanishing of individual ordered disk counts is implied.
 
 We now return from the local algebra \(\A_F\) to the ambient closed
 symplectic manifold \(X\), where escaping disk trees may leave the
-Darboux ball and pick up arbitrary exterior periods. In Section~8.1,
+Darboux ball and pick up arbitrary exterior periods. In Section~\ref{sec:stretch},
 finite-length cylindrical neck-stretching inside the clean conical
 annulus yields a quantitative radial flux lower bound
 (Proposition~\ref{prop:flux}), completing the global half of
-Theorem~\ref{thm:depth}. Sections~8.2 and~8.3 then remove any
+Theorem~\ref{thm:depth}. Sections~\ref{sec:actualorder} and~\ref{sec:spectral} then remove any
 collar-ratio requirement whenever a nonzero local \(m_0\) component is
 known, proving the directed and period-lattice criteria of
 Theorem~\ref{thm:all} as well as the spectral-rounding test of
 Proposition~\ref{prop:grid}.
 
-\subsection{A finite cylinder estimate}
+\subsection{A finite cylinder estimate}\label{sec:stretch}
 
 While \eqref{eq:escape} already guarantees strictly positive relative
 area \(E-S>0\) for every escaping tree without changing \(I\),
@@ -2415,7 +3288,7 @@ ratio, and Lemma~\ref{lem:comparison} supplies the comparison statement
 under \Mh.
 \end{proof}
 
-\subsection{Tests at the actual order of a point output}
+\subsection{Tests at the actual order of a point output}\label{sec:actualorder}
 
 Fix now a nonzero component \(a_yT^A y\) of the untransferred local
 \(m_0\), as in Theorem~\ref{thm:all}. By \eqref{eq:escape}, no escaping
@@ -2463,7 +3336,7 @@ suffices that each inner degree-one switch \(x\) admits
 \(0<\widehat U-(E-S)=\vin+\widehat U-U\le A-\epsilon_y<\delta\), where
 hats denote sums of the rounded weights.
 
-\subsection{Testing the spectrum}
+\subsection{Testing the spectrum}\label{sec:spectral}
 
 Let \(\Sigma\) denote the set of all nonempty finite sums (with
 repetitions) of positive times of Reeb chords of \(\Lambda\) and closed
@@ -2568,15 +3441,15 @@ Turning to the purely local, unconditional problem of
 Theorem~\ref{thm:local}---which depends on none of \Vh, \Gh, or
 \Mh---we work inside a Darboux ball with an oriented connected exact
 Maslov-zero filling \(F\) (\(n=2m\ge6\)) having a fixed parametrized
-conical boundary germ. Section~9.1 builds a one-copy high-Betti closure
+conical boundary germ. Section~\ref{sec:homology} builds a one-copy high-Betti closure
 yielding the necessity of a positive-weight degree-two switch;
-Section~9.2 computes the ordered indices and signs of forward and
-reverse stabilization traces; Section~9.3 realizes every admissible
-double-point pair \((\evn,\oddn)\); and Section~9.4 uses the Legendrian
+Section~\ref{sec:traceindices} computes the ordered indices and signs of forward and
+reverse stabilization traces; Section~\ref{sec:pairs} realizes every admissible
+double-point pair \((\evn,\oddn)\); and Section~\ref{sec:uniqueodd} uses the Legendrian
 looseness of the one-copy closure together with Makar-Limanov's
 associative Freiheitssatz to deduce \(\partial a=\pm1\).
 
-\subsection{A closure with many homology classes}
+\subsection{A closure with many homology classes}\label{sec:homology}
 
 \begin{lemma}\label{lem:onecap}
 For a loose boundary germ and any integer \(b_*>0\), the filling
@@ -2675,7 +3548,7 @@ separated zero-action points and therefore existed already in the
 original filling.
 \end{proof}
 
-\subsection{The two traces with their ordered indices}
+\subsection{The two traces with their ordered indices}\label{sec:traceindices}
 
 We evaluate the double-point index of forward and reverse stabilization
 traces in the cusp model of \cite[Sections 2.1--2.2]{EEMS}. Work in
@@ -2774,7 +3647,7 @@ positive-weight direction yields \(\nu=2\) (forward) and \(\nu=n-1\)
 (reverse), and Lemma~\ref{lem:sign} gives the normalized signs.
 \end{proof}
 
-\subsection{Realizing all admissible counts}
+\subsection{Realizing all admissible counts}\label{sec:pairs}
 
 Applying a first forward trace to a standard real disk yields a loose
 sphere with counts \((1,0)\), and subsequent forward traces remain loose
@@ -2830,7 +3703,7 @@ interior balls to scale freely. This proves attainability and
 \(\dbl^{\min}=2\max(k,j)-j\).
 \end{proof}
 
-\subsection{The differential of the unique odd generator}
+\subsection{The differential of the unique odd generator}\label{sec:uniqueodd}
 
 Assume now that \(F\) is spin with loose outer boundary and \(\evn=1\).
 Separate any zero actions via small exact graph perturbations as in
@@ -2916,7 +3789,6 @@ spaces).
 
 \section{Implications for stabilization replacements}\label{sec:applications}
 
-% [G-HOOK: sec10-cor]
 We now spell out the exact scope of our obstructions for the three
 withdrawn Hodge-conjecture manuscripts \cite{OA8,OAKS,OAK3} and their
 relation to the small-scale analysis of Lekili and Sheridan
@@ -2925,15 +3797,15 @@ identifying the sign discrepancy). Whereas \cite[Lemma 4.1]{LS} sketches
 a signed count of \(\pm1\) for a specific one-corner problem and raises
 the possibility of cancellation as the Darboux ball expands, our
 argument requires no comparison between that sketch and an ordinary
-immersed Floer count: Corollary~\ref{cor:localbound} supplies
+immersed Floer count. Corollary~\ref{cor:localbound} supplies
 nonvanishing of \(m_0\) under \Vh\ and \Gh\ (without fixing the absolute
-value of the coefficient), while for the minimal trace replacement
-constructed in Section~10.1, the negative weights of all remaining
+value of the coefficient). For the minimal trace replacement
+constructed in Section~\ref{sec:repair}, the negative weights of all remaining
 degree-one switches eliminate cancellation at every scale
-(Corollary~\ref{cor:replacement}). Section~10.2 pinpoints the affected
+(Corollary~\ref{cor:replacement}). Section~\ref{sec:loci} pinpoints the affected
 steps in each of the three archived manuscripts.
 
-\subsection{An index constraint and one concrete replacement}
+\subsection{An index constraint and one concrete replacement}\label{sec:repair}
 
 Assume the preliminary local geometry of the respective construction:
 all double points to be modified lie inside a simply connected exact
@@ -2992,7 +3864,7 @@ with \(d_i'\) inputs at the \(i\)-th reverse point (of jump magnitude
 list (including diagonal forms) adds strictly positive valuation.
 \end{proof}
 
-\subsection{Where the three arguments use the trace}
+\subsection{Where the three arguments use the trace}\label{sec:loci}
 
 \paragraph{Split abelian eightfolds.}
 In \cite[Lemma 3.6, (3.6), pp.~13--14]{OA8}, where \(n=8\), the forward
@@ -3032,7 +3904,7 @@ self-intersection identity (7.7) matches the Euler calculation of
 Section~\ref{sec:cap}, whereas the sign error enters in (7.8): the
 forced degree pair is \(\{2,n-2\}\), so reducing the degree-two summand
 to ordinary cohomology omits a point line. Concretely, the zero-input
-identity (8.9) on p.~46 underlying Proposition~8.2 is
+identity (8.9) on p.~46 underlying Proposition~9.2 is
 \eqref{eq:comparison} at \(b=0\), under which vanishing canonical
 curvature would produce a nonnegative-valuation input in the forms model
 with zero curvature; for \eqref{eq:replacement}, this contradicts
@@ -3051,13 +3923,13 @@ Section~\ref{sec:escape}.
 
 This appendix documents two explicit counterexamples and minimal repairs
 for published immersed-disk conventions---self-intersection node
-matching and diagonal-mark indexing in \cite{AF} (Section~A.1) and the
-energy-only arity bound in \cite{Fuk} (Section~A.2). Both examples use
+matching and diagonal-mark indexing in \cite{AF} (Section~\ref{sec:orderedflags}) and the
+energy-only arity bound in \cite{Fuk} (Section~\ref{sec:arity}). Both examples use
 elementary stable maps requiring no nonzero virtual count, and together
 they explain why Hypothesis~\ref{hyp:V} explicitly imposes dual
 truncations in both energy and arity.
 
-\subsection{Ordered flags in AFOOO, Definition 9.12}
+\subsection{Ordered flags in AFOOO, Definition 9.12}\label{sec:orderedflags}
 
 In \cite[Definitions 9.10--9.12, pp.~69--70]{AF}, equation (9.2) records
 incoming and outgoing branches in counterclockwise order at every
@@ -3247,7 +4119,7 @@ following parent arc, so the correct count is
 \(k_i=k'_i+k''_0+k'_{i+1}=6\); if neither disk carries another switch,
 all diagonal markings instead merge into a single cyclic list.
 
-\subsection{Energy and arity in Fukaya, Lemma 3.31}
+\subsection{Energy and arity in Fukaya, Lemma 3.31}\label{sec:arity}
 
 Lemma~3.31 of \cite[p.~41]{Fuk} asserts an energy-cutoff upper bound on
 the number of nondiagonal inputs of a nonempty moduli space whenever all
@@ -3279,28 +4151,317 @@ gap and tree identity of Section~\ref{sec:data} bound the number of
 stable vertices. This bounds all terms relevant to a given evaluation
 (the two cuts already appear jointly in \cite[(5.3), p.~31]{OAKS}).
 
+\section{Ordered obstructions and finite cycles}\label{sec:ordered}
+
+The certificate in Theorem~\ref{thm:switch} uses commuting variables.
+For ordered words two further questions arise. Can cancellation between
+different positions of a single letter invalidate elimination? Which
+comparison maps preserve a bound on the positions at which the
+curvature is inserted? We answer these questions for a fixed algebra,
+stating the extra hypotheses needed to pass from geometry.
+
+\subsection{Lifting one noncommutative equation}
+
+Let \(\mathfrak{D}\) be a unital associative algebra over a central field of
+characteristic zero. A generalized polynomial is a sum of monomials
+\(a_0xa_1\cdots xa_j\) with coefficients in \(\mathfrak{D}\).
+Assume every nonconstant such \emph{function} on \(\mathfrak{D}\) has a zero.
+For a complex example containing free associative algebras of all
+finite ranks we use Makar-Limanov's construction \cite{ML}, as
+explained in \cite[Definition 1 and proof of Corollary 1]{KMS}.
+Write \(\Novi(\mathfrak{D})\) for series in central \(T\) with real exponents
+and finite support below every finite bound, and \(\Novi_+(\mathfrak{D})\)
+for its nonnegative part. All closed ideals below use the valuation
+topology.
+
+\begin{theorem}\label{thm:lift}
+Suppose \(F(x)=\sum_{r\ge0}T^rP_r(x)\) has locally finite outer
+support, with \(P_r\) generalized polynomials and \(P_0\) of positive
+functional degree \(d\). There is a root in \(\Novi_+(\mathfrak{D})\) supported
+in \((1/d!)\Gamma\), where \(\Gamma\) is the group generated by the
+outer exponents. Degrees at higher orders can be unbounded.
+Every nonconstant generalized polynomial function over \(\Novi(\mathfrak{D})\)
+likewise has a root there, with the same bound for any positive degree
+bound \(d\) and any group \(\Gamma\) containing its coefficient
+exponents.
+\end{theorem}
+
+\begin{proof}
+Separate homogeneous parts by a central scalar. Polarizing the
+degree \(j\) part gives the symmetric multilinear map obtained by
+averaging over all orders of the \(j\) arguments, keeping the
+coefficients in their positions. If the diagonal function is zero, so
+is this map, by extraction of the multilinear coefficient and division
+by \(j!\). Hence functional identities persist on series, coefficient
+by coefficient. In the second assertion expand the finite coefficient
+products and group by exponent. At least one grouped function is
+nonconstant. A negative input valuation can lower exponents by at
+most \(d\max(0,-v(x))\). In the first assertion only nonnegative
+inputs are used, so each cut still has a finite expansion.
+
+Start at \(F_0=F\) and stop if \(F_i(0)=0\). Put
+\(u_i=v(F_i(0))\) and let \(\nu_{ij}\) be the first exponent of a
+nonzero homogeneous function of degree \(j\), infinite if absent. Set
+\begin{equation}\label{eq:newton}
+ \rho_i=\max_{j\ge1}\frac{u_i-\nu_{ij}}j,\qquad
+ G_i(b)=[T^{u_i}]F_i(T^{\rho_i}b).
+\end{equation}
+For an integral equation of reduction degree \(d_i>0\),
+\(\nu_{i,d_i}=0\), so only finitely many degrees with
+\(\nu_{ij}\le u_i\) compete. None above \(d_i\) maximizes, by the
+degree at zero if \(u_i=0\) and by \(u_i/j<u_i/d_i\) otherwise.
+In the Laurent case the first maximum is finite by bounded degree
+and can be negative. The initial function \(G_i\) has nonzero
+constant and positive degree \(m_i\) equal to the largest maximizing
+index. Choose a root \(c_i\ne0\) in \(\mathfrak{D}\) and put
+\[
+           F_{i+1}(b)=T^{-u_i} F_i(T^{\rho_i}(c_i+b)).
+\]
+This has locally finite nonnegative support. Its reduction
+\(G_i(c_i+b)\) has zero constant and degree \(d_{i+1}=m_i\le d_i\),
+using \(d_0=d\) in the Laurent case. From the second correction on,
+\(\rho_i>0\).
+
+If \(m_i=m_{i+1}=m\), the reduction of \(F_{i+1}\) is purely
+homogeneous. A lower positive degree \(j\) would force
+\(\rho_{i+1}\ge u_{i+1}/j>u_{i+1}/m\), excluding \(m\).
+Calling the pure term \(P\), we have
+\[
+               G_i(tc_i)=(t-1)^m P(c_i),\qquad P(c_i)\ne0 .
+\]
+In particular its \(t^{m-1}\) coefficient is nonzero, including for
+\(m=1\). All exponents at step \(i\) lie in
+\(\Gamma_i=\Gamma+\sum_{k<i}\Z\rho_k\). Always
+\(m_i\rho_i\in\Gamma_i\), and in the repeated case the two exponents
+\(u_i-m\rho_i\) and \(u_i-(m-1)\rho_i\) belong to \(\Gamma_i\).
+Thus enlargement by division is needed only before a drop or at the
+last step. The corresponding \(m_i\) are distinct in
+\(\{1,\ldots,d\}\), proving the factorial bound.
+
+That bound alone does not imply local finiteness. On an infinite tail
+start at \(N\ge1\) after all drops. Then \(d_i=m_i=m\) and
+\(u_i=m\rho_i\). Write \(R_i=\sum_{k=N}^i\rho_k\) and
+\(y_i=\sum_{k=N}^{i-1}T^{R_k}c_k\). Unrolling from the \emph{fixed}
+equation gives
+\[
+                 G_i(b)=[T^{mR_i}]F_N(y_i+T^{R_i}b).
+\]
+In the nonzero term of degree \(m-1\) in \(t\) at \(b=tc_i\), the
+marked letters cost \((m-1)R_i\). The remaining \(R_i\) is an exponent
+of \(F_N\) plus a nonnegative sum of earlier \(R_k\). By induction
+all \(R_i\) lie in the additive monoid generated by the nonnegative
+support of \(F_N\). Below a given bound only finitely many positive
+generators occur and the least bounds the number of summands.
+Thus the strictly increasing \(R_i\) tend to infinity.
+
+The partial sums \(x_n=\sum_{i<n}T^{\rho_0+\cdots+\rho_i}c_i\)
+satisfy \(F(x_n)=T^{\sum_{i<n}u_i}F_n(0)\). They give a root on
+termination or converge to a locally finite root since the residual
+orders tend to infinity. Substitution is continuous by the finite
+expansions above.
+\end{proof}
+
+\begin{corollary}\label{cor:free}
+Let \(\Words\) consist of nonnegative locally finite series with finite
+free associative polynomials at each exponent in a fixed finite
+alphabet over \(\C\). If the initial polynomial of \(f\) contains
+\(X_i\), the closed two-sided ideal generated by \(f\) meets the
+subalgebra omitting \(X_i\) only in zero.
+\end{corollary}
+
+\begin{proof}
+Evaluate the other letters at members of a free tuple in \(\mathfrak{D}\).
+The rescaled reduction of \(f\) is nonconstant in \(X_i\), since
+evaluation at the corresponding free generator differs from evaluation
+at zero. Theorem~\ref{thm:lift} gives a nonnegative root. Evaluation
+at this root is continuous and preserves valuation on the omitted
+alphabet by freeness. Its closed kernel contains the ideal. The same
+argument after lifting finite representatives works modulo exponents
+above any bound, with the rescaling performed before reduction.
+\end{proof}
+
+\subsection{The exact quotient test}
+
+Work on the algebraic direct sum
+\(\mathcal T=\bigoplus_{k\ge0}V^{\otimes k}\) of a suspended graded
+complex vector space with finitely many sectors. Let \(\mathrm{wt}\) be total
+sector weight and \(\varepsilon\) empty projection. Let \(Q\) be a
+degree-one curved bar differential on the locally finite Novikov
+completion. Each component \(t\to z\) between sector words has
+exponent \(E=\mathrm{wt}(z)-\mathrm{wt}(t)\ge0\), positive for an empty Taylor block.
+For a chosen set of additive signed charges require
+\(|\chi(z)-\chi(t)|\le E\) for each nonzero component.
+Drop the powers of \(T\) on algebraic words to get \(\bar Q\).
+There are finitely many positions and sectors. Its square vanishes
+since exponents telescope along two-step paths. No output is empty.
+
+For \(B>0\) retain words satisfying
+\begin{equation}\label{eq:retain}
+         \mathrm{wt}(t)<B,\qquad \mathrm{wt}(t)+\chi(t)\le2B\quad\text{for every }\chi .
+\end{equation}
+The weak version uses \(\mathrm{wt}(t)\le B\). Violations persist under
+\(\bar Q\) since both \(E\) and \(E+\chi(z)-\chi(t)\) are nonnegative.
+Deleting violating summands gives a quotient complex
+\((\mathcal T_B,q)\). No coproduct on this quotient is required.
+
+\begin{theorem}\label{thm:cycles}
+The following conditions are equivalent.
+\begin{enumerate}
+\item No degree-zero algebraic cycle of \(\mathcal T_B\) has empty
+coefficient one.
+\item There is a degree \(-1\) complex functional \(h_0\) with
+\(h_0q=\varepsilon\).
+\item On the completed bar space there is a degree \(-1\) Novikov
+functional \(H\), allowing a loss of \(B\), with \(HQ=\varepsilon\),
+zero on discarded words and of the form
+\(H(t)=T^{-\mathrm{wt}(t)}h(t)\) on complex sector tensors.
+\item For every finite set of degree-zero tensors in the quotient,
+one functional on the span of their images sends each image to its
+preimage's empty coefficient.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By rescaling, (i) says \(\varepsilon\) kills the kernel in degree zero.
+Define \(h_0(qz)=\varepsilon z\), extend by a basis in degree one and
+by zero elsewhere. This implies (iv), which excludes a single offending
+cycle. Pull back \(h_0\) to \(h\) on the direct sum. For (iii) use
+\(T^{\mathrm{wt}(z)-\mathrm{wt}(t)}T^{-\mathrm{wt}(z)}=T^{-\mathrm{wt}(t)}\). The support bound gives a
+uniform loss of at most \(B\), so the sum extends continuously.
+Extracting this coefficient gives the converse.
+\end{proof}
+
+On the original completion with deconcatenation \(\nabla\),
+\(K=(H\otimes1)\nabla\) satisfies \(QK+KQ=1\) by the coderivation
+identity and the odd degree of \(H\). On a positive tensor exponential
+the scalar identity gives
+\(1=\sum_{i,j}H(b^{\otimes i},\Delta_Q(b),b^{\otimes j})\).
+Thus the depth is at most \(B\). For the strict cut each order is
+strictly below \(B\), without asserting a strict bound on the supremum.
+
+For application to a fixed model the finite condition matters. Suppose
+at cofinal cuts there are curved filtered coalgebra maps \(J\) to a
+calculation with a wordwise functional \(H_s Q_s=\varepsilon\),
+preserving the reduced space, the empty projection, exact action and
+the specified charge bounds. Require the common positive gap for empty
+blocks and the support cut \eqref{eq:retain} for \(H_s\).
+For finitely many words use one cut large enough to read
+\([T^{-\mathrm{wt}(t)}]H_s J Q(t)\). For a retained word the ordinary energy
+is at most \(B-\mathrm{wt}(t)\) by the loss of the graph functional. Thus at
+most \(\lfloor(B-\mathrm{wt}(t))/g\rfloor\) positive empty blocks can occur.
+Nonempty comparison blocks use at most the available length, and one
+differential increases it by at most one. Discarded words cannot return.
+The coefficient \([T^{-\mathrm{wt}(z)}]H_s J(z)\) on image words therefore gives
+(iv) by \(H_s JQ=H_s Q_sJ=\varepsilon\). No compatibility among
+different cuts is required. With no charges the same extraction works
+for nonnegative comparison exponents without exact action on \(J\),
+provided the reduced map and finite gap and arity controls hold.
+The exact exponent of the source differential is still essential.
+
+\subsection{Marked contexts and the price of forgetting charges}
+
+Here is the ordered use of the test. On a finite alphabet of suspended
+degree-zero inputs consider pure words whose Taylor outputs lie in
+degree-one lines \(y_i\). Write \(a_{i,a}\) for the stripped coefficient
+at word \(a\), including the empty word. In the transferred model this
+applies to degree-one switches when \(H^2(F)=0\), with degree-one
+diagonal letters included if needed. Assume the no-cycle condition on
+the span of these pure words. This restricted condition also follows
+from the finite comparison above if the wordwise identity holds on
+these words and all their marked outputs. It is additional to the
+commuting-variable identity of Section~\ref{sec:transfer}.
+
+The extension argument in Theorem~\ref{thm:cycles} gives simultaneous
+scalars \(b_{i,u,v}\) supported on retained contexts \(u y_i v\), with
+\[
+          \sum_{i,\ t=uav} b_{i,u,v}a_{i,a}=\mathbf1_{t=\varnothing}.
+\]
+Indeed \(\bar Q\) marks every consecutive block with positive prefix
+sign, including every gap. A discarded input cannot contribute to a
+retained context. At length cap \(n\) these are finite rows against
+columns \(|u|+|v|\le n\), with no lower weight cutoff. Inconsistency
+is witnessed by a finite linear combination with empty coefficient
+one. Consistency at all lengths is sufficient by the same extension.
+
+Fix one charge and \(\delta>0\), and put
+\(\widehat U(t)=\mathrm{wt}(t)+\chi(t)-\delta|t|\),
+\(\widehat A_i=w(y_i)+\chi(y_i)\),
+\(\widehat S=\widehat A_i+\widehat U(u)+\widehat U(v)\).
+Writing \(X_a\) for the ordered word gives in \(\Words\)
+\begin{equation}\label{eq:ordered}
+ T^{2B}=\sum_{i,u,v} b_{i,u,v}\,T^{2B-\widehat S} X_u
+ \left(\sum_a a_{i,a}T^{\widehat A_i-\widehat U(a)} X_a\right)X_v .
+\end{equation}
+The two exponents are at least \(\delta(|u|+|v|)\) and
+\(\delta|a|\), respectively, by retention and the charge inequality.
+Thus every cut is finite. On row \(t\) their sum is
+\(2B-\widehat U(t)\), independently of position. With one output,
+Corollary~\ref{cor:free} forces the initial polynomial inside
+parentheses to be scalar. Its constant coefficient is nonzero by the
+empty row. Every other nonzero word has \(\widehat U(t)<0\).
+Letting \(\delta\) decrease for each fixed word gives
+\(\mathrm{wt}(t)+\chi(t)\le0\), without specializing the infinite sum at zero.
+
+\begin{example}\label{ex:cycle}
+Take suspended generators \(x,y\) of degrees zero and one, weights
+\(-d,A\) with \(d\ge0\), \(A>0\). Both differentials have
+\(Q_0=T^A y\). In the first all other Taylor terms vanish. In the
+second add \(Q_1(x)=-T^{A+d}y\), \(Q_1(y)=0\).
+Both square to zero by \(Q_1^2=Q_1 Q_0=0\) and have depth \(A\)
+by evaluating on \(b x\) with \(v(b)>0\).
+Use all sign choices on charges of sizes \(\alpha,\beta>0\) with
+\(\beta\le A,\ \alpha+\beta\le A+d\). Both satisfy the charge bounds.
+
+There is an exact-action filtered isomorphism from the first to the
+second with \(J_1=1,\ J_2(x,y)=-T^d y\) and other entries zero.
+In the one-output equation on \(x\), curvature inserted at the last
+gap gives the extra unary term. On \(y\) both sides vanish, on the
+empty word they agree, and higher lengths vanish since \(Q_1(y)=0\)
+and \(J_{\ge3}=0\). This proves the coalgebra identity by
+deconcatenation. The inverse has identity unary term and
+\((J^{-1})_{r+1}(x^{\otimes r},y)=T^{rd}y\) for \(r\ge1\).
+In the two composites the nonidentity terms cancel by splitting
+off the first \(x\) or absorbing the last \(x,y\), respectively.
+No other input pattern contributes.
+
+For \(B>A\) the first functional is supported on \(y\), with value
+\(T^{-A}\). Pulled back by the inverse it has value \(T^{-A+rd}\)
+on \(x^{\otimes r}y\). This obeys the charge bound for \(\alpha\le d\).
+If \(\alpha>d\), put
+\begin{equation}\label{eq:finitecycle}
+ n=\left\lfloor\frac{2B-A-\beta}{\alpha-d}\right\rfloor+1,\qquad
+                 \zeta=\sum_{r=0}^n x^{\otimes r}.
+\end{equation}
+Every summand is retained since
+\(n(\alpha-d)\le2B-A-\beta+\alpha-d\le2B-2\beta\).
+Let \(C_r=\sum_{i=0}^r x^{\otimes i}y x^{\otimes(r-i)}\)
+and \(C_{-1}=0\). The second stripped differential sends
+\(x^{\otimes r}\) to \(C_r-C_{r-1}\). Thus its value on \(\zeta\)
+is \(C_n\), discarded because \(A+\beta+n(\alpha-d)>2B\).
+This finite cycle precludes every charged functional of the stated
+type for any such \(B\). At \(d=0\) even the unshifted relation
+\(T^A(1-X)\) is killed by \(X=1\) while \(T^B\) survives through
+order \(B\). This algebraic example proves the transfer limitation
+in Theorem~\ref{thm:prescription}. It asserts no disk realization.
+\end{example}
+
 \section*{Reproducibility and AI assistance}
 
-The companion repository
-(\nolinkurl{https://github.com/u5n/loose-legendrian-floer-depth}, Zenodo
-DOI \nolinkurl{10.5281/zenodo.25501134}) archives the manuscript source
-and finite checks. From the repository root, run
-\texttt{python -B verify.py --lean} with Lean~4.36.0 and \texttt{Std}
-available. The script and \texttt{proof/Depth.lean} verify finite
-algebraic and combinatorial implications and examples, including sign
-arithmetic, word and tree calculations, inequalities, and the
-finite-coordinate ultrapower argument, while the optional source checks
-use \texttt{sources.lock.json} to verify document digests and locate
-cited passages (see the repository README for the full command list).
-These computations do not construct virtual chains, certify disk counts,
-prove the comparison hypotheses, or formalize the geometric proofs.
+The \href{https://github.com/u5n/loose-legendrian-floer-depth}{companion repository}
+contains the source, document fingerprints and finite certificates.
+The \href{https://doi.org/10.5281/zenodo.25501134}{first archived version}
+predates the comparison results. Run
+\texttt{python -B verify.py --lean --paper} in the repository with
+Lean~4.36.0 and PyMuPDF. Of the 70 proved declarations, the separate
+Comparator configuration selects 12 statements concerning finite
+orders, word coefficients, counts and chart identities. The calculations
+do not construct virtual cycles, count holomorphic disks, verify
+Fredholm identifications or formalize the analytic hypotheses.
 
-OpenAI's Codex was used in the literature review, development and
-checking of mathematical arguments, writing the English text and
-LaTeX source, and preparing and running the accompanying code.
-The author takes responsibility for the manuscript as a research
-preprint for independent mathematical review; the computations do not
-constitute such a review.
+OpenAI Codex assisted with literature review, mathematical arguments
+and counterexamples, English drafting, source preparation and
+computational checks. The author is responsible for the submitted
+claims. Independent mathematical review remains necessary.
 
 \begin{thebibliography}{AFOOO}
 \setlength{\itemsep}{.35em}
@@ -3343,6 +4504,11 @@ immersions}, \arx{math/0408411v1}.
 Y.~Eliashberg and E.~Murphy, \emph{Lagrangian caps},
 \arx{1303.0586v1}.
 
+\bibitem[FZ]{FZ}
+U.~Frauenfelder and K.~Zehmisch,
+\emph{Gromov compactness for holomorphic discs with totally real
+boundary conditions}, \arx{1403.6139v2}.
+
 \bibitem[Fuk]{Fuk}
 K.~Fukaya, \emph{Unobstructed immersed Lagrangian correspondence
 and filtered \(A_\infty\) functor}, SIGMA \textbf{21} (2025), 031,
@@ -3373,6 +4539,12 @@ Geom.\ Topol.\ \textbf{10} (2006), 1453--1521, \arx{math/0609352}.
 W.~Jeong, D.~Karaba\c{s} and S.~Lee,
 \emph{Generation of immersed Lagrangians by cocores}, \arx{2605.09082v2}.
 
+\bibitem[KMS]{KMS}
+P.~S.~Kolesnikov, L.~G.~Makar-Limanov and I.~P.~Shestakov,
+\emph{The Freiheitssatz for generic Poisson algebras},
+\href{https://www.imath.kyiv.ua/~sigma/2014/115/sigma14-115.pdf}{SIGMA
+\textbf{10} (2014), 115}.
+
 \bibitem[LS]{LS}
 Y.~Lekili and N.~Sheridan, \emph{Rigidity, flexibility, and a sign error},
 \arx{2610.30976v2}.
@@ -3400,6 +4572,10 @@ OpenAI, \emph{Algebraicity of Kuga--Satake correspondences for K3 surfaces},
 OpenAI, \emph{The rational Hodge conjecture for products of K3 surfaces},
 4 October 2026,
 \paperurl{The-rational-Hodge-conjecture-for-products-of-K3-surfaces-October-4-2026/hodge-conjecture-products-k3.pdf}{withdrawn manuscript, archived PDF}.
+
+\bibitem[Pet]{Pet}
+P.~Petersen, \href{https://www.math.ucla.edu/~petersen/manifolds.pdf}{\emph{Manifolds,
+transversality, and de Rham cohomology}}, Section~5.4.5.
 
 \end{thebibliography}
 \end{document}

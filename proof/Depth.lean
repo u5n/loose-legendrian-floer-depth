@@ -1,4 +1,9 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
+
 
 /-!
 Finite checks for the paper on quantitative obstruction depth.

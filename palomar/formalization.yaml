@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: "Finite certificates for Maurer–Cartan depth at a loose Legendrian end"
+  description: >-
+    A finite signed expansion with a nonzero coefficient at order zero
+    bounds the possible curvature order when each term satisfies one of
+    two energy inequalities. We prove the bound over rational orders,
+    two lattice exclusions, a leading coefficient test for convolution,
+    and an integer inequality stable under finite tree grafting.
+    We determine the sharp cost and equality case for signed paths,
+    extract a unit coefficient in a free word algebra, and verify
+    iteration and collar identities used in disk comparison.
+  authors: ["Haozun Huang"]
+  responsible_maintainers: ["Haozun Huang"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.SG, math.CO, math.RA]
+  msc2020: ["53D40"]
+sources:
+  - title: "Quantitative Maurer–Cartan obstructions at a loose Legendrian end"
+    authors: ["Haozun Huang"]
+    type: paper
+    relationship: formalizes
+    id: "https://github.com/u5n/loose-legendrian-floer-depth/blob/v2.0.0/paper/main.tex"
+    location: "Version 2 in this repository snapshot, paper/main.tex, Sections 6–10 and Appendix B"
+    note: >-
+      Selected finite subarguments. The source in the same checkout fixes the
+      version independently of changes to the default branch.
+  - title: "Quantitative Maurer–Cartan obstructions at a loose Legendrian end, version 1.0.0"
+    authors: ["Haozun Huang"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.5281/zenodo.25501134"
+    location: "Earlier archive of the manuscript and its companion code"
+related_formalizations:
+  - id: "https://github.com/u5n/loose-legendrian-floer-depth/blob/a70cf089028d7b504935788c343f09ec8d024e7f/proof/Depth.lean"
+    relationship: builds-on
+    note: >-
+      The earlier repository version supplied the 39 Immersed proofs.
+      The present solution uses the module system and incorporates the 31
+      Comparison proofs from the accompanying audit.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: "Iterative Lean elaboration, Python regression tests and mathematical proof development."
+      prompting_notes: >-
+        The author set the mathematical goals and requested adversarial audits.
+        AI assisted with arguments, drafting, proofs and revision across iterations.
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.36.0, Std, Lake, Comparator and Python."
+      prompting_notes: >-
+        Consolidate the two developments, extract a readable Challenge,
+        check the solution axioms and distinguish computational from geometric claims.
+  notes: "The model designation for the packaging step is not attributed to all earlier sessions."
+status:
+  scope: >-
+    Seventy finite algebraic and combinatorial certificates in Solution.lean.
+    Twelve statements are selected for comparison. They assume explicit
+    inequalities, lists, maps or certificates. No construction of virtual
+    chains, holomorphic disk count, Fredholm comparison, completed algebra
+    theorem or geometric depth theorem is formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Immersed.Depth.obstruction
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Immersed.Switch.leadingUnit
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Immersed.Filling.sharp
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+review:
+  status: self-assessed
+  notes: >-
+    Checked with Lean, a local axiom audit and a local comparison on exports.
+    Challenge holes are deliberate. No independent peer review or registry
+    verification is claimed. See ../PALOMAR_PREFLIGHT.md for trust limits.

@@ -1,0 +1,21 @@
+{
+  "B": 3,
+  "letters": {
+    "X": [
+      "-1/4",
+      1
+    ]
+  },
+  "relations": [
+    {
+      "A": 2,
+      "beta": "1/2",
+      "terms": {
+        "": 1,
+        "X": -1
+      }
+    }
+  ],
+  "raw_length": 5,
+  "strict": true
+}

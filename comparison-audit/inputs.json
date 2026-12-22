@@ -1,0 +1,142 @@
+[
+  {
+    "file": "../paper/main.tex",
+    "sha256": "fc2bca5d66f6eaed25916031c38f5c2fd4d4875938c4342e5c23a2f1cf6a7b9c"
+  },
+  {
+    "file": "../paper/main.pdf",
+    "sha256": "a14466ece9f8e6ff482aabff4a7a419a2ccbb292bfd59784b42ee0a379cc648e"
+  },
+  {
+    "file": "../proof/Depth.lean",
+    "sha256": "c9194c1e5f24d2224fe3dfbc0bb6d13a9c371fdfa1312d6bddd0cab20198e849"
+  },
+  {
+    "file": "../sources.lock.json",
+    "sha256": "f085fcec786a5edb9811ee8447c3e43eb2863ed41430b1c81fdbef2f267646cb"
+  },
+  {
+    "file": "../README.md",
+    "sha256": "7b57fca1882f72fca75de55a626f65eb76279cc5cc68b5d1b46a69c7175c8a63"
+  },
+  {
+    "file": "../BLUEPRINT.md",
+    "sha256": "579f0137099ca36cf1673b014939a016fc5037ff1a51e0d83ba48949d97284fe"
+  },
+  {
+    "file": "../CITATION.cff",
+    "sha256": "81873e4899e694248dfdbeb3cf491c799fe899f7a6c1fca01b0f5df30f88aeaa"
+  },
+  {
+    "file": "../verify.py",
+    "sha256": "d3163b4601a749fbd1b64b18429ba66b97caeab71d184a762f4c69bd9a8e318b"
+  },
+  {
+    "file": "../LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "../PALOMAR_PREFLIGHT.md",
+    "sha256": "69c94c4da1bef4c735a6cd003e31ae2e015c0ae172e5694d4a6b8aa2a386821d"
+  },
+  {
+    "file": "../palomar/Challenge.lean",
+    "sha256": "1b8b755a45a6f8ab4cb86fb1a5b6222ab47f0b1b7d4f2542a6468e632aaa811b"
+  },
+  {
+    "file": "../palomar/comparator.json",
+    "sha256": "9b1a41a9515493c39aace09a4600ab3f61a467558f556b52f9f6af781eef2ade"
+  },
+  {
+    "file": "../palomar/formalization.yaml",
+    "sha256": "38927c717bc319ba690eda6c608e5fe4d8616fab9d3a89209b8ee862dc7cff67"
+  },
+  {
+    "file": "../palomar/lake-manifest.json",
+    "sha256": "03f694210face226a725acb1923d17e49b825d73ed60575f9d5377a913d73ff1"
+  },
+  {
+    "file": "../palomar/lakefile.toml",
+    "sha256": "b9750318c196cf3b23957812f5bcf416e436b1fde5a12bb88e885f0e56749a71"
+  },
+  {
+    "file": "../palomar/lean-toolchain",
+    "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  {
+    "file": "../palomar/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "../palomar/README.md",
+    "sha256": "e98af7f5922c6be8f606dbae4eb15e87d9ec7052366e8005ec6da1fa9a38f845"
+  },
+  {
+    "file": "../palomar/Solution.lean",
+    "sha256": "a9d4e76af0b916f9952817bc80239cc29e47573e63c9fa18d959b3718a9c53b7"
+  },
+  {
+    "file": "reference/basis/base/01-strip.md",
+    "sha256": "7c34667e4d2f3834c1f445796f5b8bf7e18b4bc14da2c32b03589d10f1dac7ff"
+  },
+  {
+    "file": "reference/basis/base/02-charts.md",
+    "sha256": "85000725e19b2292498bc0ea5b7faad4ca2e5a4eb1bc85a0aac2aac421adf3db"
+  },
+  {
+    "file": "reference/basis/base/03-relative.md",
+    "sha256": "d76150d77abdce3a4104663b9284598b2281073d2fc6556f3b984c19c17b9cd0"
+  },
+  {
+    "file": "reference/basis/base/07-area.md",
+    "sha256": "ce3cf2bff2b71bea91bf6453ee4c302bd6f98091e455b6d4c436b8e3ea2ca583"
+  },
+  {
+    "file": "reference/basis/D1-caps.md",
+    "sha256": "15989b9b06ce69f160c504d2dab07a957494e9ccc20373f357251610f62ad9cc"
+  },
+  {
+    "file": "reference/basis/D2-deRham.md",
+    "sha256": "db42a15534c67f8bf75e2973a7a231cbb0a1d571483eb2c53e042e013d1739dc"
+  },
+  {
+    "file": "reference/basis/D3-system.md",
+    "sha256": "0048008ed8936113a700061212b77f22f37fab666c077364073fde88c8ea16c2"
+  },
+  {
+    "file": "reference/basis/D4-fixed.md",
+    "sha256": "71cc71d20992f802ee8c49b83abe029bb7817c54aa1f56d1182b463bdee74de3"
+  },
+  {
+    "file": "reference/basis/D5-matrix.md",
+    "sha256": "811591f2ae8d682b6e9f328d8ad4c64eaf5ee8154b456a128868fd9e7ce4dafd"
+  },
+  {
+    "file": "reference/basis/D6-collar.md",
+    "sha256": "2030065f7845bb23b9b95672c8e8e0bc850db0bfffecb1f6c8c82fa7507e461a"
+  },
+  {
+    "file": "reference/R1-determinant.md",
+    "sha256": "4ce4c60f6836d45ab9b4c4ada4be01bff19c73531418785c17b7658ce51b0a84"
+  },
+  {
+    "file": "reference/R2-stokes.md",
+    "sha256": "a805314feca29fbce766f6717c0b34b42e64345d87af6a4892ed0ecd84ebf159"
+  },
+  {
+    "file": "reference/R3-stabilization.md",
+    "sha256": "9fde880867e1d73cf8f8c031bcf4d91945d0e1afb443df452c01a831469f1c81"
+  },
+  {
+    "file": "reference/R4-relative.md",
+    "sha256": "22b3612c45e3ac9532c95dc689394827aae36f3aa70043b2e31024d0ce280d5c"
+  },
+  {
+    "file": "reference/R5-bar.md",
+    "sha256": "9b844facc27c5ad0c79a2f7824d05c0c7b429152c48aeb79b1de53aaec0ed001"
+  },
+  {
+    "file": "reference/R6-ordered.md",
+    "sha256": "65827479cf84f795bea5750ff4e4a0af97cfd9969e030fdc182eaeee0e7265d7"
+  }
+]

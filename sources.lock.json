@@ -546,6 +546,17 @@
     },
     "scope": "paper"
   },
+  "fz": {
+    "url": "https://arxiv.org/pdf/1403.6139",
+    "sha256": "bef952c0e6d2512be931185d5204714fc411f6343502fb9e9fe2e3fa5f4021d8",
+    "pages": 17,
+    "anchors": {
+      "1": [
+        "totally real boundary conditions"
+      ]
+    },
+    "scope": "paper"
+  },
   "gen": {
     "url": "https://arxiv.org/pdf/2605.09082",
     "pages": 18,
@@ -556,6 +567,17 @@
       ],
       "11": [
         "Remark 4.3."
+      ]
+    },
+    "scope": "paper"
+  },
+  "hopf": {
+    "url": "https://www.math.ucla.edu/~petersen/manifolds.pdf",
+    "sha256": "18c28c10b77999ea2b999feb598ee3cfc017e31d80ba616220c17cd774e12272",
+    "pages": 186,
+    "anchors": {
+      "113": [
+        "Hopf degree theorem states"
       ]
     },
     "scope": "paper"
@@ -599,6 +621,20 @@
       ],
       "47": [
         "branch generators"
+      ]
+    },
+    "scope": "paper"
+  },
+  "kmsj": {
+    "url": "https://www.imath.kyiv.ua/~sigma/2014/115/sigma14-115.pdf",
+    "sha256": "bd58c77ec8e2689d81fb28bc08f9384b2436712334590af1d1de5657fbf26f25",
+    "pages": 15,
+    "anchors": {
+      "3": [
+        "conditionally closed"
+      ],
+      "5": [
+        "Weyl algebra"
       ]
     },
     "scope": "paper"

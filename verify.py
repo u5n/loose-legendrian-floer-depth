@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import unicodedata
 
 ROOT = Path(__file__).resolve().parent
@@ -310,15 +311,160 @@ def residue_and_period():
     print('PASS periods:', trials, 'strict congruences, 59 Whitney scales, 200 constant polygons')
 
 
+
+PAL = ROOT / "palomar"
+AUDIT = ROOT / "comparison-audit"
+AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
+PREFIX = "module\n\npublic import Std\n\n@[expose] public section\n"
+SOURCES = [ROOT / "proof/Depth.lean", AUDIT / "Check.lean"]
+
+
+def verify_snapshot():
+    """Check distributed files without inspecting local build products."""
+    records = {}
+    for line in (ROOT / "SHA256SUMS").read_text(encoding="utf8").splitlines():
+        digest, name = line.split("  ", 1)
+        path = ROOT / name
+        check(path.is_file() and ROOT in path.resolve().parents and name not in records, name)
+        check(hashlib.sha256(path.read_bytes()).hexdigest() == digest, name)
+        records[name] = digest
+    required = {"paper/main.tex", "paper/main.pdf", "verify.py", "sources.lock.json",
+                "comparison-audit/SHA256SUMS", "comparison-audit/validation.txt",
+                "proof/Depth.lean", "palomar/formalization.yaml", "palomar/Solution.lean",
+                "palomar/Challenge.lean", "palomar/comparator.json", "LICENSE",
+                "CITATION.cff", "BLUEPRINT.md", "README.md", "PALOMAR_PREFLIGHT.md"}
+    check(required <= records.keys(), "incomplete release manifest")
+    print("PASS release", len(records), "SHA-256 records")
+
+
+def run_comparison(exe=None):
+    args = [sys.executable, "-B", str(AUDIT / "check.py"), "--local"]
+    if exe:
+        args += ["--lean", str(exe)]
+    subprocess.run(args, check=True, cwd=ROOT)
+
+
+def verify_selection():
+    """Reconstruct Solution exactly. Type comparison is a separate Comparator run."""
+    bodies, names = [], []
+    for path, count in zip(SOURCES, (39, 31)):
+        source = path.read_text(encoding="utf8")
+        check(source.startswith(PREFIX), path)
+        bodies.append(source[len(PREFIX):].split("#print axioms")[0].strip())
+        part = re.findall(r"^#print axioms (\S+)$", source, re.M)
+        check(len(set(part)) == len(part) == count, path)
+        names += part
+    solution = (PAL / "Solution.lean").read_text(encoding="utf8")
+    check(solution == PREFIX + "\n" + "\n\n".join(bodies) + "\n", "stale Solution.lean")
+    check(not re.search(r"\b(admit|sorry|axiom|unsafe|native_decide|sorryAx)\b", solution),
+          "unapproved proof dependency")
+    check(len(re.findall("^theorem ", solution, re.M)) == len(set(names)) == 70,
+          "merged theorem count")
+    spec = json.loads((PAL / "comparator.json").read_bytes())
+    check(set(spec) == {"challenge_module", "solution_module", "theorem_names", "permitted_axioms"}
+          and (spec["challenge_module"], spec["solution_module"]) == ("Challenge", "Solution"),
+          "Comparator modules")
+    check(set(spec["permitted_axioms"]) == AXIOMS and len(spec["permitted_axioms"]) == 3,
+          "Comparator axioms")
+    challenge = (PAL / "Challenge.lean").read_text(encoding="utf8")
+    check(challenge.startswith("module\n\npublic import Std\n") and
+          len(challenge.splitlines()) <= 300 and len(challenge.encode("utf8")) <= 100 * 1024,
+          "Challenge size or import")
+    selected = spec["theorem_names"]
+    ns, declarations = [], []
+    for kind, name in re.findall(r"^(namespace|theorem|end) (\w+)", challenge, re.M):
+        if kind == "namespace":
+            ns.append(name)
+        elif kind == "end" and ns and ns[-1] == name:
+            ns.pop()
+        elif kind == "theorem":
+            declarations.append(".".join(ns + [name]))
+    check(declarations == selected and len(set(selected)) == len(selected) == 12
+          and set(selected) <= set(names) and challenge.count("by sorry") == len(selected),
+          "Challenge declaration list")
+    check((PAL / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.36.0",
+          "toolchain")
+    check(json.loads((PAL / "lake-manifest.json").read_bytes())["packages"] == [],
+          "expected Std only")
+    check((PAL / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes(), "licence mismatch")
+    print("PASS Palomar project consistency, 70 proofs,", len(selected), "selected statements")
+    return names
+
+
+def verify_metadata(schema_path=None):
+    import yaml
+    class UniqueKeys(yaml.SafeLoader):
+        def construct_mapping(self, node, deep=False):
+            keys = [key.value for key, _ in node.value]
+            check("<<" not in keys and len(set(keys)) == len(keys), "YAML merge or duplicate key")
+            return super().construct_mapping(node, deep)
+    meta = yaml.load((PAL / "formalization.yaml").read_text(encoding="utf8"), Loader=UniqueKeys)
+    citation = yaml.load((ROOT / "CITATION.cff").read_text(encoding="utf8"), Loader=UniqueKeys)
+    project = meta["project"]
+    check(meta["version"] == "v0.4" and len(project["name"]) <= 300
+          and 0 < len(project["description"]) <= 10000 and
+          project["authors"] == project["responsible_maintainers"] == ["Haozun Huang"] and
+          project["license"] == citation["license"] == "Apache-2.0", "project metadata")
+    check(citation["version"] == "2.0.0" and "doi" not in citation and
+          meta["sources"][0]["relationship"] == "formalizes" and
+          meta["sources"][1]["id"] == "https://doi.org/10.5281/zenodo.25501134" and
+          meta["sources"][1]["relationship"] == "background", "release provenance")
+    check(meta["classification"]["arxiv"][0] == "math.SG" and
+          meta["review"]["status"] == "self-assessed" and
+          all(m["method"] for m in meta["automation"]["methods"]) and
+          meta["status"]["sorry_count"] == meta["status"]["sorry_in_definitions"] == 0 and
+          set(meta["status"]["axioms"]) == AXIOMS, "scope and review")
+    if schema_path:
+        import jsonschema
+        schema = Path(schema_path).read_bytes()
+        check(hashlib.sha256(schema).hexdigest() ==
+              "25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce",
+              "schema digest changed")
+        jsonschema.validate(meta, json.loads(schema))
+    print("PASS release metadata" + (" and upstream v0.4 schema" if schema_path else ""))
+
+
+def audit_solution(lean, names):
+    """Build the two libraries. Query all 70 names against the imported Solution alone."""
+    import tempfile
+    lake = Path(lean).with_name("lake" + (".exe" if os.name == "nt" else ""))
+    check(lake.is_file(), "lake must be beside lean")
+    env = os.environ.copy()
+    env["PATH"] = str(lake.parent) + os.pathsep + env.get("PATH", "")
+    def invoke(*args):
+        result = subprocess.run([str(lake), *args], env=env, cwd=PAL, encoding="utf8",
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        check(result.returncode == 0, result.stdout)
+        return result.stdout
+    invoke("build")
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "AxiomAudit.lean"
+        path.write_text("module\nimport Solution\n" +
+                        "".join("#print axioms " + n + "\n" for n in names), encoding="utf8")
+        log = invoke("env", "lean", str(path))
+    used = set()
+    for name in names:
+        result = re.search("'" + re.escape(name) +
+                           r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log)
+        check(result, name)
+        used.update(a for a in (result[1] or "").split(", ") if a)
+    check(used == AXIOMS and "warning:" not in log, log)
+    print("PASS Lake build and Solution axiom audit", len(names), sorted(used))
+
+
 def lean_test(exe):
     local=ROOT.parents[1]/".local/lean-4.36.0-windows/bin/lean.exe"
     lean = exe or os.environ.get("LEAN") or (local if local.is_file() else shutil.which("lean"))
     check(lean, "Set LEAN or use --lean-exe")
-    print(subprocess.check_output([lean,"--version"],encoding="utf8").strip())
+    lean = shutil.which(str(lean))
+    check(lean, "cannot resolve Lean executable")
+    version = subprocess.check_output([lean,"--version"],encoding="utf8").strip()
+    check("version 4.36.0," in version, version)
+    print(version)
     path=ROOT/"proof/Depth.lean"
     source=path.read_text(encoding="utf8")
     check(not re.search(r"\b(admit|sorry|axiom|unsafe|native_decide|sorryAx)\b",source),"placeholder")
-    check(re.findall(r"^import (.+)$",source,re.M)==["Std"],"imports")
+    check(re.findall(r"^public import (.+)$",source,re.M)==["Std"],"imports")
     ns=[]
     declared=set()
     for line in source.splitlines():
@@ -337,6 +483,7 @@ def lean_test(exe):
         m=re.search("'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",run.stdout)
         check(m and set(m[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"},name)
     print("PASS Lean",len(names),"theorems, standard axioms only")
+    return lean
 
 
 def verify_paper():
@@ -351,7 +498,7 @@ def verify_paper():
     cites = {key.strip() for group in re.findall(r"\\cite(?:\[[^\]]+\])?\{([^}]+)\}", tex)
              for key in group.split(",")}
     check(set(bib) == cites and len(bib) == len(cites), "citation/bibliography mismatch")
-    check(tex.count(r"\begin{mainthm}") == 4, "main theorem count")
+    check(tex.count(r"\begin{mainthm}") == 5, "main theorem count")
     check(r"\end{document}" in tex and r"\input{" not in tex, "standalone source")
     lock = json.loads((ROOT/"sources.lock.json").read_bytes())
     targets = {m["url"] for m in lock.values() if m["scope"] == "paper"}
@@ -368,7 +515,11 @@ def verify_paper():
         check(internal and all(0 <= l.get("page", -1) < len(doc) for l in internal),
               "unresolved internal PDF link")
         external = {l["uri"] for l in links if "uri" in l}
-        check(len(external) == len(bib), "bibliographic link count")
+        companion = {"https://github.com/u5n/loose-legendrian-floer-depth",
+                     "https://doi.org/10.5281/zenodo.25501134"}
+        check(companion <= external, "missing repository or v1 DOI link")
+        external -= companion
+        check(len(external) == len(bib), ("bibliographic link count", len(bib), external))
         check({to_source(u) for u in external} ==
               targets | {"https://doi.org/10.1016/0021-8693(85)90177-2"},
               "bibliography does not agree with source lock")
@@ -377,7 +528,7 @@ def verify_paper():
         check(all(doc.extract_font(xref)[3] for xref in
                   {r[0] for p in doc for r in p.get_fonts()}), "unembedded font")
         print("PASS paper", len(doc), "pages,", len(internal), "internal links,",
-              len(external), "bibliography destinations and embedded fonts")
+              len(external), "bibliography destinations, two companion links and embedded fonts")
 
 
 def verify_sources(directory, all_sources):
@@ -427,7 +578,13 @@ if __name__=="__main__":
     ap.add_argument("--sources",action="store_true",help="check cited PDFs in the lock")
     ap.add_argument("--all-sources",action="store_true",help="include background material")
     ap.add_argument("--pdf-dir",help="optional local directory with <key>.pdf for each entry")
+    ap.add_argument("--metadata", action="store_true", help="check YAML metadata with PyYAML")
+    ap.add_argument("--schema", help="also validate a pinned local v0.4 schema using jsonschema")
     options=ap.parse_args()
+    verify_snapshot()
+    names=verify_selection()
+    if options.metadata or options.schema:
+        verify_metadata(options.schema)
     forced_graph()
     bounds()
     area_tests()
@@ -440,7 +597,10 @@ if __name__=="__main__":
     residue_and_period()
     if options.paper:
         verify_paper()
-    if options.lean or options.lean_exe:
-        lean_test(options.lean_exe)
+    exe = lean_test(options.lean_exe) if options.lean or options.lean_exe else None
+    sys.stdout.flush()
+    run_comparison(exe)
+    if exe:
+        audit_solution(exe,names)
     if options.sources or options.all_sources or options.pdf_dir:
         verify_sources(options.pdf_dir,options.all_sources)

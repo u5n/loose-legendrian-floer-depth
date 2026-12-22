@@ -24,3 +24,6 @@ __pycache__/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Unpublished editorial correspondence
+/RELEASE_DRAFTS.md

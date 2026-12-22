@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Immersed.Depth.obstruction",
+    "Immersed.Switch.leadingUnit",
+    "Immersed.Actions.spectrumGap",
+    "Immersed.Actions.periodGap",
+    "Immersed.Corners.higherOrder",
+    "Immersed.Filling.paths_iff",
+    "Immersed.Filling.optimal_reachable",
+    "Immersed.Filling.sharp",
+    "Immersed.Filling.signed_unit",
+    "Immersed.Filling.projected",
+    "Comparison.matched",
+    "Comparison.familyPath"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

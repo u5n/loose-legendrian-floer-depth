@@ -1,52 +1,66 @@
-# 统一稿蓝图
+# Version 2 proof map
 
-此文件固定符号、依赖与取舍。英文正文用 A–D 四个主结果，其余断言按节共享一个计数器，附录各自续用节号。公式由 LaTeX 交叉引用。用 **V** 表示普通盘、**G** 表示乘积盘族、**M** 表示比较。其余条件直接写成数学式。
+The [manuscript](paper/main.pdf) controls the notation and statements. Section 2 fixes the grading, signs, Novikov lattice and finite cuts. The diagram below records logical dependencies. Arrows out of a hypothesis denote use of that input.
 
-## 唯一符号表
+```text
+(V) -> two-ended cap and fold (3–4) -> depth of the exact closure
+                                     |
+(G₀) -> framed disk and Stokes (5–6) +-> A, local estimate -> B, switch ideal (8)
+                                          |                      |
+                                          +-> collar (9)         +-> leading term
+local nonzero curvature + (V) ----------------> C, all-scale tests (9)
+fixed source and boundary germ ---------------> D, sharp counts (10)
+B + C(i) + trace construction ----------------> Corollary 11.1
+(R) + suitable ordinary comparison -----------> (G₀) by Section 7
+(R) + normalized nullary data + (V) ----------> Corollary 7.11 with single action
+```
 
-| 符号 | 全文含义 |
-|---|---|
-| $n=2m\ge6$，$(X,\omega)$，$\iota:L\to X$ | 源实维数，带行列式平凡化的闭辛靶，整分次浸入 |
-| $F,\Lambda,\lambda,\alpha,h$ | 连通内填充、单位球松截面、径向原始形式、球面限制、内原函数，$\iota^*\lambda=dh$ |
-| $\rho,R,s,\tau$ | 内半径、干净锥外半径、半径平方、最短正 Reeb 弦或闭轨时间 |
-| $x=(p,q),x^\vee,|x|,w(x)$ | 逆时针真正跳转的输入，反序对，普通次数，$h(q)-h(p)$。输出反读，外部和对角权零 |
-| $\theta,\nu,\ell$ | $\arg\det/\pi$ 提升，正权点线次数，非零差的绝对值。接触化高度为 $-h$，弦次 $\nu-1$ |
-| $y,A,E,S,U,V_{\rm in}$ | 二次输出、其正权、实际面积、跳差和 $w(y)-U$、一次输入净权、输入 Novikov 指数和 |
-| $p_{\rm hi},p_{\rm lo},u,\mathfrak q(s)$ | 弦的高、低原像，满足 $J\partial_u=R_\alpha$ 的柱坐标，按重数累计的截面通量 |
-| $F^+,q_N$ | 带短领内源，双份封闭到它的光滑折回 |
-| $W,\Omega_t,\kappa,\zeta$ | 乘积盘垂直坐标、相容辛形式、水平面积系数、强迫参数函数 |
-| $N,N_\rho,\mathcal P,\mathcal U$ | 辅助闭源、按 $\rho$ 放缩的双份封闭、补片、测试开集 |
-| $K_\Lambda,B,D,e$ | 截面常数、$K_\Lambda\rho^2$、第一复坐标投影半径上界、强迫树有符号面积 |
-| $\mathcal O,\mathfrak m,T,v$ | 复系数实指数 Novikov 环、正赋值理想、次数零的形式参数、赋值 |
-| $\mathcal A_X,\mathcal A_N,\mathcal A_F,H_F$ | 原靶、辅助闭浸入、带短领内商、分扇区转移模型 |
-| $b,\Delta,\mathfrak d$ | 正赋值一次输入、完整曲率、其可达赋值的上确界 |
-| $\mathcal R_X,\mathcal R_N,\Pi$ | 两处向内限制，折回复制态射 |
-| $\mathfrak I,\mathfrak G,\Phi$ | 转移包含、转移投影、从待比较模型指向计算模型的态射 |
-| $Z_j,f_i,\mathcal O_B$ | 交换变量、二次输出方程、按严格大于 $B$ 截断的商环 |
-| $C,\epsilon_x,\sigma,\delta$ | 管代价总和、单管代价、非空截面时间和、连续提升周期格步长 |
-| $N_{\rm ev},N_{\rm odd},j,d_{\rm dbl},k$ | 偶支点数、奇支点数、二者之差、总双点数、指定的松球数 |
-| $\partial,a$ | 自由结合代数上的 Chekanov–Eliashberg 微分，唯一奇次弦 |
+## Claims and their limits
 
-局部积分变量、指标和算子分量用显式下标区分。严禁以正端代替输入方向。迹中几何的尖点上、下支与提升高度的高、低支分别写出。
-
-## 主结果与依赖
-
-| 结果 | 精确范围 | 依赖 |
+| Result | Conclusion | Essential conditions |
 |---|---|---|
-| A | 任意连通精确内填充。$\mathfrak d(\mathcal A_F)\le B$。若 $(R^2-\rho^2)\tau>B$，则 $\mathfrak d(\mathcal A_X)\le B$。可用实际内深度代替穿出判据中的 $B$ | V、G，换模型另需 M |
-| B | $H^1(F)=H^2(F)=0$ 时，$T^B\in(f_i)\subset\mathcal O_B[Z]$。唯一二次线给出正权 $A$、精确内深度及净权非负的非常数交换单项式系数消失 | A 的内部分，分扇区收缩 |
-| C | 给定非零内零元系数 $a_yT^A$，有向条件、周期条件或弦谱条件中任一成立即 $\mathfrak d(\mathcal A_X)\le A$。均不设统一小半径比 | V。A 可供应系数，已知系数可跳过 G |
-| D | 固定可填源与参数化边界芽的局部计数，$d_{\rm dbl}^{\min}=2\max(k,j)-j$。单松边界取 $k=1$。spin 且偶支点唯一时有指定封闭的 $\partial a=\pm1$ | 相对浸入原理、松端消点、接触同调、结合代数 Freiheitssatz。独立于 V、G、M |
+| A | $0<\mathrm{depth}(\mathcal A_F)=\mathrm{depth}(\mathcal A_N)\le B$. The closed depth is at most the local depth if $(R^2-\rho^2)\tau>\mathrm{depth}(\mathcal A_F)$. | The geometry of §1, (V), (G₀). To transfer to a preassigned model require (M) pointing into the calculation model. |
+| B | $T^B$ belongs to the commuting switch ideal in the quotient retaining order $B$. A unique degree-two switch gives exact local depth $A$ and the leading term in (1.3). | The local hypotheses of A and $H^1(F)=H^2(F)=0$ over the coefficient field. Cancellation is tested after collecting coefficients. |
+| C | Closed depth is at most $A$ at any collar ratio. | (V), the conical geometry, a nonzero local nullary component of order $A$ and one of the stated signed-action, period or spectral tests. No general exclusion for arbitrary collars follows. |
+| D | With $k$ required loose sections the smallest possible count is $2\max(k,j)-j$. The single-even-point spin case gives an integral unit differential. | The fixed-source hypotheses in §1 and §10. The count and the free algebra calculation use no virtual disk package. |
+| E | Endpoint prescription, degree classification, chart recognition and ordered algebra. | Each part has its own hypotheses in the table below. |
 
-证明从同一套跳差和支撑公式开始。双端封闭把内方程复制到闭源。乘积图的参数边界把测试常盘写入曲率理想。内商与扇区转移给 B。截面通量与管积分给 A 的外部结论及 C。另以相同的封口拓扑处理 D。归档稿只在其几何接缝和模型假设下应用。
+## From the comparison notes to the proof
 
-## 审计边界和取舍
+| Derivation | Final location | Decisive point |
+|---|---|---|
+| [12](comparison-audit/12-prescribed-corner.md) | Hypothesis 5.3, Proposition 6.1, Proposition 7.1 | A four-marked disk distinguishes perturbation germs even when every de Rham operation agrees. Support kills the unwanted positive-arity endpoint terms. |
+| [11](comparison-audit/11-one-corner-disk.md) | Lemma 7.2 | Rescaling a forced disk yields a genuine one-jump disk of area at most $\pi D^2$. Existence alone gives no signed multiplicity. |
+| [14](comparison-audit/14-presentation-test.md) | Definition 7.3 and Proposition 7.4 | Starting with the stated collared system, the extra square has degree zero. The true footprints survive while positive-area operations vanish. This changes Fredholm kernel and cokernel. |
+| [09](comparison-audit/09-ordinary-families.md) | Hypothesis 7.5, Lemma 7.6 and Theorem 7.7 | The reference supplies oriented framed charts and analytic extension inputs. A common-footprint family supplies prescribed ordinary faces by the path formula (7.3). |
+| [08](comparison-audit/08-comparison-on-charts.md) | Proposition 7.8 | Trial maps, allowed columns and matching-compatible identifications yield a common atlas. The matching term in (7.6) matters. |
+| [13](comparison-audit/13-equation-ideal.md) | Proposition 7.9 | In the stated smooth embedded trial setting, (7.7) and $d_p\le1$ suffice with the orientation requirement. At redundancy two the averaging argument can fail. This example does not preclude every possible comparison. |
+| [15](comparison-audit/15-isolated-degrees.md) | Theorem 7.10 and Corollary 7.11 | For isolated, boundaryless, index-zero nullary disks with point outputs and trivial isotropy, the diskwise signed degree test (7.8) classifies the unperturbed family. Other endpoints are free in the completion. Total degrees per output suffice for the numerical statement only. |
+| [07](comparison-audit/07-locally-finite-lifting.md) | Theorem B.1 and Corollary B.2 | Functional Newton lifting, with the specified coefficient algebra, gives a zero intersection for a closed one-relation ideal. |
+| [10](comparison-audit/10-finite-cycles.md) | Theorem B.3 and Example B.4 | A finite degree-zero cycle with empty coefficient one obstructs the bounded functional on the retained quotient. Exact action alone need not preserve charged support. |
 
-* **V** 要求按能量和标记数双截断，带提升、互逆节点、组件相容、局部相同数据可相对延拓、按真实类支撑、带封口定向及 Stokes 和复合。相同内问题在反定向副本上的两个负号分别来自封口行列式和输出配对。
-* **G** 要求有绕数一参数盘的相对虚图和扰动，绕数零因子为圆周乘已定普通盘数据，交角相容。图方程、水平线性消元、能量与边界类型在文中推导。嵌入情形的延拓文献不能直接认证此假设。
-* **M** 只用指定方向的整分次保滤过有限比较，零元严格正赋值或为零。等号转移需双向。模型变换不保单个坐标。未断言归档稿全部选择满足 M。
-* **复核修正** 折回压平外领，$\mathcal R_N\Pi$ 不必等于全体形式上的恒等。限制和复制分别保滤过，用两个方向的深度不等式得到等号。A 的闭靶计算在选好的有限长柱上完成，预先固定的模型另需 M。
-* **保留** 单一有限长截面估计、曲率理想的充分证书、实际迹的 Hessian 计算。原始旗标的反序及标记数反例独立放在附录，限于引用的具体版本。
-* **合并** 内侧 Stokes、圆锥支撑、普通盘能量、定向、模型边界和重复计数。删去非必要的负赋值推广、许多半径常数、群环扩展、反复的玩具模型及投稿策略叙事。
-* **剥离** 单弧自由边紧化、最短弦一维模空间与多端反向粘合。主稿不以最短弦有奇数张盘为条件，也不使用这三条支线。一般松端在任意尺度的全局不可行性仍开放。
-* **复验** 单文件 Lean 模块仅检查有限命题，脚本检查有理算例、组合、文献定位。证明状态按外部定理、显式分析假设、本文推导区分。没有声称几何分析已形式化。
+The reference assumption (R) includes a collared oriented **unperturbed** framed atlas, its face identifications and the stated extension framework. For the single-action depth calculation, the reference identity at zero input detects some nonzero point coefficient. Agreement of the nullary degrees transports that coefficient. Nonpositive degree-one weights and strictly positive input valuation prevent cancellation. This avoids any graph comparison of the prescribed higher operations. It does not construct the reference atlas from (V).
+
+## Notation
+
+| Symbol | Fixed meaning |
+|---|---|
+| $n=2m\ge6$, $L\looparrowright X$ | Source dimension and graded spin immersion in the closed target |
+| $F,\Lambda,\rho,R,\tau$ | Exact filling, loose link, inner and outer radii, least positive chord or orbit time |
+| $h,x=(p,q),w(x)$ | Primitive on the filling, ordered input jump, $h(q)-h(p)$ |
+| $y,A,U,E$ | Degree-two output, its positive weight, total input weight, disk area. In the exact problem $E=w(y)-U$. |
+| $N_\rho,q_N,\Pi$ | Two-copy exact closure, fold to the short-collared filling, pullback of inputs |
+| $\mathcal A_F,\mathcal A_N,\mathcal A_X$ | Local, auxiliary and closed calculation models |
+| $T,v,b,\Delta$ | Novikov parameter, valuation, degree-one positive input and its full curvature |
+| $B,D$ | Uniform bound $K_\Lambda\rho^2$ and a planar projection radius |
+| $(V),(M)$ | Ordinary disk package and filtered model comparison, Hypotheses 2.1 and 2.2 |
+| $(G_0),(G)$ | Input-free endpoint protection and its all-arity strengthening in §5 |
+| $(V_{\rm pres}),(R)$ | Presentation requirements and analytic reference data in §7 |
+| $\mathcal F,u_p,s_p,I_s,d_p$ | Geometric equation, trial, finite section, section ideal and redundancy |
+| $\mathrm{wt},\chi,\varepsilon,q$ | Word weight, additive charge, empty projection and quotient differential in Appendix B |
+
+## Editorial decisions
+
+The two-copy sign, restriction and support argument occurs once in §4. The only parameter boundary calculation is in §6. Appendix A isolates the two convention checks. Appendix B separates ordered algebra from the commutative switch theorem. The one-arc compactness variant is outside the proof. The [working notes](comparison-audit/README.md) preserve alternate derivations and audit examples without adding them as assumptions to the main results.
+
+The open implication is the passage from arbitrary genuine ordinary data with fixed regular diagonal constants to the relative graph data. The torus construction addresses the weaker presentation axioms. Neither the finite regressions nor the Lean statements certify that analytic passage.

@@ -1,44 +1,38 @@
 cff-version: 1.2.0
-message: "If you use this manuscript or its companion verification suite, please cite it as below."
+message: "Please cite the version of the manuscript or finite proof suite you used."
 type: software
-title: "Quantitative Maurer-Cartan obstructions at a loose Legendrian end"
+title: "Quantitative Maurer–Cartan obstructions at a loose Legendrian end"
 authors:
   - family-names: "Huang"
     given-names: "Haozun"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0001-3656-0400"
     alias: "u5n"
+version: "2.0.0"
 date-released: "2026-12-22"
-version: "v1.0.0"
-doi: "10.5281/zenodo.25501134"
 license: Apache-2.0
 repository-code: "https://github.com/u5n/loose-legendrian-floer-depth"
 keywords:
   - immersed Lagrangian Floer theory
-  - Maurer-Cartan equation
+  - Maurer-Cartan depth
   - loose Legendrian
   - stabilization trace
-  - Kuga-Satake correspondence
-  - Hodge conjecture
-  - self-intersection nodes
+  - virtual chains
+  - ordered switch equations
   - Lean 4
 abstract: >-
-  Let L^n -> X^{2n} (n = 2m >= 6) be a compact, oriented, spin, integrally
-  graded Lagrangian immersion into a closed, possibly non-exact symplectic
-  manifold whose preimage of a Darboux ball B_rho is a connected exact filling
-  F of a loose Legendrian Lambda, surrounded by a clean conical collar to
-  radius R > rho. Under finite immersed disk and relative parameterized graph
-  hypotheses (V) and (G), we prove a uniform Maurer-Cartan depth bound
-  d(A_F) <= K_Lambda rho^2 depending only on Lambda, transferring to
-  d(A_X) <= d(A_F) whenever (R^2 - rho^2) tau > d(A_F) (and via (M) to
-  preassigned models). When H^1(F) = H^2(F) = 0, the degree-two switch
-  equations satisfy T^{K_Lambda rho^2} in (f_1, ..., f_{d_2}), giving exact
-  depth d(A_F) = A for a single degree-two output; signed action, period, and
-  spectral-rounding tests remove any collar-ratio constraint. Independently of
-  (V), (G), and (M), we determine the sharp fixed-source count
-  d_dbl^{min} = 2 max(k, j) - j and prove partial a = +/- 1 in the integral
-  free Chekanov-Eliashberg algebra when F is spin with N_ev = 1. These results
-  obstruct stabilization-trace repairs in three withdrawn Hodge-conjecture
-  preprints and Appendix A supplies explicit counterexamples and minimal fixes
-  for AFOOO (arXiv:2606.12257v1, Def. 9.12, p. 73) and Fukaya (SIGMA 2025 /
-  arXiv:1706.02131v6, Lemma 3.31).
+  Version 2 develops a quantitative obstruction to approximate
+  Maurer–Cartan solutions under finite ordinary and relative disk
+  hypotheses. It identifies the input-free endpoint requirement,
+  gives comparison criteria for prescribed systems, and determines
+  depth from normalized nullary degrees in a single-action setting
+  with reference data. The companion Lean proofs and finite tests
+  cover algebraic and combinatorial subarguments.
+references:
+  - type: software
+    title: "Quantitative Maurer–Cartan obstructions at a loose Legendrian end"
+    authors:
+      - family-names: "Huang"
+        given-names: "Haozun"
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25501134"
