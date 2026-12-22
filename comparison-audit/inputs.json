@@ -17,7 +17,7 @@
   },
   {
     "file": "../README.md",
-    "sha256": "7b57fca1882f72fca75de55a626f65eb76279cc5cc68b5d1b46a69c7175c8a63"
+    "sha256": "38d6c66c66c67268456e2e7e57850ba5377de1ced07c2dc72e61f738b7b2afd6"
   },
   {
     "file": "../BLUEPRINT.md",
@@ -25,11 +25,11 @@
   },
   {
     "file": "../CITATION.cff",
-    "sha256": "81873e4899e694248dfdbeb3cf491c799fe899f7a6c1fca01b0f5df30f88aeaa"
+    "sha256": "0f62e31e2c7fd7f9f7604a483f0a402257ccc71ab1ae63274a091970535fa6ce"
   },
   {
     "file": "../verify.py",
-    "sha256": "d3163b4601a749fbd1b64b18429ba66b97caeab71d184a762f4c69bd9a8e318b"
+    "sha256": "fd8c7015449661480a41440efca458c8f8bd00ee8352792abdb04abfdacd21f9"
   },
   {
     "file": "../LICENSE",
@@ -37,7 +37,7 @@
   },
   {
     "file": "../PALOMAR_PREFLIGHT.md",
-    "sha256": "69c94c4da1bef4c735a6cd003e31ae2e015c0ae172e5694d4a6b8aa2a386821d"
+    "sha256": "b2a84ceaea92673767d1a323df5d6a473d628eff72c1887a7b0bd696c8a03556"
   },
   {
     "file": "../palomar/Challenge.lean",
@@ -49,7 +49,7 @@
   },
   {
     "file": "../palomar/formalization.yaml",
-    "sha256": "38927c717bc319ba690eda6c608e5fe4d8616fab9d3a89209b8ee862dc7cff67"
+    "sha256": "ab36460ca4687c24914feffaa0601cf229060da3e71c90502165bcd0d44b5d90"
   },
   {
     "file": "../palomar/lake-manifest.json",

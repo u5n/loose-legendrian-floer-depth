@@ -405,7 +405,13 @@ def verify_metadata(schema_path=None):
           and 0 < len(project["description"]) <= 10000 and
           project["authors"] == project["responsible_maintainers"] == ["Haozun Huang"] and
           project["license"] == citation["license"] == "Apache-2.0", "project metadata")
-    check(citation["version"] == "2.0.0" and "doi" not in citation and
+    release_doi = "10.5281/zenodo.25534599"
+    check(citation["version"] == "2.0.0" and
+          citation["doi"] == citation["preferred-citation"]["doi"] == release_doi and
+          citation["preferred-citation"]["version"] == citation["version"] and
+          citation["references"][0]["doi"] == "10.5281/zenodo.25501134" and
+          meta["sources"][0]["id"] == "https://doi.org/" + release_doi and
+          citation["commit"] in meta["sources"][0]["note"] and
           meta["sources"][0]["relationship"] == "formalizes" and
           meta["sources"][1]["id"] == "https://doi.org/10.5281/zenodo.25501134" and
           meta["sources"][1]["relationship"] == "background", "release provenance")

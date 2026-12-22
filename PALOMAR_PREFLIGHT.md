@@ -12,7 +12,7 @@
 | Metadata | [palomar/formalization.yaml](palomar/formalization.yaml) |
 | Author and responsible maintainer | Haozun Huang |
 | Origin | Source-based, substantive development in this repository |
-| Revision | Resolve the annotated tag `v2.0.0` to its commit with `git rev-list -n 1 v2.0.0`. Use that full 40-character lowercase SHA. |
+| Revision | Archived release `b433ba26480eb3cd307ab6fac3e23b46b152c6ee`. To include the subsequent DOI metadata, use the full SHA of the reviewed post-release commit instead. |
 | Licence | [Apache-2.0](LICENSE) at the repository root. The subproject contains an identical copy for standalone use. |
 
 The [submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) was checked at file blob `c58dc7b0ab8e8f8fb10644efae07f3df9c354c79`. Sections 6.1–6.2 allow a nested selected project. All paths in the table are relative to the repository root.
@@ -80,7 +80,7 @@ Your solution is okay!
 
 ## Release boundaries
 
-The [version 2 manuscript](paper/main.pdf) is the mathematical source for this checkout. [DataCite](https://api.datacite.org/dois/10.5281/zenodo.25501134) identifies the supplied DOI as version 1.0.0. The earlier proof development is credited separately. The registry metadata does not assign a DOI to version 2.
+The [version 2 preprint](https://doi.org/10.5281/zenodo.25534599) and its source archive correspond to [the v2.0.0 release](https://github.com/u5n/loose-legendrian-floer-depth/tree/v2.0.0). The [version 1 archive](https://doi.org/10.5281/zenodo.25501134) remains separately citable. The citation update on the default branch adds the DOI assigned after publication. It leaves the Lean sources, Comparator configuration and manuscript unchanged.
 
 The main editorial risk is the independent research interest of the finite statements under `1 of the policy. The Challenge proves no virtual chain extension, disk existence, analytic compactness, Floer obstruction theorem or Hodge conjecture. A reader can assess the precise finite content without inferring any of those results from a compiler check. No priority claim has been established.
 

@@ -10,6 +10,23 @@ authors:
     alias: "u5n"
 version: "2.0.0"
 date-released: "2026-12-22"
+doi: "10.5281/zenodo.25534599"
+commit: "b433ba26480eb3cd307ab6fac3e23b46b152c6ee"
+url: "https://zenodo.org/records/25534599"
+preferred-citation:
+  type: report
+  title: "Quantitative Maurer–Cartan obstructions at a loose Legendrian end"
+  authors:
+    - family-names: "Huang"
+      given-names: "Haozun"
+      orcid: "https://orcid.org/0009-0001-3656-0400"
+  publisher:
+    name: "Zenodo"
+  year: 2026
+  version: "2.0.0"
+  doi: "10.5281/zenodo.25534599"
+  url: "https://zenodo.org/records/25534599"
+  notes: "Preprint"
 license: Apache-2.0
 repository-code: "https://github.com/u5n/loose-legendrian-floer-depth"
 keywords:

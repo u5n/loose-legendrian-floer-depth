@@ -21,11 +21,12 @@ sources:
     authors: ["Haozun Huang"]
     type: paper
     relationship: formalizes
-    id: "https://github.com/u5n/loose-legendrian-floer-depth/blob/v2.0.0/paper/main.tex"
-    location: "Version 2 in this repository snapshot, paper/main.tex, Sections 6–10 and Appendix B"
+    id: "https://doi.org/10.5281/zenodo.25534599"
+    location: "Version 2.0.0, Sections 6–10 and Appendix B"
     note: >-
-      Selected finite subarguments. The source in the same checkout fixes the
-      version independently of changes to the default branch.
+      Selected finite subarguments from the archived manuscript.
+      The corresponding source is at
+      https://github.com/u5n/loose-legendrian-floer-depth/blob/b433ba26480eb3cd307ab6fac3e23b46b152c6ee/paper/main.tex
   - title: "Quantitative Maurer–Cartan obstructions at a loose Legendrian end, version 1.0.0"
     authors: ["Haozun Huang"]
     type: paper

@@ -2,6 +2,8 @@
 
 **Haozun Huang** · [ORCID](https://orcid.org/0009-0001-3656-0400) · [Version 2.0.0](https://github.com/u5n/loose-legendrian-floer-depth/releases/tag/v2.0.0)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25534599.svg)](https://doi.org/10.5281/zenodo.25534599)
+
 [Manuscript PDF](paper/main.pdf) · [Standalone LaTeX](paper/main.tex) · [Theorems and notation](BLUEPRINT.md) · [Citation](CITATION.cff)
 
 How accurately can a positive-valuation input solve the immersed Maurer–Cartan equation near an exact filling of a loose Legendrian? We measure this by the supremal valuation of the curvature. For a graded spin immersion of even dimension at least six, Theorem A bounds the local depth by $K_\Lambda\rho^2$ under finite disk hypotheses. A collar estimate transfers the bound to a closed target. Theorem C gives separate tests with no radius ratio. Theorem D gives sharp fixed-source intersection counts independently of the virtual disk hypotheses.
@@ -40,4 +42,10 @@ To rebuild the manuscript without overwriting the archived PDF, create an empty 
 
 [Depth.lean](proof/Depth.lean) contains 39 proofs and [Check.lean](comparison-audit/Check.lean) another 31. [The audit index](comparison-audit/README.md) links detailed derivations and finite certificate examples. The source and companion suite use [Apache-2.0](LICENSE). Third-party works retain their own terms.
 
-The [Zenodo record](https://doi.org/10.5281/zenodo.25501134) identifies **version 1.0.0**. Use the version and exact repository revision when citing this snapshot. The manuscript and [formalization disclosure](palomar/formalization.yaml) describe the contributions of OpenAI Codex and the scope of the checks.
+**Suggested citation**
+
+Huang, Haozun (2026). *Quantitative Maurer–Cartan obstructions at a loose Legendrian end*. Version 2.0.0. Zenodo. [doi:10.5281/zenodo.25534599](https://doi.org/10.5281/zenodo.25534599).
+
+The [v2 release](https://github.com/u5n/loose-legendrian-floer-depth/tree/v2.0.0) corresponds to commit [b433ba2](https://github.com/u5n/loose-legendrian-floer-depth/commit/b433ba26480eb3cd307ab6fac3e23b46b152c6ee). The [first version](https://doi.org/10.5281/zenodo.25501134) remains available. Use the [concept DOI](https://doi.org/10.5281/zenodo.25501133) to refer to the series as a whole.
+
+The manuscript and [formalization disclosure](palomar/formalization.yaml) describe the contributions of OpenAI Codex and the scope of the checks.
